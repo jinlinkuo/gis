@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地圖設計導論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, exact, a little wry
+   IDEA a national atlas: every principle is a printed map plate on paper, set in a sea-blue binding
+   PICTURE the same Taiwan, drawn by "addition" and by "subtraction", side by side; later plates are live
+   COLOUR sea blue #1f4e79 binding, white paper plates, ink, one vermilion for "what matters"
+   TYPE Noto Serif TC for headings, Noto Sans TC for text
+   LAYOUT blue header band with the two plates; then sticky index left + plates right; phone: top scroller */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11171c);--ink:light-dark(#1b2126,#e6eaed);--mut:light-dark(#56616b,#9ca8b1);--rule:light-dark(#dfe4e8,#29323a);--pan:light-dark(#f2f5f7,#18212a);--sea:#1f4e79;--seaT:light-dark(#1f4e79,#8ab8df);--acc:#c8402a;--accT:light-dark(#b2361f,#f08a74);--ok:light-dark(#2e6b3f,#8fd0a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:19px;margin:28px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--seaT)}
+.hdr{background:var(--sea);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px)}
+.hdr .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hdr .sub{font-size:17px;opacity:.9;margin-top:14px}
+.hdr ol{margin:18px 0 0;padding-left:1.3em;font-size:16.5px}
+.hdr ol li{margin:4px 0}
+.hdr .crs{font-size:14px;opacity:.75;margin-bottom:10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.plate{background:#fff;color:#1b2126;border-radius:3px;padding:10px 10px 8px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.plate svg{display:block;width:100%;height:auto}
+.plate .cap{font-size:14px;line-height:1.45;padding:6px 2px 0;color:#3d4750}
+.plate .cap b{color:#1b2126}
+.bad b{color:#a33a24}.good b{color:#245a8a}
+.hdr .plate{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding:0 max(5vw,16px)}
+nav.toc{position:sticky;top:0;align-self:start;padding:32px 0;max-height:100vh;overflow:auto}
+nav.toc a{display:block;color:var(--mut);text-decoration:none;padding:6px 10px;border-left:2px solid var(--rule);font-size:15px;line-height:1.4}
+nav.toc a:hover,nav.toc a.on{color:var(--ink);border-left-color:var(--acc)}
+nav.toc .grp{font-size:13px;color:var(--mut);margin:16px 0 4px 12px}
+main{padding:8px 0 64px}
+section{padding:44px 0 36px;border-bottom:1px solid var(--rule)}
+.en{font-family:"Noto Sans TC",sans-serif;font-size:15px;color:var(--mut);font-weight:500;display:block;margin-top:6px;letter-spacing:0}
+.claim{font-family:"Noto Serif TC",serif;font-size:clamp(19px,2.2vw,23px);line-height:1.5;border-left:4px solid var(--acc);padding:4px 0 4px 18px;margin:22px 0 20px;max-width:46em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
+.txt{max-width:40em}
+.txt ul{padding-left:1.2em;margin:6px 0 14px}
+.txt li{margin:3px 0}
+.fig{background:var(--pan);border-radius:6px;padding:14px}
+.fig .pair{gap:10px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.ctrl label{font-size:15px}
+button.t{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
+button.t:hover{border-color:var(--mut)}
+button.t[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=range]{width:min(320px,100%);accent-color:var(--acc);height:44px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:22px;background:var(--bg);cursor:pointer;font-size:15px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.read{font-size:15px;color:var(--mut);margin:8px 2px 0}
+.read b{color:var(--ink)}
+.case{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin:22px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.case .k{font-weight:700;color:var(--seaT);font-size:15px;white-space:nowrap}
+.case p{margin:0;font-size:15.5px}
+.quiz{margin-top:24px}
+.quiz h3{margin-top:0}
+.q{border-top:1px solid var(--rule);padding:14px 0}
+.q p{font-weight:500;margin-bottom:8px}
+.opts{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.opts button{font:inherit;font-size:15.5px;text-align:left;min-height:44px;padding:8px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--mut)}
+.opts button.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.wrong{border-color:var(--accT);box-shadow:inset 4px 0 0 var(--accT);opacity:.85}
+.exp{font-size:15px;color:var(--mut);margin-top:8px;display:none}
+.exp.on{display:block}
+.exp b{color:var(--ink)}
+.vars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.vars .plate{padding:8px}
+.vars .cap{text-align:center;padding-top:4px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.sys div{border-top:3px solid var(--sea);padding-top:10px}
+.sys div:nth-child(3){border-top-color:var(--acc)}
+.sys b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;margin-bottom:4px}
+.sys span{font-size:15px;color:var(--mut)}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.lab .layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lab .chk{border-radius:6px;font-size:14.5px;padding:0 10px}
+.meter{height:12px;background:var(--rule);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:var(--sea);transition:width .3s}
+.fb{font-size:15px;min-height:4.8em;border-left:3px solid var(--sea);padding:6px 12px;margin:12px 0;background:var(--pan)}
+.score{font-family:"Noto Serif TC",serif;font-size:28px;font-variant-numeric:tabular-nums}
+.closing{font-family:"Noto Serif TC",serif;font-size:clamp(21px,2.6vw,27px);line-height:1.55;margin:28px 0 8px;max-width:30em}
+.tasks{counter-reset:t;padding:0;list-style:none}
+.tasks li{border-top:1px solid var(--rule);padding:14px 0 12px 2.4em;position:relative}
+.tasks li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:12px;width:1.7em;height:1.7em;border-radius:50%;background:var(--sea);color:#fff;text-align:center;font-size:14px;line-height:1.7em}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;font-size:14.5px;color:var(--mut)}
+td:nth-child(2){white-space:nowrap}
+.check li{margin:6px 0}
+.note{font-size:14px;color:var(--mut)}
+footer{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 48px;font-size:14px;color:var(--mut)}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;display:flex;overflow-x:auto;max-height:none;border-bottom:1px solid var(--rule);margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}nav.toc a{flex:none;border-left:0;border-bottom:2px solid transparent;padding:10px 10px}nav.toc a.on{border-bottom-color:var(--acc)}nav.toc .grp{display:none}.cols{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hdr .in{grid-template-columns:minmax(0,1fr)}.vars{grid-template-columns:repeat(3,minmax(0,1fr))}.sys{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;white-space:normal}.lab .layers{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+@media print{nav.toc,.ctrl,.lab .layers,.opts button:not(.ans){display:none}.wrap{display:block}.hdr{background:none;color:#000}.hdr .plate{box-shadow:none;border:1px solid #ccc}.exp{display:block}section{break-inside:avoid-page}.fig{background:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
+
+<header class="hdr" id="intro">
+ <div class="in">
+  <div>
+   <div class="crs">地圖與地理資訊系統｜模組三：地圖設計導論</div>
+   <h1>地圖設計導論</h1>
+   <p class="sub">地圖設計是一種有邏輯、有取捨的思考過程。它的目的不是展示「我有多少資料」，而是讓讀者快速且正確地理解重點。動手之前，先回答三個問題：</p>
+   <ol>
+    <li>這張地圖要完成什麼任務？</li>
+    <li>誰會看？在什麼情境下看？</li>
+    <li>讀者應該先看到什麼、再看到什麼、最後理解什麼？</li>
+   </ol>
+  </div>
+  <div class="pair">
+   <div class="plate bad"><div id="heroA"></div><div class="cap"><b>加法：</b>把手上所有圖層都放進來。資料都在，重點不見了。</div></div>
+   <div class="plate good"><div id="heroB"></div><div class="cap"><b>減法：</b>任務是「比較各縣市人口密度」，只保留回答它所需的元素。</div></div>
+  </div>
+ </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="單元目錄">
+ <a href="#intro">總前提：三個問題</a>
+ <div class="grp">看得到、看得懂</div>
+ <a href="#contrast">視覺對比</a>
+ <a href="#legibility">易讀性</a>
+ <div class="grp">判斷重要性</div>
+ <a href="#figure">圖形—背景</a>
+ <a href="#hierarchy">層次組織</a>
+ <a href="#balance">平衡</a>
+ <div class="grp">有目的、有節制</div>
+ <a href="#task">任務導向設計</a>
+ <a href="#color">色彩的語意</a>
+ <a href="#space">留白與節奏</a>
+ <div class="grp">整合</div>
+ <a href="#summary">總結：一個系統</a>
+ <a href="#lab">減法實驗室</a>
+ <a href="#practice">課後練習</a>
+ <a href="#glossary">術語與速查</a>
+</nav>
+
+<main>
+<p class="note" style="margin-top:28px">本站示意圖之縣市界線取自內政部國土測繪中心開放資料（經簡化）；河川、道路、颱風路徑、雨量與避難所等皆為教學用示意資料，非實測或官方資料。</p>
+
+<!-- 2 contrast -->
+<section id="contrast">
+ <h2>視覺對比<span class="en">Visual Contrast</span></h2>
+ <p class="claim">視覺對比不是平均分配，而是刻意製造差異：先決定哪些要素必須比其他要素更容易被看見。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>視覺對比指地圖要素彼此之間，以及要素與背景之間的差異程度。缺乏對比的地圖，就像在昏暗房間裡找鑰匙：東西都在，只是混成一片。</p>
+   <p>可以用來製造差異的變數包括：</p>
+   <ul><li><b>明度</b>（亮／暗）：最有力的變數，轉成灰階後仍然有效。</li><li><b>彩度</b>（鮮豔／柔和）</li><li><b>大小</b></li><li><b>線寬</b></li><li><b>紋理密度</b></li></ul>
+   <p>本節示意圖的任務是「讓讀者看見颱風路徑」。拖動滑桿，觀察底圖變淡時，路徑如何自己「浮出來」。下方讀數為路徑與陸地的亮度對比值，數值越高差異越大（網頁文字的無障礙建議值為 4.5 以上，可作為參考尺度）。</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl"><label for="ctr">底圖明度</label><input type="range" id="ctr" min="0" max="100" value="12"></div>
+   <div class="plate"><div id="ctrMap"></div></div>
+   <p class="read" id="ctrRead"></p>
+  </div>
+ </div>
+ <div class="vars" id="vars"></div>
+ <div class="case"><span class="k">臺灣案例</span><p>中央氣象署〈<a href="https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_NEWS.html">颱風消息與路徑潛勢預報</a>〉。請觀察：路徑、暴風圈與潛勢範圍如何與底圖區隔？底圖的海陸使用了多高的彩度？若把畫面轉成灰階，哪些資訊仍然最醒目？</p></div>
+ <div class="quiz" data-u="contrast"></div>
+</section>
+
+<!-- 3 legibility -->
+<section id="legibility">
+ <h2>易讀性<span class="en">Legibility</span></h2>
+ <p class="claim">越重要的資訊，越應該使用辨識成本低的符號。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>易讀性不只關乎「看得到」，更關乎「看得懂」。影響因素包括：符號是否符合直覺與慣例、符號大小是否適當、字型是否清晰、幾何符號是否過於複雜。</p>
+   <p>一般原則是：簡單符號易於快速理解；複雜符號需要更多空間與視覺注意力。在一張全臺尺度的地圖上，每個點只有幾公釐的空間，畫進建築物細節，只會讓讀者在每個點上多停留一秒。</p>
+   <p>文字同理。細筆畫的字型壓在紋理上會斷裂；適度的字重與白色光暈（halo），能讓地名從底圖中分離出來，而不必把字放大。</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl"><button class="t" data-leg="0" aria-pressed="true">修改前</button><button class="t" data-leg="1" aria-pressed="false">修改後</button></div>
+   <div class="plate"><div id="legMap"></div></div>
+   <p class="read" id="legRead"></p>
+  </div>
+ </div>
+ <div class="case"><span class="k">臺灣案例</span><p><a href="https://www.metro.taipei/">臺北捷運路網圖</a>以水平、垂直與 45 度線段簡化路線，並以固定的路線色作為辨識符號。它犧牲了距離與方位的精確度，換取轉乘判讀的低辨識成本。請思考：什麼任務下，這種取捨是合理的？什麼任務下不合理？</p></div>
+ <div class="quiz" data-u="legibility"></div>
+</section>
+
+<!-- 4 figure-ground -->
+<section id="figure">
+ <h2>圖形—背景組織<span class="en">Figure–Ground Organization</span></h2>
+ <p class="claim">良好的圖形—背景組織，能讓讀者自然聚焦，而不需要被指示。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>圖形—背景組織的目的，是幫助讀者在第一時間區分「我要看的」與「提供脈絡的背景」。視覺系統會自動把封閉、較亮或較暗、具有清楚邊界的區域讀成「圖形」，其餘讀成「背景」。設計者要做的，是順著這個機制安排。</p>
+   <p>常用手法：</p>
+   <ul><li>陰影、暈渲</li><li>模糊或弱化背景</li><li>明確的邊界與色差</li><li>紋理對比</li></ul>
+   <p>本節示意圖任務：「讓讀者一眼找到臺東縣」。逐項開啟手法，觀察哪一項貢獻最大。</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl" id="fgCtl">
+    <label class="chk"><input type="checkbox" data-fg="sea">海陸色差</label>
+    <label class="chk"><input type="checkbox" data-fg="shadow">陸地陰影</label>
+    <label class="chk"><input type="checkbox" data-fg="mute">弱化其他縣市</label>
+    <label class="chk"><input type="checkbox" data-fg="edge">主體邊界</label>
+   </div>
+   <div class="plate"><div id="fgMap"></div></div>
+  </div>
+ </div>
+ <div class="case"><span class="k">臺灣案例</span><p>國土測繪中心〈<a href="https://maps.nlsc.gov.tw/">國土測繪圖資服務雲</a>〉可切換多種底圖。比較「通用版電子地圖」與「正射影像」：哪一種底圖上，疊加的專題資料最容易成為「圖形」？為什麼正射影像常需要調低透明度才適合當背景？</p></div>
+ <div class="quiz" data-u="figure"></div>
+</section>
+
+<!-- 5 hierarchy -->
+<section id="hierarchy">
+ <h2>層次組織<span class="en">Visual Hierarchy</span></h2>
+ <p class="claim">層次是讀者的閱讀順序，不是 GIS 軟體裡的圖層順序。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>層次組織指的是地圖中資訊的感知層級。圖層面板裡排在最上面的圖層，不一定是讀者最先看到的；決定先後的是對比、大小、彩度與位置。</p>
+   <p><b>參考地圖</b>（Reference Maps）：多數要素同等重要，層次較平緩，重點在完整與精細。<br><b>專題地圖</b>（Thematic Maps）：主題資訊最重要，基礎地理資訊必須退居次要，層次差異應明確。</p>
+   <p>本節示意圖使用完全相同的資料，只改變符號設計。切換時請自問：你希望讀者先看哪一層？第二層是什麼？哪些資訊其實可以「晚一點再看到」？</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl"><button class="t" data-hi="ref" aria-pressed="true">參考地圖</button><button class="t" data-hi="the" aria-pressed="false">專題地圖：人口密度</button></div>
+   <div class="plate"><div id="hiMap"></div></div>
+   <p class="read" id="hiRead"></p>
+  </div>
+ </div>
+ <div class="case"><span class="k">臺灣案例</span><p>比較國土測繪中心的地形圖（參考地圖）與內政部〈<a href="https://segis.moi.gov.tw/">社會經濟資料服務平台 SEGIS</a>〉的人口統計專題圖。前者的道路、水系、地名與等高線在視覺上相近；後者的統計面量應明顯壓過底圖。請各截一張圖，標出你眼睛停留的第一、第二、第三個位置。</p></div>
+ <div class="quiz" data-u="hierarchy"></div>
+</section>
+
+<!-- 6 balance -->
+<section id="balance">
+ <h2>平衡<span class="en">Balance</span></h2>
+ <p class="claim">整體是否讓人感到「站得住腳」，而非「擺得整齊」。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>平衡是地圖與版面元素之間的視覺穩定感，受兩個因素影響：<b>視覺重量</b>（大小、顏色、密度）與<b>視覺方向</b>（位置、形狀、延伸感）。</p>
+   <p>臺灣本島狹長且略向東北傾斜，放進直式版面時，西側臺灣海峽與東側太平洋都會留下空間，而離島又在西側。這是練習平衡的絕佳題目：</p>
+   <ul><li>對稱置中常讓地圖被圖例擠小，兩側海域卻空著。</li><li>刻意的不對稱，可以把標題放在海峽、把圖例放進太平洋，讓地圖本體放大。</li></ul>
+   <p>平衡不等於完全對稱。刻意的不對稱能創造張力、引導視線、強化重點。</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl"><button class="t" data-ba="0" aria-pressed="true">重心失衡</button><button class="t" data-ba="1" aria-pressed="false">機械對稱</button><button class="t" data-ba="2" aria-pressed="false">平衡的不對稱</button></div>
+   <div class="plate"><div id="baMap"></div></div>
+   <p class="read" id="baRead"></p>
+  </div>
+ </div>
+ <div class="case"><span class="k">臺灣案例</span><p>收集三個政府機關網站上的臺灣全圖（例如氣象、防災、觀光主題），觀察它們如何處理東側海域、比例尺、指北針，以及澎湖、金門、馬祖的插圖位置。哪一張的版面最穩？哪一張讓你的視線一直往角落跑？</p></div>
+ <div class="quiz" data-u="balance"></div>
+</section>
+
+<!-- 7 task -->
+<section id="task">
+ <h2>任務導向設計<span class="en">Task-oriented Design</span></h2>
+ <p class="claim">一張好地圖，往往是知道什麼不該出現的地圖。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>在當代 GIS 與數位地圖中，設計必須回應使用任務：先決定功能，再談美感。同一份圖資，在不同任務下應該長成不同的地圖。</p>
+   <p>示意圖的五個任務共用同一套圖層，只是保留與刪除的組合不同。請注意表格中「刪除」那一欄：它與「保留」一樣，都是設計決策。</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl" id="tkCtl"></div>
+   <div class="plate"><div id="tkMap"></div></div>
+   <table class="stack" style="margin-top:12px"><thead><tr><th>保留</th><th>刪除或弱化</th></tr></thead><tbody id="tkTab"></tbody></table>
+  </div>
+ </div>
+ <div class="case"><span class="k">臺灣案例</span><p>國家災害防救科技中心〈<a href="https://dmap.ncdr.nat.gov.tw/">災害潛勢地圖</a>〉在同一個平台上提供淹水、坡地、地震等多種圖層。試著一次開啟所有圖層，再只開與「我家附近淹水風險」有關的圖層，比較兩者回答問題所需的時間。</p></div>
+ <div class="quiz" data-u="task"></div>
+</section>
+
+<!-- 8 color -->
+<section id="color">
+ <h2>色彩的語意<span class="en">Semantic Use of Color</span></h2>
+ <p class="claim">顏色是語言，不是裝飾；它應該幫助理解，而不是吸引注意本身。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>顏色在地圖中具有高度語意性，主要分為三類：</p>
+   <ul><li><b>慣例色</b>：自然與文化共識，例如水體用藍、植被用綠、危險用紅。</li><li><b>順序色</b>（sequential）：表現強度或數量，由淺到深、明度單調變化。</li><li><b>發散色</b>（diverging）：表現正負或偏離，以一個有意義的中點（如 0 或平均值）向兩端加深。</li></ul>
+   <p>常見錯誤：以彩虹色階表現數量（明度忽高忽低，讀者無法從顏色判斷大小，黃綠交界還會產生不存在的邊界），以及高彩度背景搶走主題注意力。</p>
+   <p>本節示意圖可切換資料、色階與視覺模擬。建議操作：先選「年雨量＋彩虹」，再切到「灰階」，看看哪裡最多雨是否還判斷得出來。約有 8% 的男性具有某種紅綠色覺異常，因此色覺模擬並非冷門功能。</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl" id="coData"><button class="t" data-cd="rain" aria-pressed="true">年雨量（示意）</button><button class="t" data-cd="anom" aria-pressed="false">氣溫距平（示意）</button></div>
+   <div class="ctrl" id="coSch"><button class="t" data-cs="seq" aria-pressed="true">順序色</button><button class="t" data-cs="div" aria-pressed="false">發散色</button><button class="t" data-cs="rb" aria-pressed="false">彩虹色</button></div>
+   <div class="ctrl" id="coVis"><button class="t" data-cv="" aria-pressed="true">一般視覺</button><button class="t" data-cv="fDeut" aria-pressed="false">綠色弱模擬</button><button class="t" data-cv="fProt" aria-pressed="false">紅色弱模擬</button><button class="t" data-cv="fGray" aria-pressed="false">灰階</button></div>
+   <div class="plate"><div id="coMap"></div></div>
+   <p class="read" id="coRead"></p>
+  </div>
+ </div>
+ <div class="case"><span class="k">臺灣案例</span><p>中央氣象署〈<a href="https://www.cwa.gov.tw/V8/C/P/Rainfall/Rainfall_QZJ.html">累積雨量圖</a>〉與〈<a href="https://www.cwa.gov.tw/V8/C/W/OBS_Temp.html">溫度分布圖</a>〉。請檢查它們的色階：明度是否隨數值單調變化？轉成灰階後還能判讀大小嗎？氣象圖使用多色相色階有其歷史與專業習慣，請討論它對一般民眾與對預報員的意義有何不同。</p></div>
+ <div class="quiz" data-u="color"></div>
+</section>
+
+<!-- 9 space -->
+<section id="space">
+ <h2>留白與節奏<span class="en">White Space &amp; Visual Rhythm</span></h2>
+ <p class="claim">地圖不是填滿版面，而是安排理解。</p>
+ <div class="cols">
+  <div class="txt">
+   <p>留白不是浪費空間，而是設計工具。它的功能包括：分群資訊、建立閱讀節奏、降低視覺疲勞，以及告訴讀者「這裡不是重點」。</p>
+   <p>留白也有邊界：地圖上的「無資料」區域應以明確符號（例如斜線或灰色並加註圖例）標示，不能與留白混為一談，否則讀者會把缺漏誤讀為零。</p>
+   <p>拖動滑桿，同一組元素從擁擠排到疏朗。注意中間那一格：多數學生作業停在那裡，其實只差一次刪減與一次對齊。</p>
+  </div>
+  <div class="fig">
+   <div class="ctrl"><label for="sp">留白程度</label><input type="range" id="sp" min="0" max="2" step="1" value="0"></div>
+   <div class="plate"><div id="spMap"></div></div>
+   <p class="read" id="spRead"></p>
+  </div>
+ </div>
+ <div class="case"><span class="k">臺灣案例</span><p>把捷運車廂內的路線圖與一份觀光導覽摺頁地圖並排比較。兩者的資訊量可能相近，但留白的分配不同：哪一份讓你更快找到起點？哪一份讓你看完更累？</p></div>
+ <div class="quiz" data-u="space"></div>
+</section>
+
+<!-- 10 summary -->
+<section id="summary">
+ <h2>總結：一個系統，而非零散技巧</h2>
+ <p>上述原則不是各自獨立，而是共同構成一個系統。修改其中一項，往往牽動另一項：提高主題的對比，同時就建立了層次；刪除一個圖層，同時就增加了留白。</p>
+ <div class="sys">
+  <div><b>看得到、看得懂</b><span>視覺對比、易讀性</span></div>
+  <div><b>判斷重要性與模式</b><span>圖形—背景、層次組織、平衡</span></div>
+  <div><b>有目的、有節制</b><span>任務導向、色彩語意、留白</span></div>
+ </div>
+ <p class="closing">地圖設計不是讓資訊變多，而是讓重要的資訊，被正確地看見、被正確地理解。</p>
+</section>
+
+<!-- lab -->
+<section id="lab">
+ <h2>減法實驗室</h2>
+ <p class="claim">真正學會地圖設計，往往不是在學會新功能的時候，而是在第一次願意把一個圖層刪掉、並且知道為什麼刪掉的那一刻。</p>
+ <p>任務：<b>讓一般讀者看出臺灣各縣市人口密度的差異，特別是西部都會區的集中。</b>下圖目前開啟了全部 13 個圖層。請逐一關閉你認為不需要的圖層，每次操作都會得到回饋。目標是讓「主題清晰度」到達 100，且不刪掉任何完成任務所必需的元素。</p>
+ <div class="lab">
+  <div class="plate"><div id="labMap"></div></div>
+  <div>
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><span>主題清晰度</span><span class="score" id="labScore">0</span></div>
+   <div class="meter"><i id="labBar" style="width:0%"></i></div>
+   <div class="fb" id="labFb">從你最確定「與人口密度無關」的圖層開始。</div>
+   <div class="layers" id="labLayers"></div>
+   <div class="ctrl" style="margin-top:12px"><button class="t" id="labReset">全部重新開啟</button><button class="t" id="labBest">顯示參考答案</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- practice -->
+<section id="practice">
+ <h2>課後練習</h2>
+ <p>三題擇二完成，每題附一張圖與不超過 300 字的說明。說明請直接回答「三個核心問題」，並至少使用本週兩個原則的名稱。</p>
+ <ol class="tasks">
+  <li><b>找圖評圖。</b>從中央氣象署、國家災害防救科技中心或任一地方政府網站選一張地圖，寫出它的任務、讀者與預期閱讀順序；指出它做得最好的一項原則，以及最需要改善的一項，並提出具體修改方式。</li>
+  <li><b>減法練習。</b>以 QGIS 製作臺灣縣市人口密度圖（人口資料可由 SEGIS 下載）。先放入至少 8 個圖層並匯出一張「加法版」，再逐一刪除或弱化，直到只剩 4 個以內的元素。繳交前後兩張圖，以及每一次刪除的理由。</li>
+  <li><b>色階實驗。</b>將同一份數值資料分別套用順序色、發散色與彩虹色，並以軟體或線上工具進行色覺異常模擬與灰階檢查。比較三者，說明哪一個色階最誠實地呈現資料，以及判斷依據。</li>
+ </ol>
+ <h3>交件前自我檢查</h3>
+ <ul class="check">
+  <li>只看三秒，讀者第一眼會落在主題上嗎？</li>
+  <li>轉成灰階後，數量的大小順序仍然正確嗎？</li>
+  <li>每一個圖層，我都說得出它為了哪個任務存在嗎？</li>
+  <li>圖例、標題、比例尺是否在版面中取得平衡，而非全部擠在角落？</li>
+  <li>有沒有一個圖層，刪掉之後地圖反而更清楚？</li>
+ </ul>
+</section>
+
+<!-- glossary -->
+<section id="glossary" style="border-bottom:0">
+ <h2>術語與速查</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>中文</th><th>英文</th><th>一句話定義</th></tr></thead>
+  <tbody id="gloss"></tbody>
+ </table></div>
+</section>
+</main>
+</div>
+<footer>地圖與地理資訊系統｜地圖設計單元教學網站。縣市界線：內政部國土測繪中心開放資料（政府資料開放授權條款），經 taiwan-atlas 專案轉檔並再簡化。人口密度為依 2024 年底戶籍人口與縣市面積概算之約值；其餘地圖要素為教學示意。</footer>
+
+<script>
+{
+const G={"W": 432, "H": 600, "c": {"宜蘭縣": {"d": "M418,87L418,88L415,88L414,86L415,87L416,85L418,87ZM419,63L412,65L409,70L407,71L406,74L401,79L397,87L395,100L397,106L399,109L399,119L402,126L406,128L404,129L405,130L404,131L405,132L403,133L404,140L399,142L399,144L399,146L402,149L396,152L395,155L393,157L388,174L388,178L375,174L375,173L373,174L369,170L369,172L366,168L364,169L365,171L367,172L366,174L364,172L364,174L360,175L362,178L361,177L356,177L352,174L345,173L338,169L336,166L330,166L327,168L326,168L324,165L320,165L318,163L318,157L317,156L321,149L323,148L325,146L326,144L327,144L330,141L329,136L332,133L330,130L332,128L334,128L339,116L344,116L347,114L349,114L351,113L352,110L357,109L357,110L358,108L359,108L361,107L360,104L361,103L359,102L361,99L360,96L365,95L365,93L375,92L376,88L382,85L384,85L389,83L390,82L390,79L391,77L394,76L398,76L401,73L399,69L400,67L406,66L409,64L415,62L419,63Z", "x": 372, "y": 125}, "彰化縣": {"d": "M182,196L189,199L192,205L192,208L196,211L206,214L208,220L208,226L211,227L211,226L216,229L215,230L216,230L210,230L210,232L212,234L211,239L210,240L208,239L210,242L209,243L210,244L209,247L210,249L207,254L209,256L207,259L208,259L208,259L209,260L208,261L210,260L210,261L209,261L212,264L216,262L217,265L211,268L196,266L190,266L181,263L178,261L158,262L150,260L145,254L147,251L150,250L151,245L154,243L154,239L158,236L160,232L163,229L163,221L167,218L170,216L171,215L170,215L172,211L176,202L177,200L180,199L182,196Z", "x": 194, "y": 240}, "南投縣": {"d": "M210,268L217,265L216,262L212,264L209,261L210,261L210,260L208,261L209,260L208,259L208,259L207,259L209,256L207,254L210,249L209,247L210,244L209,243L210,242L208,239L210,240L211,239L212,234L210,232L210,230L216,230L215,230L217,229L221,231L225,230L227,232L231,230L234,226L237,220L240,219L240,214L243,210L244,210L245,211L247,211L248,213L248,217L250,215L250,212L254,213L259,210L261,211L265,211L270,204L271,204L272,206L273,204L274,204L275,205L280,201L283,198L288,198L293,193L295,195L301,192L304,194L307,190L309,189L311,192L313,192L314,191L319,192L322,195L322,197L318,198L315,200L312,201L312,204L311,204L311,208L319,212L318,213L317,215L318,217L311,222L312,225L308,233L308,235L310,236L311,237L310,240L310,247L308,248L309,251L305,259L304,262L303,265L303,268L299,270L300,273L303,274L303,278L305,279L304,289L302,296L299,301L297,300L295,303L291,302L291,304L292,306L290,308L291,312L288,315L285,313L282,313L281,315L278,314L277,317L273,322L276,324L275,326L269,328L269,327L269,325L268,324L264,322L259,323L253,321L249,321L248,323L246,322L242,322L240,320L239,314L237,311L240,302L238,300L235,300L228,297L225,298L223,295L222,296L219,297L217,298L214,298L212,297L213,295L211,295L209,297L209,294L212,286L210,278L211,277L213,277L213,273L210,268Z", "x": 259, "y": 256}, "雲林縣": {"d": "M123,313L125,315L123,315L122,317L121,316L120,317L122,317L120,317L121,318L121,319L118,318L120,319L120,320L118,321L119,320L118,319L118,321L117,321L118,318L117,318L117,320L114,321L114,324L112,324L113,322L111,324L113,328L109,323L110,322L123,313ZM145,254L150,260L158,262L178,261L181,263L190,266L196,266L210,268L213,273L213,277L211,277L210,278L212,286L209,294L209,296L212,295L212,297L215,298L217,298L219,297L221,297L223,295L225,297L224,299L225,301L226,305L219,304L216,305L215,304L212,305L211,304L212,303L211,301L207,303L201,303L196,301L193,300L189,294L181,295L180,295L177,297L176,296L174,296L173,294L170,298L167,299L166,301L163,301L161,304L158,304L159,306L155,306L156,308L153,310L153,312L150,309L148,310L149,314L147,316L138,315L133,314L134,312L132,307L133,300L132,300L132,298L131,297L132,294L130,296L128,294L130,292L136,276L136,273L135,268L137,265L137,265L142,260L142,258L144,257L145,254Z", "x": 180, "y": 292}, "基隆市": {"d": "M393,37L393,39L392,38L392,41L388,39L387,41L385,41L386,43L387,47L389,48L387,50L384,51L382,51L379,48L375,48L374,47L374,45L373,46L370,44L368,41L368,38L365,36L373,33L378,30L378,32L381,32L384,33L387,32L389,33L388,33L389,34L394,34L393,37Z", "x": 382, "y": 39}, "台北市": {"d": "M357,26L359,27L358,31L360,32L360,34L362,38L361,41L365,44L366,46L364,49L365,50L364,51L364,53L369,55L372,55L371,56L366,56L365,57L363,56L361,57L361,64L364,66L361,67L355,66L354,62L353,63L351,61L350,62L351,59L348,57L347,56L344,58L343,54L346,51L346,47L344,43L339,42L339,39L346,30L349,31L349,29L352,28L355,24L357,26Z", "x": 357, "y": 47}, "新北市": {"d": "M419,63L415,62L409,64L406,66L400,67L399,69L401,73L398,76L391,77L390,79L390,82L389,83L384,85L382,85L376,88L375,92L365,93L365,95L360,96L361,99L359,102L361,103L360,104L361,107L359,108L358,108L357,110L357,109L352,110L351,113L342,116L341,112L338,110L335,106L333,101L338,97L338,96L336,95L335,92L330,87L326,89L323,87L320,87L323,85L321,83L323,82L321,78L317,77L318,76L317,74L320,72L318,72L317,71L319,69L318,65L321,63L325,64L327,62L327,61L330,60L329,57L332,57L329,55L330,53L328,53L330,53L329,51L330,51L327,51L328,49L323,49L321,48L322,47L320,47L322,46L313,42L311,41L311,40L314,38L321,38L328,35L328,31L330,33L333,30L330,29L331,27L333,27L338,17L341,16L342,14L347,11L347,10L348,11L351,10L351,9L353,10L358,9L365,13L367,15L367,19L368,20L369,20L369,22L371,24L373,25L377,23L375,28L376,29L378,30L373,33L365,36L368,38L370,44L373,46L374,45L374,47L375,48L379,48L382,51L384,51L387,50L389,48L387,47L386,43L385,41L387,41L388,39L392,41L392,38L393,39L393,37L397,37L396,38L396,39L399,38L408,39L412,38L411,40L412,41L411,45L411,47L413,49L413,54L416,56L421,55L422,56L423,58L424,57L425,58L425,60L419,63Z", "x": 362, "y": 58}, "台中市": {"d": "M317,156L318,157L318,163L320,165L324,165L326,168L327,168L330,166L335,166L338,169L336,171L335,176L333,179L331,179L329,182L327,184L327,188L322,190L321,193L314,191L313,192L311,192L309,189L307,190L304,194L301,192L295,195L293,193L288,198L283,198L280,201L275,205L274,204L273,204L272,206L271,204L270,204L265,211L261,211L259,210L254,213L250,212L250,215L248,217L248,213L247,211L245,211L244,210L243,210L240,214L240,219L237,220L234,226L231,230L227,232L225,230L219,230L211,226L211,227L208,226L208,220L206,214L196,211L192,208L192,205L189,199L182,196L185,193L187,188L186,187L187,186L188,186L192,177L198,171L208,156L219,169L225,171L230,176L237,177L241,182L243,182L247,181L253,181L255,179L254,174L257,173L262,174L268,175L270,178L272,180L275,181L276,178L278,176L281,177L284,175L286,175L289,170L293,170L298,163L300,164L301,166L303,166L305,159L307,159L308,156L308,158L309,158L315,157L317,156Z", "x": 264, "y": 189}, "台南市": {"d": "M213,364L213,366L210,370L211,371L204,378L199,389L186,400L185,402L182,402L182,404L181,404L181,407L179,407L175,417L174,418L173,416L170,416L165,422L162,422L161,420L160,421L155,419L154,419L154,421L150,420L150,421L147,419L146,417L144,418L140,416L137,418L137,411L135,409L134,409L135,407L132,404L125,398L119,395L116,391L114,391L116,384L119,381L121,371L122,367L123,362L124,358L125,352L127,350L127,346L128,345L133,349L137,350L138,353L140,353L140,351L143,353L145,352L147,347L152,344L151,344L152,342L155,343L154,341L156,339L159,338L159,336L162,337L164,334L170,334L174,332L176,334L179,332L184,335L185,336L187,335L188,336L186,338L186,340L189,340L190,341L189,342L189,344L194,346L195,347L192,349L193,352L192,356L194,359L191,362L192,363L197,366L199,365L201,366L203,362L206,365L209,364L213,364Z", "x": 169, "y": 374}, "桃園市": {"d": "M342,116L339,116L338,118L338,120L334,128L332,128L328,131L325,130L323,126L324,123L322,121L322,117L320,117L320,115L317,112L314,112L315,108L314,106L315,102L314,101L308,97L308,95L306,95L305,93L302,94L301,92L299,93L299,91L294,90L295,89L291,87L292,84L291,80L285,80L284,80L284,78L281,78L276,76L276,71L274,70L270,70L268,69L266,71L264,70L269,64L268,62L270,59L275,53L284,48L305,40L305,39L311,40L311,41L313,42L322,46L320,47L322,47L322,47L321,48L323,49L328,49L327,51L330,51L329,51L330,53L328,53L330,53L329,55L332,57L328,58L330,60L327,61L327,62L325,64L321,63L318,65L319,69L317,71L318,72L320,72L317,74L318,76L317,77L319,77L319,79L321,78L321,81L322,81L321,83L323,85L320,87L323,87L326,89L330,87L335,92L336,95L338,96L338,97L333,101L335,106L338,110L341,112L342,116Z", "x": 313, "y": 79}, "苗栗縣": {"d": "M308,156L307,159L305,159L303,166L301,166L300,164L298,163L293,170L289,170L286,175L284,175L281,177L278,176L276,178L275,181L272,180L270,178L268,175L262,174L257,173L254,174L255,179L253,181L241,182L237,177L230,176L225,171L219,169L208,156L214,149L222,128L228,124L231,120L234,117L239,116L244,111L247,105L250,106L252,104L254,109L256,109L258,110L259,110L260,111L263,109L263,112L261,114L263,114L265,118L266,119L269,119L268,121L271,121L275,126L277,125L279,127L280,130L278,135L276,136L280,139L279,141L277,142L278,146L282,146L285,144L288,145L290,144L294,145L301,143L302,145L301,146L308,153L308,156Z", "x": 262, "y": 145}, "嘉義市": {"d": "M180,314L182,315L183,317L184,316L186,316L186,318L189,319L190,322L188,325L184,324L179,328L177,324L172,324L173,321L171,317L174,316L175,317L178,316L178,314L179,315L179,314L180,314Z", "x": 180, "y": 320}, "嘉義縣": {"d": "M225,298L228,297L235,300L238,300L240,302L237,311L239,314L240,320L241,322L248,323L249,321L253,321L260,322L256,325L254,324L251,325L249,328L243,331L240,339L236,339L233,344L229,344L228,347L225,349L225,350L221,351L220,354L211,352L210,357L213,364L209,364L206,365L203,362L201,366L199,365L197,366L192,363L191,362L194,359L192,356L193,352L192,349L195,347L194,345L189,344L189,342L190,341L189,340L186,340L186,338L188,336L187,335L185,336L182,334L179,332L176,334L174,332L170,334L164,334L162,337L159,336L159,338L156,339L155,340L155,343L152,342L151,344L152,344L150,346L147,347L145,352L142,353L140,351L140,353L138,353L137,350L133,349L128,345L131,337L134,336L134,338L134,336L135,336L134,336L136,336L135,333L134,335L133,333L134,329L133,329L134,326L134,325L131,326L131,325L133,324L134,319L137,318L129,319L129,318L129,314L133,314L138,315L141,315L145,316L147,316L149,314L148,310L150,309L153,312L153,310L156,308L155,306L159,306L158,304L161,304L163,301L166,301L167,299L170,298L173,294L174,296L176,296L177,297L180,295L181,295L189,294L190,297L194,301L201,303L206,303L212,301L211,304L212,305L215,304L216,305L219,304L226,305L225,301L224,299L225,298Z", "x": 193, "y": 328}, "高雄市": {"d": "M260,322L268,324L269,325L269,327L269,329L272,330L271,334L267,335L268,337L265,339L265,341L267,342L269,344L270,343L271,345L275,347L275,349L271,353L265,355L263,354L257,361L254,362L252,369L253,372L251,373L250,375L248,377L249,378L250,384L246,393L248,395L248,397L245,398L245,401L244,402L239,409L239,414L241,418L240,419L242,423L246,425L245,426L246,427L246,430L244,427L243,428L241,426L239,426L234,428L234,430L232,431L229,426L224,423L221,423L218,426L215,427L214,427L213,423L212,424L211,423L205,425L197,432L193,431L190,432L187,431L184,431L181,442L181,454L178,461L178,468L180,474L176,485L177,494L172,493L166,488L162,485L162,484L161,485L162,483L159,486L155,481L160,484L160,484L157,480L157,479L151,471L152,470L150,468L151,467L149,463L149,461L151,459L150,451L146,444L144,436L141,436L140,435L142,433L140,427L140,426L137,418L140,416L144,418L146,417L147,419L150,421L150,420L154,421L154,419L155,419L160,421L161,420L162,422L165,422L170,416L173,416L174,418L175,417L179,407L181,407L181,404L182,404L182,402L185,402L186,400L197,391L200,387L204,378L211,371L210,370L213,366L210,357L211,352L220,354L221,351L225,350L225,349L228,347L229,344L233,344L236,339L240,339L243,331L249,328L251,325L254,324L256,325L260,322Z", "x": 211, "y": 397}, "台東縣": {"d": "M346,560L350,561L356,560L356,562L357,564L355,565L356,567L362,571L360,573L359,574L357,574L354,571L351,570L348,566L347,566L347,563L345,560L346,560ZM344,458L347,458L347,462L345,464L347,466L346,466L345,466L344,464L341,463L342,461L340,459L340,458L344,458ZM246,430L246,427L245,426L246,425L242,423L240,419L241,418L239,414L239,409L244,402L245,401L245,398L248,397L248,395L246,393L250,384L249,378L248,377L250,375L251,373L253,372L252,369L254,362L257,361L263,354L265,355L273,351L276,354L279,363L287,365L290,369L295,367L297,368L300,378L303,379L304,381L306,380L307,381L310,386L313,384L317,384L318,377L317,374L318,372L320,372L321,366L323,364L322,363L323,360L326,357L326,351L333,342L330,340L330,337L333,331L337,327L341,327L343,329L345,328L342,337L340,349L337,350L335,353L332,363L333,364L329,368L331,374L330,380L332,382L334,381L329,383L327,386L325,386L323,388L320,399L318,403L318,404L313,411L312,411L310,417L304,426L300,426L297,429L296,432L298,438L295,440L295,444L286,452L280,455L271,462L268,473L263,479L259,496L250,517L251,532L248,534L245,535L245,533L241,532L238,529L235,530L235,527L237,527L236,526L235,525L232,522L235,520L234,517L233,515L230,515L230,513L227,511L229,508L228,505L231,505L234,503L232,497L228,495L228,492L230,489L226,479L226,477L228,476L227,473L228,471L228,469L233,461L234,458L233,456L237,456L241,455L243,451L249,451L250,448L250,443L252,441L252,437L250,435L246,434L245,433L246,430Z", "x": 280, "y": 417}, "花蓮縣": {"d": "M338,169L345,173L349,173L352,174L356,177L361,177L362,178L360,175L364,174L364,172L366,174L367,172L365,171L364,169L366,168L369,172L369,170L373,174L375,173L375,174L388,178L385,183L384,187L371,198L370,202L371,208L364,216L364,222L369,230L366,237L365,235L362,238L363,243L361,256L357,266L357,273L353,280L354,283L350,295L350,304L347,308L346,314L347,319L348,319L345,328L343,329L341,327L337,327L333,331L330,337L330,340L333,342L326,351L326,357L323,360L322,363L323,364L321,366L320,372L318,372L317,374L318,377L317,383L313,384L310,386L307,381L305,381L300,378L297,368L295,367L290,369L287,365L279,363L276,353L273,351L271,352L274,350L275,347L271,345L270,343L269,344L267,342L265,341L265,340L268,337L267,335L271,334L272,330L269,329L275,326L276,324L273,322L277,317L278,314L281,315L282,313L285,313L288,315L291,312L290,308L292,306L291,304L291,302L295,303L297,300L299,301L300,300L304,289L303,287L305,281L305,279L303,277L303,274L300,273L299,270L303,268L303,265L304,262L305,259L309,251L308,248L310,247L310,240L311,237L310,236L308,235L308,233L312,225L311,222L318,217L317,215L318,212L311,208L312,201L315,200L318,198L322,197L321,193L322,190L327,188L327,184L329,182L331,179L333,179L335,176L336,171L338,169Z", "x": 324, "y": 274}, "澎湖縣": {"d": "M22,365L23,365L22,368L20,369L20,371L19,370L18,370L19,368L17,366L22,365ZM30,335L31,336L33,336L33,339L34,339L33,341L33,342L29,342L31,340L30,335ZM45,287L47,287L48,289L49,291L47,292L47,293L47,294L49,294L47,295L49,297L49,300L52,299L51,303L52,303L53,300L53,302L54,302L55,299L56,299L56,300L57,301L57,301L58,302L58,300L60,303L60,306L62,308L59,308L58,307L58,307L58,307L54,307L48,312L49,313L48,316L47,315L43,316L43,313L40,313L39,310L38,310L38,309L39,308L40,312L43,312L43,314L44,312L46,313L47,309L46,308L43,309L41,308L43,308L43,306L44,306L43,305L41,307L42,304L41,303L43,303L45,301L45,305L46,304L47,305L47,303L48,302L48,300L49,299L47,297L48,296L45,296L46,293L44,289L42,290L41,291L40,290L38,294L34,295L35,300L33,301L34,306L31,305L26,307L28,304L30,305L32,304L32,302L30,301L30,300L32,301L33,298L31,297L33,292L34,292L34,290L35,290L35,293L37,293L40,290L40,288L45,287ZM49,273L51,275L48,277L48,279L46,276L49,273Z", "x": 44, "y": 302}, "新竹市": {"d": "M257,109L253,108L252,104L250,106L247,105L251,100L250,96L254,87L253,85L257,85L260,88L264,89L270,93L271,94L270,95L272,101L270,102L269,99L266,98L265,98L265,100L262,100L260,104L258,104L257,109Z", "x": 260, "y": 99}, "新竹縣": {"d": "M330,130L332,133L329,136L330,141L327,144L326,144L325,146L323,148L321,149L317,156L315,157L308,158L308,153L301,146L302,145L301,143L294,145L290,144L288,145L285,144L282,146L278,146L277,142L279,141L280,139L276,136L278,135L280,130L279,127L277,125L275,126L271,121L268,121L269,119L266,119L265,118L263,114L261,114L263,112L263,109L260,111L259,110L258,110L257,109L258,104L260,104L262,100L264,100L265,98L266,98L269,99L270,102L271,101L272,100L270,95L271,94L267,91L260,89L258,86L255,85L258,82L262,72L264,70L266,71L268,69L270,70L274,70L276,71L276,76L281,78L284,78L284,80L285,80L291,80L292,84L291,87L295,89L294,90L299,91L299,93L301,92L302,94L305,93L306,95L308,95L308,97L314,101L315,102L314,106L315,108L314,112L317,112L320,115L320,117L322,117L322,121L324,123L323,126L325,129L328,131L330,130Z", "x": 289, "y": 112}, "屏東縣": {"d": "M170,513L171,514L171,516L166,519L165,519L167,515L170,513ZM177,494L176,485L180,474L178,468L178,461L181,454L181,442L184,431L187,431L190,432L193,431L197,432L205,425L211,423L212,424L213,423L214,427L215,427L218,426L221,423L224,423L229,426L232,431L234,430L234,428L241,426L242,428L244,427L245,428L246,434L251,436L252,441L250,443L251,447L249,451L243,451L241,455L237,456L233,456L234,458L233,461L229,466L227,473L228,476L226,477L226,480L230,489L228,492L228,495L232,497L234,503L231,505L228,505L229,508L227,511L230,513L230,515L233,515L235,519L235,520L232,522L235,525L236,526L237,527L235,527L235,530L238,529L241,532L245,533L246,535L251,532L251,539L250,541L251,550L249,552L250,555L252,556L250,563L251,569L250,570L247,574L243,576L242,578L242,583L245,588L246,592L244,592L243,589L241,588L239,586L233,584L230,581L227,583L226,588L224,588L223,586L222,586L222,578L219,574L218,570L219,567L219,565L221,564L220,560L222,558L222,556L220,551L217,538L215,534L212,531L211,523L202,511L182,499L178,494L177,494Z", "x": 226, "y": 505}}, "nation": "M418,87L418,87L418,88L415,88L414,86L415,87L416,85L418,87ZM419,63L412,65L409,70L407,71L406,74L401,79L397,87L395,100L397,106L399,109L399,119L402,126L406,128L404,129L405,130L404,131L405,132L403,133L404,140L399,142L399,144L399,146L401,147L401,148L402,149L399,150L396,152L395,155L393,157L391,161L391,168L388,174L388,179L385,183L384,187L371,198L370,202L371,208L364,216L364,222L369,230L366,237L365,235L362,238L363,243L361,256L357,266L357,273L353,280L354,283L350,295L350,304L347,308L346,314L347,319L348,319L342,337L340,348L340,349L337,350L335,353L332,363L333,364L329,368L330,371L331,374L330,380L331,381L334,381L329,383L327,386L324,387L322,392L320,399L318,403L318,404L313,411L311,412L309,418L306,423L304,424L304,426L300,426L297,429L296,432L298,434L298,438L295,440L295,444L286,452L280,455L271,462L269,468L268,473L265,477L263,479L259,496L250,517L250,527L251,534L250,541L251,550L249,552L250,555L252,556L250,563L251,569L250,570L247,574L243,576L242,582L246,591L244,592L243,589L241,588L239,586L233,584L230,581L227,583L226,588L224,588L223,586L222,586L222,578L219,574L218,570L219,567L219,565L221,564L220,560L222,558L222,556L220,551L217,538L215,534L212,531L212,528L210,522L205,516L202,511L191,504L182,499L178,496L178,494L172,493L162,485L162,484L161,485L162,483L159,486L155,481L158,483L158,482L160,484L160,484L158,481L157,480L157,479L151,471L152,470L150,468L151,467L149,462L151,459L151,457L150,456L151,455L150,451L146,444L144,436L141,436L140,435L142,433L140,427L140,426L137,417L137,413L135,409L134,409L135,407L132,404L127,400L119,395L116,391L114,391L116,384L119,381L119,376L122,367L123,362L124,358L125,352L127,350L127,346L130,339L131,337L134,336L134,338L134,336L135,336L134,336L136,335L135,333L134,335L133,333L133,330L134,329L133,329L134,326L134,326L134,325L131,326L131,325L133,324L133,322L134,320L134,319L137,318L135,318L130,319L129,318L129,314L133,314L134,312L132,307L132,306L133,301L132,300L132,298L131,297L132,294L130,296L128,294L130,292L133,282L134,280L136,276L136,273L135,268L137,265L137,265L141,261L143,259L142,258L144,257L146,252L150,250L151,245L154,243L154,239L158,236L160,232L163,229L163,221L167,218L170,216L171,215L170,215L172,211L173,208L175,206L174,205L175,204L177,200L180,199L183,195L182,194L184,195L187,188L186,187L187,186L188,186L192,177L198,171L200,167L207,156L214,149L222,128L228,124L229,121L232,118L239,116L244,111L246,107L251,100L250,99L250,96L252,90L254,87L253,85L255,85L258,82L262,72L269,64L268,62L270,59L275,53L284,48L292,45L300,41L305,40L305,39L305,40L308,39L311,40L313,40L314,38L318,39L328,35L328,31L330,33L333,30L330,29L331,27L333,27L338,17L341,16L342,14L347,11L347,10L348,11L350,11L351,9L353,10L358,9L364,12L367,15L367,19L368,20L369,20L370,23L372,25L375,25L377,23L375,28L376,29L378,30L378,32L381,32L384,33L387,32L389,33L388,33L389,34L394,34L393,37L397,37L396,38L396,39L399,38L408,39L412,38L411,40L412,41L411,45L411,47L413,48L413,49L413,54L416,56L421,55L422,56L423,58L424,57L425,58L425,60L419,63ZM123,313L125,314L125,315L123,315L122,317L121,316L120,317L122,317L120,317L121,318L121,319L120,318L118,318L120,319L120,320L118,321L119,320L118,319L118,321L117,321L118,318L117,318L117,320L116,321L115,320L116,321L114,321L114,324L112,324L113,322L111,324L113,328L109,323L110,322L123,313ZM346,560L350,561L356,560L356,562L357,564L355,565L356,567L362,571L360,573L359,574L358,573L357,574L354,571L351,570L348,566L347,566L347,563L345,560L346,560ZM344,458L347,458L347,462L345,464L347,466L346,466L345,466L344,464L341,463L342,461L340,459L340,458L344,458ZM22,365L23,365L22,368L20,369L20,371L19,370L18,370L19,368L17,366L22,365ZM30,335L31,336L33,336L33,338L33,338L33,339L34,339L34,340L33,341L33,342L29,342L31,340L31,336L30,335L30,335ZM45,287L46,288L47,287L48,289L49,291L47,292L47,293L47,294L49,294L47,295L48,296L49,297L49,300L52,299L51,300L51,303L52,303L52,301L53,300L53,302L54,302L55,299L56,299L56,300L57,301L57,301L58,302L58,300L60,303L60,306L62,307L62,308L59,308L58,307L58,307L58,307L58,307L54,307L53,309L52,309L48,312L49,313L48,314L48,316L47,315L43,316L43,315L43,313L40,313L39,310L38,310L38,309L39,308L39,310L40,311L40,312L41,313L42,311L43,312L43,314L44,312L46,313L47,312L46,311L48,310L47,309L46,308L43,309L41,308L43,308L43,306L44,306L43,305L41,307L42,304L41,303L43,303L45,301L44,304L45,303L45,305L46,304L47,305L47,304L47,303L48,302L48,300L49,299L47,297L48,297L48,296L47,297L45,296L46,293L44,289L42,290L41,291L40,290L38,294L34,295L35,300L33,301L34,306L31,305L30,306L26,307L28,304L30,305L32,304L32,302L30,301L30,300L31,301L32,301L32,299L33,298L31,297L33,292L34,292L34,290L35,290L35,293L37,293L40,290L39,290L40,288L45,287ZM49,273L51,275L48,277L48,279L46,276L49,273ZM170,513L171,514L171,516L166,519L165,519L167,516L167,515L170,513Z"};
+const K=Math.cos(23.65*Math.PI/180),S=600/3.5;
+const P=(lo,la)=>[(lo-119.3)*K*S,(25.35-la)*S];
+const VB='10 4 424 592';
+const nm=s=>s.replace('台','臺');
+// approx density (persons/km2), 2024 year-end, rounded
+const DEN={'台北市':9160,'新竹市':4370,'嘉義市':4380,'基隆市':2720,'新北市':1970,'桃園市':1910,'台中市':1290,'彰化縣':1150,'高雄市':930,'澎湖縣':850,'台南市':850,'雲林縣':510,'新竹縣':410,'苗栗縣':290,'屏東縣':290,'嘉義縣':250,'宜蘭縣':210,'南投縣':120,'花蓮縣':70,'台東縣':60};
+const BR=[200,500,1000,2000,5000];
+const ORRD=['#fef0d9','#fdd49e','#fdbb84','#fc8d59','#e34a33','#b30000'];
+const cls=v=>BR.filter(b=>v>=b).length;
+const RB=t=>`hsl(${Math.round(270-270*t)},90%,${Math.round(50+12*Math.sin(t*Math.PI*2))}%)`;
+const CITY=[['臺北',121.56,25.04],['新北',121.46,25.01],['基隆',121.74,25.13],['桃園',121.30,24.99],['新竹',120.97,24.80],['苗栗',120.82,24.56],['臺中',120.68,24.14],['彰化',120.54,24.08],['南投',120.69,23.91],['雲林',120.53,23.70],['嘉義',120.45,23.48],['臺南',120.21,22.99],['高雄',120.30,22.63],['屏東',120.49,22.67],['宜蘭',121.75,24.75],['花蓮',121.60,23.98],['臺東',121.14,22.76],['馬公',119.57,23.57]];
+const HWY=[[121.72,25.12],[121.55,25.06],[121.38,25.05],[121.27,24.98],[121.01,24.81],[120.83,24.55],[120.65,24.18],[120.52,24.03],[120.47,23.69],[120.42,23.47],[120.32,23.30],[120.25,23.02],[120.33,22.65]];
+const RAIL=[[121.74,25.13],[121.80,24.95],[121.75,24.75],[121.85,24.55],[121.60,23.98],[121.37,23.35],[121.14,22.76],[120.90,22.33],[120.62,22.37],[120.49,22.67],[120.30,22.63]];
+const RIV=[[[121.40,24.85],[121.47,25.00],[121.45,25.13],[121.41,25.18]],[[121.20,24.25],[120.85,24.25],[120.57,24.27]],[[121.15,23.85],[120.85,23.83],[120.55,23.80],[120.25,23.83]],[[120.75,23.10],[120.60,22.90],[120.45,22.55]],[[121.40,24.50],[121.65,24.70],[121.82,24.73]],[[121.25,23.30],[121.40,23.40],[121.50,23.47]],[[120.65,23.55],[120.40,23.38],[120.15,23.40]]];
+const RIDGE=[[[121.62,24.62],[121.35,24.2],[121.2,23.8],[121.05,23.4],[120.95,23.0],[120.85,22.6],[120.82,22.15]],[[121.55,24.85],[121.23,24.38],[121.05,24.1]],[[120.95,23.6],[120.9,23.3]],[[121.5,23.8],[121.4,23.4],[121.2,23.0]]];
+const PEAK=[['玉山',120.957,23.47],['雪山',121.23,24.38]];
+const TY=[[122.6,21.6],[121.9,22.4],[121.3,23.1],[120.8,23.8],[120.4,24.5],[120.1,25.2]];
+const pl=a=>a.map(q=>P(...q).map(v=>v.toFixed(1)).join(',')).join(' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+// land test (point in polygon over nation rings)
+const RINGS=G.nation.split('M').filter(Boolean).map(r=>r.replace('Z','').split('L').map(p=>p.split(',').map(Number)));
+const inLand=(x,y)=>{let c=false;for(const r of RINGS){for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}}return c};
+// ridge distance field
+const RSEG=RIDGE.map(r=>r.map(q=>P(...q)));
+const dSeg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1];let t=((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy);t=Math.max(0,Math.min(1,t));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)};
+const dR=(x,y)=>Math.min(...RSEG.flatMap(r=>r.slice(1).map((b,i)=>dSeg(x,y,r[i],b))));
+const CELL=7,CELLS=[];
+for(let y=8;y<596;y+=CELL)for(let x=12;x<432;x+=CELL){const cx=x+CELL/2,cy=y+CELL/2;if(inLand(cx,cy)){const d=dR(cx,cy);
+ const rain=1300+3100*Math.exp(-((d/42)**2))+900*Math.exp(-(((cx-390)**2+(cy-90)**2)/(70**2)))-200*(cx<120?1:0);
+ const anom=1.5-0.0045*cy-1.6*Math.exp(-((d/38)**2))+0.9*Math.exp(-(((cx-355)**2+(cy-55)**2)/(40**2)))+0.7*Math.exp(-(((cx-215)**2+(cy-410)**2)/(35**2)));
+ CELLS.push([x,y,rain,anom])}}
+// shelters
+seed=11;const SH=[];while(SH.length<34){const c=CITY[Math.floor(rnd()*CITY.length)];const[x,y]=P(c[1]+(rnd()-.5)*.25,c[2]+(rnd()-.5)*.25);if(inLand(x,y))SH.push([x,y])}
+// global defs
+document.getElementById('gdefs').innerHTML=`<clipPath id="cL"><path d="${G.nation}"/></clipPath>
+<filter id="fB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="fR" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="3"/><feDiffuseLighting lighting-color="#fff" surfaceScale="3"><feDistantLight azimuth="315" elevation="40"/></feDiffuseLighting></filter>
+<filter id="fS" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="4" dy="6" stdDeviation="5" flood-color="#0b2236" flood-opacity=".45"/></filter>
+<filter id="fDeut" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values=".367 .861 -.228 0 0 .280 .673 .047 0 0 -.012 .043 .969 0 0 0 0 0 1 0"/></filter>
+<filter id="fProt" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values=".152 1.053 -.205 0 0 .115 .786 .099 0 0 -.004 -.048 1.052 0 0 0 0 0 1 0"/></filter>
+<filter id="fGray" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/></filter>
+<pattern id="pH" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="1.4"/></pattern>
+<pattern id="pH2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#555" stroke-width="1.4"/></pattern>`;
+// layer builders
+const L={
+ sea:c=>`<rect x="0" y="0" width="444" height="600" fill="${c}"/>`,
+ land:(f,s='none',w=0,ex='')=>`<path d="${G.nation}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" ${ex}/>`,
+ cty:(fn,s='#fff',w=.8)=>Object.entries(G.c).map(([k,v])=>`<path d="${v.d}" fill="${fn(k)}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`).join(''),
+ relief:(op=.55)=>`<g clip-path="url(#cL)" opacity="${op}"><g filter="url(#fB)">${RSEG.map(r=>`<polyline points="${r.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#6b5a45" stroke-width="44" stroke-linecap="round" opacity=".55"/><polyline points="${r.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#3e3226" stroke-width="16" stroke-linecap="round" opacity=".6"/>`).join('')}</g><rect x="0" y="0" width="444" height="600" filter="url(#fR)" opacity=".5" style="mix-blend-mode:multiply"/></g>`,
+ riv:(c='#3b7fc4',w=1.6)=>RIV.map(r=>`<polyline points="${pl(r)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join(''),
+ hwy:(c='#c0392b',w=2.4)=>`<polyline points="${pl(HWY)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`,
+ rail:(c='#222',w=1.6)=>`<polyline points="${pl(RAIL)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="6 3" stroke-linejoin="round"/>`,
+ grat:(c='#7a8a96')=>[120,121,122].map(l=>{const[x]=P(l,24);return`<line x1="${x}" y1="0" x2="${x}" y2="600" stroke="${c}" stroke-width=".8"/><text x="${x+3}" y="16" font-size="11" fill="${c}">${l}°E</text>`}).join('')+[22,23,24,25].map(l=>{const[,y]=P(121,l);return`<line x1="0" y1="${y}" x2="444" y2="${y}" stroke="${c}" stroke-width=".8"/><text x="16" y="${y-3}" font-size="11" fill="${c}">${l}°N</text>`}).join(''),
+ cities:(o={})=>{const list=o.only?CITY.filter(c=>o.only.includes(c[0])):CITY;const fs=o.fs||13,col=o.col||'#1b2126',r=o.r||3,halo=o.halo!==false;return list.map(([n,lo,la])=>{const[x,y]=P(lo,la);const left=x>330;return`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.dot||col}" stroke="#fff" stroke-width="1"/><text x="${left?x-6:x+6}" y="${y+4}" font-size="${fs}" font-weight="${o.fw||500}" fill="${col}" text-anchor="${left?'end':'start'}" ${halo?'stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round"':''} font-family="${o.ff||'Noto Sans TC,sans-serif'}">${n}</text>`}).join('')},
+ peaks:(c='#5a4632')=>PEAK.map(([n,lo,la])=>{const[x,y]=P(lo,la);return`<path d="M${x-6},${y+5}L${x},${y-6}L${x+6},${y+5}Z" fill="${c}"/><text x="${x+8}" y="${y+4}" font-size="12" fill="${c}" stroke="#fff" stroke-width="3" paint-order="stroke">${n}</text>`}).join(''),
+ shelt:(fancy)=>SH.map(([x,y])=>fancy?`<g transform="translate(${x-6},${y-7})"><path d="M0,6L6,0L12,6V14H0Z" fill="#e8c36a" stroke="#6b4f1d" stroke-width=".8"/><rect x="4" y="8" width="4" height="6" fill="#6b4f1d"/><path d="M5,2.5h2M6,1.5v2" stroke="#c0392b" stroke-width=".9"/><circle cx="10" cy="4" r="1.5" fill="#3b7fc4"/></g>`:`<circle cx="${x}" cy="${y}" r="4.2" fill="#2e6b3f" stroke="#fff" stroke-width="1.3"/>`).join(''),
+ field:(key,col)=>`<g clip-path="url(#cL)">${CELLS.map(c=>`<rect x="${c[0]}" y="${c[1]}" width="${CELL+.4}" height="${CELL+.4}" fill="${col(key=='rain'?c[2]:c[3])}"/>`).join('')}</g>`,
+ typh:(cone='#c8402a',line='#8f1d0e',w=3)=>{const pts=TY.map(q=>P(...q));const lft=[],rgt=[];pts.forEach((p,i)=>{const r=6+i*9;const a=pts[Math.min(i+1,pts.length-1)],b=pts[Math.max(i-1,0)];const dx=a[0]-b[0],dy=a[1]-b[1],l=Math.hypot(dx,dy);lft.push([p[0]-dy/l*r,p[1]+dx/l*r]);rgt.push([p[0]+dy/l*r,p[1]-dx/l*r])});const poly=lft.concat(rgt.reverse()).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');return`<polygon points="${poly}" fill="${cone}" fill-opacity=".22" stroke="${cone}" stroke-width="1" stroke-dasharray="4 3"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${line}" stroke-width="${w}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${w*1.2}" fill="#fff" stroke="${line}" stroke-width="${w*.7}"/>`).join('')}`},
+ north:(x,y,s=1,fancy)=>fancy?`<g transform="translate(${x},${y}) scale(${s})"><circle r="30" fill="#fff" stroke="#222" stroke-width="2"/><circle r="24" fill="none" stroke="#222" stroke-width="1"/><path d="M0,-30L7,0L0,30L-7,0Z" fill="#222"/><path d="M-30,0L0,-7L30,0L0,7Z" fill="#888"/><text y="-36" text-anchor="middle" font-size="16" font-weight="700">N</text></g>`:`<g transform="translate(${x},${y}) scale(${s})"><path d="M0,-14L6,6L0,2L-6,6Z" fill="#1b2126"/><text y="22" text-anchor="middle" font-size="12" fill="#1b2126">N</text></g>`,
+ scale:(x,y,c='#1b2126')=>{const w=S/111.32*100;return`<g transform="translate(${x},${y})" fill="${c}" font-size="12"><rect width="${w/2}" height="4"/><rect x="${w/2}" width="${w/2}" height="4" fill="none" stroke="${c}" stroke-width="1"/><text y="18">0</text><text x="${w}" y="18" text-anchor="end">100 km</text></g>`},
+ legend:(x,y,title,cols,labs,o={})=>`<g transform="translate(${x},${y})" font-size="${o.fs||12.5}" fill="#1b2126">${o.box?`<rect x="-8" y="-20" width="${o.bw||112}" height="${cols.length*(o.gap||18)+30}" fill="#fff" stroke="#111" stroke-width="2"/>`:''}<text y="-4" font-weight="700" font-size="${(o.fs||12.5)+.5}">${title}</text>${cols.map((c,i)=>`<rect y="${6+i*(o.gap||18)}" width="16" height="12" fill="${c}" stroke="#999" stroke-width=".4"/><text x="22" y="${16+i*(o.gap||18)}">${labs[i]}</text>`).join('')}</g>`,
+ label:(x,y,t,fs=15,fw=700,c='#1b2126',anc='start')=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="${fw}" fill="${c}" text-anchor="${anc}" font-family="Noto Serif TC,serif">${t}</text>`,
+ ctyNames:(fs=11,c='#333')=>Object.entries(G.c).map(([k,v])=>`<text x="${v.x}" y="${v.y}" font-size="${fs}" fill="${c}" text-anchor="middle" stroke="#fff" stroke-width="2.5" paint-order="stroke">${nm(k)}</text>`).join('')
+};
+const DLAB=['未滿 200','200–499','500–999','1,000–1,999','2,000–4,999','5,000 以上'];
+const svg=(c,lbl,vb=VB)=>`<svg viewBox="${vb}" role="img" aria-label="${esc(lbl)}" font-family="Noto Sans TC,sans-serif">${c}</svg>`;
+const put=(id,h)=>{document.getElementById(id).innerHTML=h};
+const den=k=>ORRD[cls(DEN[k])];
+const denRB=k=>RB(Math.min(1,Math.log10(DEN[k]/50)/Math.log10(10000/50)));
+// HERO
+put('heroA',svg(L.sea('#5fa8d3')+L.grat('#2b4a63')+L.cty(denRB,'#000',1.6)+L.relief(.6)+L.riv('#0a3dff',2.2)+L.hwy('#e01b1b',3)+L.rail('#000',2.2)+L.shelt(true)+L.peaks('#000')+L.cities({fs:13,fw:700,halo:false,col:'#000'})+L.north(390,500,1,true)+L.ctyNames(10,'#000')+`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`,'加法：所有圖層疊在一起的臺灣人口密度圖'));
+put('heroB',svg(L.sea('#eef2f5')+L.cty(den,'#fff',.9)+L.cities({only:['臺北','新竹','嘉義'],fs:14,fw:700})+L.label(22,48,'臺灣人口密度',20)+`<text x="22" y="68" font-size="12" fill="#56616b">各縣市，2024 年底（約值）</text>`+L.legend(330,420,'人／km²',ORRD,DLAB)+L.scale(36,560),'減法：只保留人口密度面量、圖例與三個地名'));
+// CONTRAST
+const hex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0),f(8),f(4)]};
+const lum=c=>{const t=c.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*t[0]+.7152*t[1]+.0722*t[2]};
+const rgb=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`;
+const drawCtr=()=>{const t=+document.getElementById('ctr').value/100;const landL=46+50*t;const land=hex(30,12-8*t,landL);const tr=hex(8,70,40);const sea=hex(205,25-15*t,40+52*t);
+ const r1=lum(land),r2=lum(tr);const cr=((Math.max(r1,r2)+.05)/(Math.min(r1,r2)+.05)).toFixed(1);
+ put('ctrMap',svg(L.sea(rgb(sea))+L.land(rgb(land),rgb(hex(30,10,landL-12)),1)+L.cty(()=>'none',rgb(hex(30,8,landL-14)),.8)+L.cities({only:['臺北','臺中','高雄','花蓮'],fs:13,col:t>.5?'#3d4750':'#2a2a2a'})+L.typh(rgb(tr),rgb(tr),3)+L.label(24,580,'颱風（虛構）路徑',14,700,rgb(tr)),'颱風路徑與底圖的明度對比示意'));
+ put('ctrRead',`路徑與陸地的亮度對比：<b>${cr} : 1</b>　${cr<2?'幾乎融為一體。':cr<4.5?'看得到，但需要找。':'路徑自然浮現，底圖退為背景。'}`)};
+document.getElementById('ctr').addEventListener('input',drawCtr);drawCtr();
+// visual variables row
+const VV=[['明度','<rect x="10" y="20" width="35" height="35" fill="#bbb"/><rect x="55" y="20" width="35" height="35" fill="#333"/>'],['彩度','<rect x="10" y="20" width="35" height="35" fill="#a99a94"/><rect x="55" y="20" width="35" height="35" fill="#d8341a"/>'],['大小','<circle cx="27" cy="38" r="6" fill="#555"/><circle cx="72" cy="38" r="17" fill="#555"/>'],['線寬','<line x1="8" y1="28" x2="92" y2="28" stroke="#555" stroke-width="1"/><line x1="8" y1="50" x2="92" y2="50" stroke="#555" stroke-width="7"/>'],['紋理密度','<rect x="10" y="20" width="35" height="35" fill="url(#pH2)" stroke="#999"/><rect x="55" y="20" width="35" height="35" fill="url(#pH)" stroke="#999"/>']];
+put('vars',VV.map(([n,s])=>`<div class="plate"><svg viewBox="0 0 100 70" role="img" aria-label="${n}">${s}</svg><div class="cap">${n}</div></div>`).join(''));
+// LEGIBILITY
+const drawLeg=v=>{const good=v==1;put('legMap',svg(L.sea(good?'#eef2f5':'#cfd8de')+L.land(good?'#fff':'#e6dcc8','#8c9aa5',.8)+(good?'':L.relief(.5))+L.cty(()=>'none',good?'#c9d1d7':'#a79c88',.7)+L.shelt(!good)+L.cities(good?{only:['臺北','臺中','臺南','高雄','花蓮','臺東'],fs:15,fw:700,col:'#1b2126'}:{fs:11,fw:300,halo:false,col:'#6b5a45',ff:'Noto Serif TC,serif'})+(good?L.legend(330,420,'圖例',['#2e6b3f'],['避難收容處所'],{}).replace('<rect y="6" width="16" height="12"','<circle cx="8" cy="12" r="5"'):`<text x="300" y="440" font-size="9" fill="#6b5a45" font-family="Noto Serif TC,serif">▲建築物圖示＝收容處所</text>`),good?'修改後：簡單圓點符號與清晰地名':'修改前：複雜圖示符號與細字地名'));
+ put('legRead',good?'簡單圓點、單一顏色、字重適中並加光暈的地名：讀者一眼就能數出分布的疏密。':'每個收容處所都是一棟小房子，地名細、淺、壓在地形紋理上。請試著數出臺北附近有幾處。');
+ document.querySelectorAll('[data-leg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.leg==v))};
+document.querySelectorAll('[data-leg]').forEach(b=>b.addEventListener('click',()=>drawLeg(+b.dataset.leg)));drawLeg(0);
+// FIGURE-GROUND
+const fg={};const drawFg=()=>{const T='台東縣';const sea=fg.sea?'#c9dbe8':'#d9d9d6';const base=fg.sea?'#f4f1ea':'#d9d9d6';
+ const fill=k=>k==T?(fg.mute?'#c8402a':'#d98c7a'):(fg.mute?'#ebe7df':(fg.sea?['#e9d8b4','#d6e3c3','#efc9b8','#cfdcea','#e6d3e6'][k.charCodeAt(1)%5]:['#cfcfcb','#d4d0c4','#cbd0cc','#d0cbc8','#d6d6d0'][k.charCodeAt(1)%5]));
+ put('fgMap',svg(L.sea(sea)+L.land(base,'none',0,fg.shadow?'filter="url(#fS)"':'')+L.cty(fill,fg.mute?'#fff':'#9aa0a3',.8)+(fg.edge?`<path d="${G.c[T].d}" fill="none" stroke="#5a1a0e" stroke-width="2.4" stroke-linejoin="round"/>`:'')+L.label(G.c[T].x+22,G.c[T].y+30,'臺東縣',16,700,'#1b2126'),'圖形與背景分離示意：找出臺東縣'))};
+document.querySelectorAll('[data-fg]').forEach(c=>c.addEventListener('change',()=>{fg[c.dataset.fg]=c.checked;drawFg()}));drawFg();
+// HIERARCHY
+const drawHi=m=>{const th=m=='the';put('hiMap',svg(L.sea(th?'#eef2f5':'#cfe3f1')+(th?L.cty(den,'#fff',.8):L.land('#f3efe4','#6f8fa8',1)+L.relief(.45)+L.cty(()=>'none','#8b7f6e',.8))+L.riv(th?'#b9c7d2':'#3b7fc4',th?.9:1.6)+L.hwy(th?'#b8b2ac':'#c0392b',th?1:2.4)+L.rail(th?'#b8b2ac':'#222',th?.8:1.4)+(th?'':L.peaks())+L.cities(th?{only:['臺北','臺中','高雄'],fs:13,col:'#3d4750',r:2}:{fs:13})+(th?L.legend(330,420,'人／km²',ORRD,DLAB):''),th?'專題地圖：人口密度為第一層':'參考地圖：各要素層次平緩'));
+ put('hiRead',th?'第一層：人口密度面量；第二層：圖例與三個主要都市；道路與河川降為淺灰細線，需要時才看得到。':'道路、鐵路、河川、地名、山峰與地形的視覺重量相近，讀者可依需要自由查找。');
+ document.querySelectorAll('[data-hi]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hi==m))};
+document.querySelectorAll('[data-hi]').forEach(b=>b.addEventListener('click',()=>drawHi(b.dataset.hi)));drawHi('ref');
+// BALANCE (page 420x594)
+const mini=(tx,ty,s)=>`<g transform="translate(${tx},${ty}) scale(${s})">${L.cty(den,'#fff',.8/s)}</g>`;
+const BA=[
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(205,250,.62)}<rect x="14" y="14" width="190" height="120" fill="#1b2126"/>${L.label(26,52,'臺灣人口密度',22,700,'#fff')}<g transform="translate(26,76)">${ORRD.map((c,i)=>`<rect x="${i*28}" y="0" width="26" height="14" fill="${c}"/>`).join('')}</g><text x="26" y="118" fill="#fff" font-size="11">人／km²（2024，約值）</text>${L.north(40,180,1.6,true)}${L.scale(24,230)}`,r:'所有深色、密集的元素都擠在左上角，地圖被推到右下並被切掉。視線一直被拉往角落。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${L.label(210,40,'臺灣人口密度',22,700,'#1b2126','middle')}${mini(122,56,.42)}${L.legend(150,330+120,'人／km²',ORRD,DLAB).replace('translate(150,450)','translate(150,452)')}`,r:'每個元素都置中，看似整齊；但地圖被壓得很小，東西兩側海域大片空著，圖例佔去下方三分之一。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(-8,8,.92)}${L.label(22,48,'臺灣人口密度',22,700,'#1b2126')}<text x="22" y="70" font-size="12" fill="#56616b">各縣市，2024 年底（約值）</text>${L.legend(312,380,'人／km²',ORRD,DLAB)}${L.scale(22,560)}`,r:'地圖放大並稍微偏左，標題放在西側海峽，圖例放進東側太平洋。不對稱，但每一側都有重量，整體站得住。'}];
+const drawBa=i=>{put('baMap',svg(BA[i].d,'版面平衡示意','0 0 420 594'));put('baRead',BA[i].r);document.querySelectorAll('[data-ba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ba==i))};
+document.querySelectorAll('[data-ba]').forEach(b=>b.addEventListener('click',()=>drawBa(+b.dataset.ba)));drawBa(0);
+// TASK
+const seqRain=v=>{const c=['#ffffcc','#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#0c2c84'];return c[Math.max(0,Math.min(6,Math.floor((v-1200)/550)))]};
+const TK=[
+ {n:'找位置',m:()=>L.sea('#e3edf4')+L.land('#fbfaf6','#9fb3c2',.8)+L.cty(()=>'none','#d5d9dc',.6)+L.hwy('#c0392b',2.6)+L.rail('#3d4750',1.4)+L.cities({fs:13}),k:'地名、道路、鐵路、縣市界',x:'統計數值、地形、網格'},
+ {n:'比較差異',m:()=>L.sea('#eef2f5')+L.cty(den,'#fff',.8)+L.legend(330,420,'人／km²',ORRD,DLAB),k:'分級面量、圖例',x:'道路、河川、絕大多數地名'},
+ {n:'辨識空間模式',m:()=>L.sea('#eef2f5')+L.field('rain',seqRain)+L.land('none','#6b7c88',.6)+L.legend(330,420,'年雨量 mm',['#ffffcc','#7fcdbb','#1d91c0','#0c2c84'],['少','','','多']),k:'連續雨量面、海岸線',x:'縣市界（會把連續現象切碎）、地名'},
+ {n:'溝通風險',m:()=>L.sea('#eef0f1')+L.land('#f6f5f2','#b5bcc1',.7)+L.cities({only:['臺北','臺中','高雄','花蓮'],fs:12,col:'#6b757d',r:2})+L.typh('#c8402a','#8f1d0e',3)+L.label(286,556,'颱風（虛構）預測路徑',14,700,'#8f1d0e'),k:'路徑、潛勢範圍、少數參考地名',x:'道路、河川；底圖改為低彩度'},
+ {n:'支援決策',m:()=>L.sea('#e3edf4')+L.land('#fbfaf6','#9fb3c2',.8)+L.cty(()=>'none','#d5d9dc',.6)+L.riv('#7fa9cf',1.4)+L.hwy('#8d959b',2)+L.shelt(false)+L.cities({only:['臺北','臺中','臺南','高雄','花蓮','臺東'],fs:12})+L.legend(330,440,'圖例',['#2e6b3f'],['避難收容處所']).replace('<rect y="6" width="16" height="12"','<circle cx="8" cy="12" r="5"'),k:'避難所、道路、河川（淹水脈絡）',x:'人口統計、地形暈渲、裝飾性元素'}];
+put('tkCtl',TK.map((t,i)=>`<button class="t" data-tk="${i}">${t.n}</button>`).join(''));
+const drawTk=i=>{put('tkMap',svg(TK[i].m(),'任務：'+TK[i].n));put('tkTab',`<tr><td data-l="保留">${TK[i].k}</td><td data-l="刪除或弱化" style="white-space:normal">${TK[i].x}</td></tr>`);document.querySelectorAll('[data-tk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tk==i))};
+document.querySelectorAll('[data-tk]').forEach(b=>b.addEventListener('click',()=>drawTk(+b.dataset.tk)));drawTk(0);
+// COLOR
+const SEQ=['#ffffcc','#c7e9b4','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#0c2c84'],DIV=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];
+const co={d:'rain',s:'seq',v:''};
+const drawCo=()=>{const rain=co.d=='rain';const lo=rain?1200:-2,hi=rain?4800:2;const t=v=>Math.max(0,Math.min(.999,(v-lo)/(hi-lo)));
+ const f=co.s=='seq'?v=>SEQ[Math.floor(t(v)*7)]:co.s=='div'?v=>DIV[Math.floor(t(v)*7)]:v=>RB(t(v));
+ const sw=co.s=='rb'?Array.from({length:7},(_,i)=>RB(i/6)):co.s=='seq'?SEQ:DIV;
+ const labs=rain?['1,200','','','3,000','','','4,800 mm']:['−2 °C','','','0','','','+2 °C'];
+ put('coMap',`<div style="${co.v?`filter:url(#${co.v})`:''}">`+svg(L.sea('#f1f3f4')+L.field(co.d,f)+L.land('none','#5b6670',.7)+L.legend(330,420,rain?'年雨量（示意）':'氣溫距平（示意）',sw,labs,{gap:17}),'色階比較')+'</div>');
+ const fit=(rain&&co.s=='seq')||(!rain&&co.s=='div');
+ put('coRead',co.s=='rb'?'彩虹色階：明度在黃色處最高、兩端反而較暗，讀者無法單憑深淺判斷大小；黃綠交界出現資料中並不存在的「邊界」。':fit?'色階類型與資料性質相符：'+(rain?'雨量只有多寡，順序色由淺到深即可。':'距平有正有負，發散色以 0 為中點，冷暖方向一目了然。'):'色階類型與資料不符：'+(rain?'雨量沒有有意義的中點，發散色會讓讀者以為中段是「正常」、兩端是「異常」。':'順序色無法表達正負方向，讀者看不出哪裡比平年冷、哪裡比平年熱。'));
+ [['cd','d'],['cs','s'],['cv','v']].forEach(([a,k])=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]==co[k])))};
+[['cd','d'],['cs','s'],['cv','v']].forEach(([a,k])=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.addEventListener('click',()=>{co[k]=b.dataset[a];drawCo()})));drawCo();
+// WHITE SPACE (page 420x594)
+const SP=[
+ {d:`<rect width="420" height="594" fill="#fff" stroke="#111" stroke-width="3"/>${mini(-30,-10,1.02)}<rect x="6" y="6" width="408" height="40" fill="#1f4e79"/>${L.label(14,34,'臺灣各縣市人口密度分布圖（2024年底資料）',17,700,'#fff')}<g transform="translate(290,250)"><rect x="-6" y="-18" width="128" height="140" fill="#fff" stroke="#111" stroke-width="1.5"/>${L.legend(0,0,'人口密度（人／km²）',ORRD,DLAB,{fs:10.5,gap:15}).replace('translate(0,0)','translate(0,0)')}</g><rect x="290" y="400" width="122" height="70" fill="#fff" stroke="#111"/><text x="296" y="418" font-size="10">資料來源：內政部</text><text x="296" y="434" font-size="10">製圖者：○○○</text><text x="296" y="450" font-size="10">座標系統：TWD97</text>${L.north(360,520,.9,true)}${L.scale(296,488)}`,r:'標題框、圖例框、資訊框、大型指北針全部貼著地圖與邊框。每樣東西都在，但沒有起點，也沒有休息處。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(-14,10,.95)}${L.label(18,40,'臺灣各縣市人口密度',19,700)}<g transform="translate(300,330)">${L.legend(0,0,'人／km²',ORRD,DLAB,{fs:11.5,gap:16,box:true,bw:116})}</g><text x="300" y="470" font-size="10.5" fill="#56616b">資料：內政部，2024</text>${L.north(370,520,.6,true)}${L.scale(24,566)}`,r:'刪掉了資訊框、縮小指北針，留出了海域。但圖例仍有粗框，元素邊緣沒有對齊，節奏還有點亂。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(-8,22,.9)}${L.label(22,48,'臺灣人口密度',22,700)}<text x="22" y="70" font-size="12" fill="#56616b">各縣市，2024 年底（約值）</text>${L.legend(312,380,'人／km²',ORRD,DLAB,{gap:19})}<text x="312" y="530" font-size="10.5" fill="#56616b">資料：內政部</text>${L.scale(22,566)}`,r:'無框圖例、對齊的左緣、刻意保留的海域。留白把版面分成三群：標題、地圖、圖例與說明，閱讀順序自然形成。'}];
+const drawSp=()=>{const i=+document.getElementById('sp').value;put('spMap',svg(SP[i].d,'留白程度示意','0 0 420 594'));put('spRead',SP[i].r)};
+document.getElementById('sp').addEventListener('input',drawSp);drawSp();
+// LAB
+const LY=[
+ {k:'cho',n:'人口密度面量',need:1,w:0,on:'這是地圖的主題。沒有它，任務根本無法完成。',off:'這是地圖的主題。沒有它，任務根本無法完成。'},
+ {k:'leg',n:'圖例',need:1,w:0,on:'',off:'沒有圖例，讀者只知道「深色比較多」，不知道多多少。分級面量圖必須保留圖例。'},
+ {k:'tit',n:'標題',need:1,w:0,on:'',off:'標題告訴讀者「這張圖在回答什麼」。刪掉它，讀者得自己猜任務。'},
+ {k:'bnd',n:'縣市界（細白線）',need:0,w:0,on:'',off:'細白界線可留可刪。面量本身已隱含邊界；但保留細白線能幫助辨識相鄰且同色的縣市。'},
+ {k:'nam',n:'全部縣市名稱',need:0,w:8,on:'',off:'刪得好。二十個名稱壓在面量上會干擾色彩判讀；必要時只標出幾個關鍵都市即可。'},
+ {k:'rel',n:'地形暈渲',need:0,w:16,on:'',off:'刪得好。暈渲的明暗會與面量的深淺混淆，讀者分不清暗是因為人多還是因為山高。'},
+ {k:'riv',n:'河川',need:0,w:9,on:'',off:'刪得好。河川與人口密度的比較任務無關，只增加線條雜訊。'},
+ {k:'hwy',n:'國道',need:0,w:9,on:'',off:'刪得好。國道確實與人口分布有關，但那是另一張地圖的任務。'},
+ {k:'rai',n:'鐵路',need:0,w:8,on:'',off:'刪得好。虛線鐵路切過面量色塊，讓顏色更難比較。'},
+ {k:'gra',n:'經緯網格',need:0,w:8,on:'',off:'刪得好。全臺尺度的專題圖，讀者不需要經緯度來完成比較。'},
+ {k:'she',n:'避難收容處所',need:0,w:14,on:'',off:'刪得好。避難所與人口密度是不同任務的資料，放在一起還會讓人誤以為兩者有因果關係。'},
+ {k:'nor',n:'大型指北針',need:0,w:10,on:'',off:'刪得好。北方朝上是慣例；大型裝飾指北針搶走了東側的視覺重量。若要保留，縮小即可。'},
+ {k:'frm',n:'粗黑外框',need:0,w:8,on:'',off:'刪得好。粗框把注意力引向版面邊緣，而不是主題。'}];
+const lab={};LY.forEach(l=>lab[l.k]=true);
+const drawLab=(msg)=>{const o=lab;const c=(o.rel?'':'')+L.sea('#eef2f5')+(o.gra?L.grat('#8696a3'):'')+(o.cho?L.cty(den,o.bnd?'#fff':'none',.9):L.land('#e9ecef'))+(!o.cho&&o.bnd?L.cty(()=>'none','#aab3ba',.8):'')+(o.rel?L.relief(.55):'')+(o.riv?L.riv('#2f6fb3',1.8):'')+(o.hwy?L.hwy('#c0392b',2.6):'')+(o.rai?L.rail('#222',1.8):'')+(o.she?L.shelt(false):'')+(o.nam?L.ctyNames(11,'#222'):'')+(o.tit?L.label(22,46,'臺灣人口密度',22,700):'')+(o.leg&&o.cho?L.legend(330,420,'人／km²',ORRD,DLAB):'')+(o.nor?L.north(70,150,1,true):'')+(o.frm?`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`:'');
+ put('labMap',svg(c,'減法實驗室地圖'));
+ const noise=LY.filter(l=>o[l.k]).reduce((a,l)=>a+l.w,0);const missing=LY.filter(l=>l.need&&!o[l.k]).length;
+ const sc=Math.max(0,Math.round((100-noise)*(missing?0.35:1)-(missing>1?10:0)));
+ document.getElementById('labScore').textContent=sc;document.getElementById('labBar').style.width=sc+'%';
+ if(msg)put('labFb',msg);else if(sc==100)put('labFb','<b>完成。</b>現在的地圖只剩完成任務所需的元素。回頭看看最初的版本：資料一樣多，理解卻差很多。');
+ put('labLayers',LY.map(l=>`<label class="chk"><input type="checkbox" data-ly="${l.k}" ${o[l.k]?'checked':''}>${l.n}</label>`).join(''));
+ document.querySelectorAll('[data-ly]').forEach(c=>c.addEventListener('change',()=>{const l=LY.find(x=>x.k==c.dataset.ly);lab[l.k]=c.checked;let m;if(!c.checked)m=(l.need?'<b>等一下。</b>':'')+l.off;else m=l.need?'很好，必要元素回來了。':'重新開啟「'+l.n+'」。它能回答本次任務嗎？';drawLab(m);const s=document.getElementById('labScore').textContent;if(s=='100')put('labFb',m+'<br><b>完成。</b>只剩完成任務所需的元素；資料一樣多，理解卻差很多。')}))};
+document.getElementById('labReset').addEventListener('click',()=>{LY.forEach(l=>lab[l.k]=true);drawLab('已重新開啟全部圖層。')});
+document.getElementById('labBest').addEventListener('click',()=>{LY.forEach(l=>lab[l.k]=l.need||l.k=='bnd');drawLab('參考答案：保留面量、圖例、標題與細白縣市界。比例尺在全臺專題圖中功能有限，若保留應小而低調。')});
+drawLab();
+// QUIZ
+const QZ={
+contrast:[['一張颱風路徑圖中，路徑線與底圖都是中等明度的灰紅色，讀者難以辨識路徑。最直接的修正是？',['為底圖加上更多顏色，增加豐富度','拉大明度差：底圖變淡，路徑加深','把所有線條一起加粗','在圖例中多寫幾行說明'],1,'對比的關鍵是「差異」。所有線條一起加粗，彼此的差異並沒有改變。'],
+ ['「視覺對比不是平均分配」最接近下列哪個意思？',['每個要素都要盡量清楚','依重要性分配對比，次要要素刻意退後','只用黑白兩色就好','對比越高的地圖越好'],1,'若每個要素都高對比，等於沒有要素被突顯。']],
+legibility:[['在全臺避難收容處所分布圖中，下列哪種點符號最適合？',['每處以建築物插畫表示','簡單的實心圓，顏色一致','依建築年代使用不同花紋','使用現場照片縮圖'],1,'全臺尺度下每個點只有幾公釐，簡單符號的辨識成本最低，也最容易判讀疏密。'],
+ ['地名標註壓在暈渲地形上難以閱讀。下列何者「最不適當」？',['為文字加白色光暈','改用筆畫清晰、字重適中的字型','把字縮小，以免遮住地形','把暈渲調淡'],2,'縮小字級只會更難讀。問題在於文字與背景的分離，而不是文字太大。']],
+figure:[['下列哪一項「不是」強化圖形—背景分離的手法？',['海陸使用明顯色差','為主要陸地加上柔和陰影','降低主題區以外縣市的彩度','讓所有縣市都使用同樣鮮豔的顏色'],3,'所有區域同樣鮮豔，正好消除了圖形與背景的差別。'],
+ ['海洋與陸地使用相同的灰色，最可能造成什麼問題？',['讀者無法立即分辨哪裡是陸地','印刷成本增加','比例尺失準','投影變形'],0,'圖形—背景最基本的一層就是海陸。這一層若不成立，後續所有設計都要多花力氣。']],
+hierarchy:[['參考地圖與專題地圖在層次設計上的主要差異是？',['參考圖層次平緩；專題圖的主題須明顯突出','兩者完全相同','參考圖不需要地名','專題圖不需要任何底圖'],0,'專題圖仍需要底圖提供脈絡，只是底圖必須退居次要。'],
+ ['本週所說的「層次組織」指的是什麼？',['GIS 軟體中圖層的上下順序','讀者感知資訊的先後與重要程度','比例尺的層級','資料庫的欄位結構'],1,'圖層面板的順序只決定誰蓋住誰，並不決定誰先被看見。']],
+balance:[['繪製臺灣全圖時，東側太平洋常留下大片空白。較佳的處理是？',['把地圖縮小置中','把圖例、比例尺或說明安排在東側海域，平衡視覺重量','在海面加上花紋填滿','把臺灣旋轉成水平'],1,'利用海域放置輔助元素，地圖本體可以放大，版面也更穩定。'],
+ ['關於平衡，下列何者正確？',['平衡就是左右對稱','刻意的不對稱可以引導視線，關鍵在整體穩定','圖例必須永遠放在右下角','視覺重量只取決於大小'],1,'視覺重量同時受大小、顏色與密度影響；位置與方向則決定它往哪裡「拉」。']],
+task:[['某縣市政府要讓民眾在颱風來襲前找到最近的避難所。下列哪個圖層最應刪除？',['道路','避難所位置','人口密度面量','鄉鎮或里名稱'],2,'人口密度與「找到最近的避難所」無關，還會搶走點符號的注意力。'],
+ ['「知道什麼不該出現的地圖」主要呼應哪個概念？',['任務導向設計','投影選擇','資料分類方法','座標轉換'],0,'任務決定保留什麼，也決定刪除什麼。']],
+color:[['呈現各縣市人口密度（只有高低之分），最適合的色階是？',['彩虹色階','順序色階','發散色階','質性（類別）色階'],1,'數量只有單一方向，由淺到深的順序色最直接。'],
+ ['呈現氣溫「與平年值的差異」（有正有負），最適合的色階是？',['順序色階','以 0 為中點的發散色階','彩虹色階','單一顏色'],1,'發散色階的中點必須有意義，此處為 0（與平年相同）。'],
+ ['以彩虹色階表現數量，其主要問題「不包括」下列哪一項？',['明度不單調，讀者難以判斷大小順序','色相交界處會產生不存在的邊界','對紅綠色覺異常者不友善','檔案太大，無法列印'],3,'彩虹色階的問題在於感知，與檔案大小無關。']],
+space:[['下列何者「不是」留白的功能？',['分群資訊','建立閱讀節奏','告訴讀者「這裡不是重點」','表示該地區沒有資料'],3,'「無資料」應以明確符號與圖例標示。若以留白表示，讀者容易誤讀為數值為零。'],
+ ['版面四周都被圖例、文字框填滿，最可能的後果是？',['認知負荷增加，讀者找不到閱讀起點','地圖精度提高','色彩更準確','比例尺更容易判讀'],0,'擁擠的版面迫使讀者自己排序資訊，這正是設計者應該代勞的工作。']]};
+document.querySelectorAll('.quiz').forEach(el=>{const u=el.dataset.u;el.innerHTML='<h3>自我檢核</h3>'+QZ[u].map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}" class="${j==q[2]?'ans':''}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div><div class="exp">答案：<b>${String.fromCharCode(65+q[2])}</b>。${q[3]}</div></div>`).join('');
+ el.querySelectorAll('.q').forEach((qd,i)=>qd.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const ok=+b.dataset.j==QZ[u][i][2];b.classList.add(ok?'right':'wrong');if(ok)qd.querySelector('.exp').classList.add('on');else{const e=qd.querySelector('.exp');e.classList.remove('on')}})))});
+// GLOSSARY
+const GL=[['視覺對比','Visual Contrast','要素之間、要素與背景之間的視覺差異程度。'],['視覺變數','Visual Variables','可用來編碼資訊的圖形屬性，如明度、彩度、大小、形狀、紋理。'],['易讀性','Legibility','符號與文字能被快速且正確辨識的程度。'],['光暈','Halo','文字周圍的淺色描邊，用以將文字與底圖分離。'],['圖形—背景','Figure–Ground','讀者區分主體與環境的知覺組織。'],['暈渲','Hillshade','以模擬光照的明暗表現地形起伏。'],['視覺層次','Visual Hierarchy','資訊被讀者感知的先後與重要程度。'],['參考地圖','Reference Map','呈現多種地理要素位置，供查找的一般用途地圖。'],['專題地圖','Thematic Map','聚焦單一主題分布或變化的地圖。'],['面量圖','Choropleth Map','以區域填色表示各統計單元數值的專題圖。'],['視覺重量','Visual Weight','元素吸引注意的程度，受大小、顏色、密度影響。'],['插圖','Inset Map','置於主圖內的小圖，用以呈現離島或位置脈絡。'],['任務導向設計','Task-oriented Design','依使用者要完成的任務決定地圖內容與符號。'],['地圖概括化','Generalization','依比例尺與目的，選取、簡化與合併地理要素。'],['順序色階','Sequential Scheme','明度單調變化的色階，表現由少到多。'],['發散色階','Diverging Scheme','由有意義的中點向兩端加深，表現正負或偏離。'],['質性色階','Qualitative Scheme','以不同色相區分類別，不暗示大小。'],['色覺異常','Color Vision Deficiency','對特定色相辨識能力較弱，常見為紅綠色弱。'],['留白','White Space','刻意保留、不放置元素的空間。'],['認知負荷','Cognitive Load','讀者理解資訊時所需耗費的心智資源。']];
+put('gloss',GL.map(r=>`<tr><td data-l="中文"><b>${r[0]}</b></td><td data-l="英文">${r[1]}</td><td data-l="定義">${r[2]}</td></tr>`).join(''));
+document.querySelectorAll('section').forEach(s=>{const c=s.querySelector('.case'),t=s.querySelector('.txt');if(c&&t)t.appendChild(c)});
+// TOC highlight
+const links=[...document.querySelectorAll('#toc a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+}
+</script>
+</body>
+</html>
