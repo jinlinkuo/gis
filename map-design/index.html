@@ -90,6 +90,17 @@ input[type=range]{width:min(320px,100%);accent-color:var(--acc);height:44px}
 .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
 .lab .layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .lab .chk{border-radius:6px;font-size:14.5px;padding:0 10px}
+.ess{display:grid;gap:6px}
+.er{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--rule);padding:4px 0}
+.er .seg{display:flex;flex-wrap:wrap;gap:6px}
+.er button.t{min-height:40px;padding:4px 12px;font-size:14.5px}
+.lock{opacity:.8;justify-self:start}
+.st{font-size:13.5px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.st.y{color:var(--ok);border:1px solid var(--ok)}
+.st.n{color:var(--accT);border:1px solid var(--accT)}
+.steps{padding-left:1.3em;max-width:46em}
+.steps li{margin:4px 0}
+.lab h3{margin:18px 0 8px;font-size:17px}
 .meter{height:12px;background:var(--rule);border-radius:6px;overflow:hidden;margin:6px 0 4px}
 .meter i{display:block;height:100%;background:var(--sea);transition:width .3s}
 .fb{font-size:15px;min-height:4.8em;border-left:3px solid var(--sea);padding:6px 12px;margin:12px 0;background:var(--pan)}
@@ -157,7 +168,7 @@ footer{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 48px;font-size:
 </nav>
 
 <main>
-<p class="note" style="margin-top:28px">本站示意圖之縣市界線取自內政部國土測繪中心開放資料（經簡化）；河川、道路、颱風路徑、雨量與避難所等皆為教學用示意資料，非實測或官方資料。</p>
+<p class="note" style="margin-top:28px">本站示意圖之縣市界線取自內政部國土測繪中心開放資料（經簡化）；河川、道路、颱風路徑、雨量與避難所等皆為教學用示意資料，非實測或官方資料。各單元示意圖為聚焦單一原則，可能省略部分地圖要素；一張完整的地圖應具備圖名、圖例、比例尺與指北（見〈減法實驗室〉）。</p>
 
 <!-- 2 contrast -->
 <section id="contrast">
@@ -237,7 +248,7 @@ footer{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 48px;font-size:
    <p>本節示意圖使用完全相同的資料，只改變符號設計。切換時請自問：你希望讀者先看哪一層？第二層是什麼？哪些資訊其實可以「晚一點再看到」？</p>
   </div>
   <div class="fig">
-   <div class="ctrl"><button class="t" data-hi="ref" aria-pressed="true">參考地圖</button><button class="t" data-hi="the" aria-pressed="false">專題地圖：人口密度</button></div>
+   <div class="ctrl"><button class="t" data-hi="ref" aria-pressed="true">參考地圖</button><button class="t" data-hi="the" aria-pressed="false">專題地圖：人口面量圖</button></div>
    <div class="plate"><div id="hiMap"></div></div>
    <p class="read" id="hiRead"></p>
   </div>
@@ -345,15 +356,20 @@ footer{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 48px;font-size:
 <section id="lab">
  <h2>減法實驗室</h2>
  <p class="claim">真正學會地圖設計，往往不是在學會新功能的時候，而是在第一次願意把一個圖層刪掉、並且知道為什麼刪掉的那一刻。</p>
- <p>任務：<b>讓一般讀者看出臺灣各縣市人口密度的差異，特別是西部都會區的集中。</b>下圖目前開啟了全部 13 個圖層。請逐一關閉你認為不需要的圖層，每次操作都會得到回饋。目標是讓「主題清晰度」到達 100，且不刪掉任何完成任務所必需的元素。</p>
+ <p>任務：<b>讓一般讀者從人口面量圖看出臺灣各縣市人口密度的差異，特別是西部都會區的集中。</b>下圖是一張「加法版」地圖：疊了許多圖層，卻缺了一個比例尺。練習分兩步：</p>
+ <ol class="steps"><li><b>先補齊。</b>確認地圖基本要素都在：圖名、圖例、比例尺、指北。它們是讀者正確解讀地圖的最低條件，不在減法的範圍內。</li><li><b>再刪減。</b>關閉與任務無關的圖層，並說得出刪除的理由。</li></ol>
+ <p><b>減法減掉的是雜訊，不是地圖的基本要素。</b>目標是讓「主題清晰度」到達 100。</p>
  <div class="lab">
   <div class="plate"><div id="labMap"></div></div>
   <div>
    <div style="display:flex;justify-content:space-between;align-items:baseline"><span>主題清晰度</span><span class="score" id="labScore">0</span></div>
    <div class="meter"><i id="labBar" style="width:0%"></i></div>
-   <div class="fb" id="labFb">從你最確定「與人口密度無關」的圖層開始。</div>
+   <div class="fb" id="labFb">先檢查「地圖基本要素」：四項之中，哪一項缺了？</div>
+   <h3>地圖基本要素（不可刪除）</h3>
+   <div class="ess" id="labEss"></div>
+   <h3>可刪減的圖層</h3>
    <div class="layers" id="labLayers"></div>
-   <div class="ctrl" style="margin-top:12px"><button class="t" id="labReset">全部重新開啟</button><button class="t" id="labBest">顯示參考答案</button></div>
+   <div class="ctrl" style="margin-top:12px"><button class="t" id="labReset">回到加法版</button><button class="t" id="labBest">顯示參考答案</button></div>
   </div>
  </div>
 </section>
@@ -364,12 +380,13 @@ footer{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 48px;font-size:
  <p>三題擇二完成，每題附一張圖與不超過 300 字的說明。說明請直接回答「三個核心問題」，並至少使用本週兩個原則的名稱。</p>
  <ol class="tasks">
   <li><b>找圖評圖。</b>從中央氣象署、國家災害防救科技中心或任一地方政府網站選一張地圖，寫出它的任務、讀者與預期閱讀順序；指出它做得最好的一項原則，以及最需要改善的一項，並提出具體修改方式。</li>
-  <li><b>減法練習。</b>以 QGIS 製作臺灣縣市人口密度圖（人口資料可由 SEGIS 下載）。先放入至少 8 個圖層並匯出一張「加法版」，再逐一刪除或弱化，直到只剩 4 個以內的元素。繳交前後兩張圖，以及每一次刪除的理由。</li>
+  <li><b>減法練習。</b>以 QGIS 製作臺灣縣市人口面量圖（人口資料可由 SEGIS 下載）。先放入至少 8 個圖層並匯出一張「加法版」，再逐一刪除或弱化，直到只剩 4 個以內的元素。繳交前後兩張圖，以及每一次刪除的理由。</li>
   <li><b>色階實驗。</b>將同一份數值資料分別套用順序色、發散色與彩虹色，並以軟體或線上工具進行色覺異常模擬與灰階檢查。比較三者，說明哪一個色階最誠實地呈現資料，以及判斷依據。</li>
  </ol>
  <h3>交件前自我檢查</h3>
  <ul class="check">
-  <li>只看三秒，讀者第一眼會落在主題上嗎？</li>
+  <li>地圖基本要素齊全嗎：圖名、圖例、比例尺、指北？</li>
+ <li>只看三秒，讀者第一眼會落在主題上嗎？</li>
   <li>轉成灰階後，數量的大小順序仍然正確嗎？</li>
   <li>每一個圖層，我都說得出它為了哪個任務存在嗎？</li>
   <li>圖例、標題、比例尺是否在版面中取得平衡，而非全部擠在角落？</li>
@@ -463,8 +480,8 @@ const put=(id,h)=>{document.getElementById(id).innerHTML=h};
 const den=k=>ORRD[cls(DEN[k])];
 const denRB=k=>RB(Math.min(1,Math.log10(DEN[k]/50)/Math.log10(10000/50)));
 // HERO
-put('heroA',svg(L.sea('#5fa8d3')+L.grat('#2b4a63')+L.cty(denRB,'#000',1.6)+L.relief(.6)+L.riv('#0a3dff',2.2)+L.hwy('#e01b1b',3)+L.rail('#000',2.2)+L.shelt(true)+L.peaks('#000')+L.cities({fs:13,fw:700,halo:false,col:'#000'})+L.north(390,500,1,true)+L.ctyNames(10,'#000')+`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`,'加法：所有圖層疊在一起的臺灣人口密度圖'));
-put('heroB',svg(L.sea('#eef2f5')+L.cty(den,'#fff',.9)+L.cities({only:['臺北','新竹','嘉義'],fs:14,fw:700})+L.label(22,48,'臺灣人口密度',20)+`<text x="22" y="68" font-size="12" fill="#56616b">各縣市，2024 年底（約值）</text>`+L.legend(330,420,'人／km²',ORRD,DLAB)+L.scale(36,560),'減法：只保留人口密度面量、圖例與三個地名'));
+put('heroA',svg(L.sea('#5fa8d3')+L.grat('#2b4a63')+L.cty(denRB,'#000',1.6)+L.relief(.6)+L.riv('#0a3dff',2.2)+L.hwy('#e01b1b',3)+L.rail('#000',2.2)+L.shelt(true)+L.peaks('#000')+L.cities({fs:13,fw:700,halo:false,col:'#000'})+L.north(390,500,1,true)+L.ctyNames(10,'#000')+`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`,'加法：所有圖層疊在一起的臺灣人口面量圖'));
+put('heroB',svg(L.sea('#eef2f5')+L.cty(den,'#fff',.9)+L.cities({only:['臺北','新竹','嘉義'],fs:14,fw:700})+L.label(22,48,'臺灣人口面量圖',20)+`<text x="22" y="68" font-size="12" fill="#56616b">各縣市人口密度，2024 年底（約值）</text>`+L.legend(330,420,'人／km²',ORRD,DLAB)+L.scale(36,560)+L.north(40,112,1,false),'減法：只保留人口密度面量、圖例與三個地名'));
 // CONTRAST
 const hex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0),f(8),f(4)]};
 const lum=c=>{const t=c.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*t[0]+.7152*t[1]+.0722*t[2]};
@@ -488,16 +505,16 @@ const fg={};const drawFg=()=>{const T='台東縣';const sea=fg.sea?'#c9dbe8':'#d
  put('fgMap',svg(L.sea(sea)+L.land(base,'none',0,fg.shadow?'filter="url(#fS)"':'')+L.cty(fill,fg.mute?'#fff':'#9aa0a3',.8)+(fg.edge?`<path d="${G.c[T].d}" fill="none" stroke="#5a1a0e" stroke-width="2.4" stroke-linejoin="round"/>`:'')+L.label(G.c[T].x+22,G.c[T].y+30,'臺東縣',16,700,'#1b2126'),'圖形與背景分離示意：找出臺東縣'))};
 document.querySelectorAll('[data-fg]').forEach(c=>c.addEventListener('change',()=>{fg[c.dataset.fg]=c.checked;drawFg()}));drawFg();
 // HIERARCHY
-const drawHi=m=>{const th=m=='the';put('hiMap',svg(L.sea(th?'#eef2f5':'#cfe3f1')+(th?L.cty(den,'#fff',.8):L.land('#f3efe4','#6f8fa8',1)+L.relief(.45)+L.cty(()=>'none','#8b7f6e',.8))+L.riv(th?'#b9c7d2':'#3b7fc4',th?.9:1.6)+L.hwy(th?'#b8b2ac':'#c0392b',th?1:2.4)+L.rail(th?'#b8b2ac':'#222',th?.8:1.4)+(th?'':L.peaks())+L.cities(th?{only:['臺北','臺中','高雄'],fs:13,col:'#3d4750',r:2}:{fs:13})+(th?L.legend(330,420,'人／km²',ORRD,DLAB):''),th?'專題地圖：人口密度為第一層':'參考地圖：各要素層次平緩'));
+const drawHi=m=>{const th=m=='the';put('hiMap',svg(L.sea(th?'#eef2f5':'#cfe3f1')+(th?L.cty(den,'#fff',.8):L.land('#f3efe4','#6f8fa8',1)+L.relief(.45)+L.cty(()=>'none','#8b7f6e',.8))+L.riv(th?'#b9c7d2':'#3b7fc4',th?.9:1.6)+L.hwy(th?'#b8b2ac':'#c0392b',th?1:2.4)+L.rail(th?'#b8b2ac':'#222',th?.8:1.4)+(th?'':L.peaks())+L.cities(th?{only:['臺北','臺中','高雄'],fs:13,col:'#3d4750',r:2}:{fs:13})+(th?L.legend(330,420,'人／km²',ORRD,DLAB):''),th?'專題地圖：人口面量為第一層':'參考地圖：各要素層次平緩'));
  put('hiRead',th?'第一層：人口密度面量；第二層：圖例與三個主要都市；道路與河川降為淺灰細線，需要時才看得到。':'道路、鐵路、河川、地名、山峰與地形的視覺重量相近，讀者可依需要自由查找。');
  document.querySelectorAll('[data-hi]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hi==m))};
 document.querySelectorAll('[data-hi]').forEach(b=>b.addEventListener('click',()=>drawHi(b.dataset.hi)));drawHi('ref');
 // BALANCE (page 420x594)
 const mini=(tx,ty,s)=>`<g transform="translate(${tx},${ty}) scale(${s})">${L.cty(den,'#fff',.8/s)}</g>`;
 const BA=[
- {d:`<rect width="420" height="594" fill="#fff"/>${mini(205,250,.62)}<rect x="14" y="14" width="190" height="120" fill="#1b2126"/>${L.label(26,52,'臺灣人口密度',22,700,'#fff')}<g transform="translate(26,76)">${ORRD.map((c,i)=>`<rect x="${i*28}" y="0" width="26" height="14" fill="${c}"/>`).join('')}</g><text x="26" y="118" fill="#fff" font-size="11">人／km²（2024，約值）</text>${L.north(40,180,1.6,true)}${L.scale(24,230)}`,r:'所有深色、密集的元素都擠在左上角，地圖被推到右下並被切掉。視線一直被拉往角落。'},
- {d:`<rect width="420" height="594" fill="#fff"/>${L.label(210,40,'臺灣人口密度',22,700,'#1b2126','middle')}${mini(122,56,.42)}${L.legend(150,330+120,'人／km²',ORRD,DLAB).replace('translate(150,450)','translate(150,452)')}`,r:'每個元素都置中，看似整齊；但地圖被壓得很小，東西兩側海域大片空著，圖例佔去下方三分之一。'},
- {d:`<rect width="420" height="594" fill="#fff"/>${mini(-8,8,.92)}${L.label(22,48,'臺灣人口密度',22,700,'#1b2126')}<text x="22" y="70" font-size="12" fill="#56616b">各縣市，2024 年底（約值）</text>${L.legend(312,380,'人／km²',ORRD,DLAB)}${L.scale(22,560)}`,r:'地圖放大並稍微偏左，標題放在西側海峽，圖例放進東側太平洋。不對稱，但每一側都有重量，整體站得住。'}];
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(205,250,.62)}<rect x="14" y="14" width="190" height="120" fill="#1b2126"/>${L.label(26,52,'臺灣人口面量圖',22,700,'#fff')}<g transform="translate(26,76)">${ORRD.map((c,i)=>`<rect x="${i*28}" y="0" width="26" height="14" fill="${c}"/>`).join('')}</g><text x="26" y="118" fill="#fff" font-size="11">人／km²（2024，約值）</text>${L.north(40,180,1.6,true)}${L.scale(24,230)}`,r:'所有深色、密集的元素都擠在左上角，地圖被推到右下並被切掉。視線一直被拉往角落。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${L.label(210,40,'臺灣人口面量圖',22,700,'#1b2126','middle')}${mini(122,56,.42)}${L.legend(150,330+120,'人／km²',ORRD,DLAB).replace('translate(150,450)','translate(150,452)')}`,r:'每個元素都置中，看似整齊；但地圖被壓得很小，東西兩側海域大片空著，圖例佔去下方三分之一。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(-8,8,.92)}${L.label(22,48,'臺灣人口面量圖',22,700,'#1b2126')}<text x="22" y="70" font-size="12" fill="#56616b">各縣市人口密度，2024 年底（約值）</text>${L.legend(312,380,'人／km²',ORRD,DLAB)}${L.scale(22,560)}${L.north(40,118,1,false)}`,r:'地圖放大並稍微偏左，標題放在西側海峽，圖例放進東側太平洋。不對稱，但每一側都有重量，整體站得住。'}];
 const drawBa=i=>{put('baMap',svg(BA[i].d,'版面平衡示意','0 0 420 594'));put('baRead',BA[i].r);document.querySelectorAll('[data-ba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ba==i))};
 document.querySelectorAll('[data-ba]').forEach(b=>b.addEventListener('click',()=>drawBa(+b.dataset.ba)));drawBa(0);
 // TASK
@@ -525,37 +542,45 @@ const drawCo=()=>{const rain=co.d=='rain';const lo=rain?1200:-2,hi=rain?4800:2;c
 [['cd','d'],['cs','s'],['cv','v']].forEach(([a,k])=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.addEventListener('click',()=>{co[k]=b.dataset[a];drawCo()})));drawCo();
 // WHITE SPACE (page 420x594)
 const SP=[
- {d:`<rect width="420" height="594" fill="#fff" stroke="#111" stroke-width="3"/>${mini(-30,-10,1.02)}<rect x="6" y="6" width="408" height="40" fill="#1f4e79"/>${L.label(14,34,'臺灣各縣市人口密度分布圖（2024年底資料）',17,700,'#fff')}<g transform="translate(290,250)"><rect x="-6" y="-18" width="128" height="140" fill="#fff" stroke="#111" stroke-width="1.5"/>${L.legend(0,0,'人口密度（人／km²）',ORRD,DLAB,{fs:10.5,gap:15}).replace('translate(0,0)','translate(0,0)')}</g><rect x="290" y="400" width="122" height="70" fill="#fff" stroke="#111"/><text x="296" y="418" font-size="10">資料來源：內政部</text><text x="296" y="434" font-size="10">製圖者：○○○</text><text x="296" y="450" font-size="10">座標系統：TWD97</text>${L.north(360,520,.9,true)}${L.scale(296,488)}`,r:'標題框、圖例框、資訊框、大型指北針全部貼著地圖與邊框。每樣東西都在，但沒有起點，也沒有休息處。'},
- {d:`<rect width="420" height="594" fill="#fff"/>${mini(-14,10,.95)}${L.label(18,40,'臺灣各縣市人口密度',19,700)}<g transform="translate(300,330)">${L.legend(0,0,'人／km²',ORRD,DLAB,{fs:11.5,gap:16,box:true,bw:116})}</g><text x="300" y="470" font-size="10.5" fill="#56616b">資料：內政部，2024</text>${L.north(370,520,.6,true)}${L.scale(24,566)}`,r:'刪掉了資訊框、縮小指北針，留出了海域。但圖例仍有粗框，元素邊緣沒有對齊，節奏還有點亂。'},
- {d:`<rect width="420" height="594" fill="#fff"/>${mini(-8,22,.9)}${L.label(22,48,'臺灣人口密度',22,700)}<text x="22" y="70" font-size="12" fill="#56616b">各縣市，2024 年底（約值）</text>${L.legend(312,380,'人／km²',ORRD,DLAB,{gap:19})}<text x="312" y="530" font-size="10.5" fill="#56616b">資料：內政部</text>${L.scale(22,566)}`,r:'無框圖例、對齊的左緣、刻意保留的海域。留白把版面分成三群：標題、地圖、圖例與說明，閱讀順序自然形成。'}];
+ {d:`<rect width="420" height="594" fill="#fff" stroke="#111" stroke-width="3"/>${mini(-30,-10,1.02)}<rect x="6" y="6" width="408" height="40" fill="#1f4e79"/>${L.label(14,34,'臺灣各縣市人口面量圖（2024年底資料）',17,700,'#fff')}<g transform="translate(290,250)"><rect x="-6" y="-18" width="128" height="140" fill="#fff" stroke="#111" stroke-width="1.5"/>${L.legend(0,0,'人口密度（人／km²）',ORRD,DLAB,{fs:10.5,gap:15}).replace('translate(0,0)','translate(0,0)')}</g><rect x="290" y="400" width="122" height="70" fill="#fff" stroke="#111"/><text x="296" y="418" font-size="10">資料來源：內政部</text><text x="296" y="434" font-size="10">製圖者：○○○</text><text x="296" y="450" font-size="10">座標系統：TWD97</text>${L.north(360,520,.9,true)}${L.scale(296,488)}`,r:'標題框、圖例框、資訊框、大型指北針全部貼著地圖與邊框。每樣東西都在，但沒有起點，也沒有休息處。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(-14,10,.95)}${L.label(18,40,'臺灣各縣市人口面量圖',19,700)}<g transform="translate(300,330)">${L.legend(0,0,'人／km²',ORRD,DLAB,{fs:11.5,gap:16,box:true,bw:116})}</g><text x="300" y="470" font-size="10.5" fill="#56616b">資料：內政部，2024</text>${L.north(370,520,.6,true)}${L.scale(24,566)}`,r:'刪掉了資訊框、縮小指北針，留出了海域。但圖例仍有粗框，元素邊緣沒有對齊，節奏還有點亂。'},
+ {d:`<rect width="420" height="594" fill="#fff"/>${mini(-8,22,.9)}${L.label(22,48,'臺灣人口面量圖',22,700)}<text x="22" y="70" font-size="12" fill="#56616b">各縣市人口密度，2024 年底（約值）</text>${L.legend(312,380,'人／km²',ORRD,DLAB,{gap:19})}<text x="312" y="530" font-size="10.5" fill="#56616b">資料：內政部</text>${L.scale(22,566)}${L.north(40,122,1,false)}`,r:'無框圖例、對齊的左緣、刻意保留的海域。留白把版面分成三群：標題、地圖、圖例與說明，閱讀順序自然形成。'}];
 const drawSp=()=>{const i=+document.getElementById('sp').value;put('spMap',svg(SP[i].d,'留白程度示意','0 0 420 594'));put('spRead',SP[i].r)};
 document.getElementById('sp').addEventListener('input',drawSp);drawSp();
 // LAB
 const LY=[
- {k:'cho',n:'人口密度面量',need:1,w:0,on:'這是地圖的主題。沒有它，任務根本無法完成。',off:'這是地圖的主題。沒有它，任務根本無法完成。'},
- {k:'leg',n:'圖例',need:1,w:0,on:'',off:'沒有圖例，讀者只知道「深色比較多」，不知道多多少。分級面量圖必須保留圖例。'},
- {k:'tit',n:'標題',need:1,w:0,on:'',off:'標題告訴讀者「這張圖在回答什麼」。刪掉它，讀者得自己猜任務。'},
- {k:'bnd',n:'縣市界（細白線）',need:0,w:0,on:'',off:'細白界線可留可刪。面量本身已隱含邊界；但保留細白線能幫助辨識相鄰且同色的縣市。'},
- {k:'nam',n:'全部縣市名稱',need:0,w:8,on:'',off:'刪得好。二十個名稱壓在面量上會干擾色彩判讀；必要時只標出幾個關鍵都市即可。'},
- {k:'rel',n:'地形暈渲',need:0,w:16,on:'',off:'刪得好。暈渲的明暗會與面量的深淺混淆，讀者分不清暗是因為人多還是因為山高。'},
- {k:'riv',n:'河川',need:0,w:9,on:'',off:'刪得好。河川與人口密度的比較任務無關，只增加線條雜訊。'},
- {k:'hwy',n:'國道',need:0,w:9,on:'',off:'刪得好。國道確實與人口分布有關，但那是另一張地圖的任務。'},
- {k:'rai',n:'鐵路',need:0,w:8,on:'',off:'刪得好。虛線鐵路切過面量色塊，讓顏色更難比較。'},
- {k:'gra',n:'經緯網格',need:0,w:8,on:'',off:'刪得好。全臺尺度的專題圖，讀者不需要經緯度來完成比較。'},
- {k:'she',n:'避難收容處所',need:0,w:14,on:'',off:'刪得好。避難所與人口密度是不同任務的資料，放在一起還會讓人誤以為兩者有因果關係。'},
- {k:'nor',n:'大型指北針',need:0,w:10,on:'',off:'刪得好。北方朝上是慣例；大型裝飾指北針搶走了東側的視覺重量。若要保留，縮小即可。'},
- {k:'frm',n:'粗黑外框',need:0,w:8,on:'',off:'刪得好。粗框把注意力引向版面邊緣，而不是主題。'}];
-const lab={};LY.forEach(l=>lab[l.k]=true);
-const drawLab=(msg)=>{const o=lab;const c=(o.rel?'':'')+L.sea('#eef2f5')+(o.gra?L.grat('#8696a3'):'')+(o.cho?L.cty(den,o.bnd?'#fff':'none',.9):L.land('#e9ecef'))+(!o.cho&&o.bnd?L.cty(()=>'none','#aab3ba',.8):'')+(o.rel?L.relief(.55):'')+(o.riv?L.riv('#2f6fb3',1.8):'')+(o.hwy?L.hwy('#c0392b',2.6):'')+(o.rai?L.rail('#222',1.8):'')+(o.she?L.shelt(false):'')+(o.nam?L.ctyNames(11,'#222'):'')+(o.tit?L.label(22,46,'臺灣人口密度',22,700):'')+(o.leg&&o.cho?L.legend(330,420,'人／km²',ORRD,DLAB):'')+(o.nor?L.north(70,150,1,true):'')+(o.frm?`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`:'');
+ {k:'bnd',n:'縣市界（細白線）',w:0,off:'可留可刪。面量本身已隱含邊界；保留細白線則能幫助辨識相鄰且同色的縣市。'},
+ {k:'nam',n:'全部縣市名稱',w:8,off:'刪得好。二十個名稱壓在面量上會干擾色彩判讀；必要時只標出幾個關鍵都市即可。'},
+ {k:'rel',n:'地形暈渲',w:16,off:'刪得好。暈渲的明暗會與面量的深淺混淆，讀者分不清暗是因為人多還是因為山高。'},
+ {k:'riv',n:'河川',w:9,off:'刪得好。河川與本次比較任務無關，只增加線條雜訊。'},
+ {k:'hwy',n:'國道',w:9,off:'刪得好。國道確實與人口分布有關，但那是另一張地圖的任務。'},
+ {k:'rai',n:'鐵路',w:8,off:'刪得好。虛線鐵路切過面量色塊，讓顏色更難比較。'},
+ {k:'gra',n:'經緯網格',w:8,off:''},
+ {k:'she',n:'避難收容處所',w:14,off:'刪得好。避難所與人口密度是不同任務的資料，放在一起還會讓人誤以為兩者有因果關係。'},
+ {k:'frm',n:'粗黑外框',w:8,off:'刪得好。粗框把注意力引向版面邊緣，而不是主題。'}];
+const ESS_MSG={tit:'圖名是地圖基本要素，告訴讀者這張圖在回答什麼。減法可以刪雜訊，不能刪圖名。',leg:'圖例是地圖基本要素。沒有圖例，讀者只知道「深色比較多」，不知道多多少。'};
+const lab={north:'big',scale:false};
+const labInit=()=>{LY.forEach(l=>lab[l.k]=true);lab.north='big';lab.scale=false};labInit();
+const chip=ok=>`<span class="st ${ok?'y':'n'}">${ok?'已具備':'缺少'}</span>`;
+const drawLab=(msg)=>{const o=lab;
+ const c=L.sea('#eef2f5')+(o.gra?L.grat('#8696a3'):'')+L.cty(den,o.bnd?'#fff':'none',.9)+(o.rel?L.relief(.55):'')+(o.riv?L.riv('#2f6fb3',1.8):'')+(o.hwy?L.hwy('#c0392b',2.6):'')+(o.rai?L.rail('#222',1.8):'')+(o.she?L.shelt(false):'')+(o.nam?L.ctyNames(11,'#222'):'')+L.label(22,46,'臺灣人口面量圖',22,700)+`<text x="22" y="66" font-size="12" fill="#56616b">各縣市人口密度，2024 年底（約值）</text>`+L.legend(330,420,'人／km²',ORRD,DLAB)+(o.north=='big'?L.north(70,160,1,true):L.north(40,112,1,false))+(o.scale?L.scale(30,560):'')+(o.frm?`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`:'');
  put('labMap',svg(c,'減法實驗室地圖'));
- const noise=LY.filter(l=>o[l.k]).reduce((a,l)=>a+l.w,0);const missing=LY.filter(l=>l.need&&!o[l.k]).length;
- const sc=Math.max(0,Math.round((100-noise)*(missing?0.35:1)-(missing>1?10:0)));
+ const noise=LY.filter(l=>o[l.k]).reduce((a,l)=>a+l.w,0)+(o.north=='big'?10:0);
+ const sc=Math.max(0,100-noise-(o.scale?0:15));
  document.getElementById('labScore').textContent=sc;document.getElementById('labBar').style.width=sc+'%';
- if(msg)put('labFb',msg);else if(sc==100)put('labFb','<b>完成。</b>現在的地圖只剩完成任務所需的元素。回頭看看最初的版本：資料一樣多，理解卻差很多。');
+ let m=msg||'';if(sc==100)m+=(m?'<br>':'')+'<b>完成。</b>主題清楚，四項基本要素齊全。回頭比較加法版：資料一樣多，理解卻差很多。';else if(!o.scale&&!o.gra)m+=(m?'<br>':'')+'<b>注意：</b>這張圖目前沒有任何距離參考。';
+ if(m)put('labFb',m);
+ put('labEss',`<div class="er"><span>圖名</span><button class="t lock" data-lk="tit">保留（必要）</button>${chip(1)}</div><div class="er"><span>圖例</span><button class="t lock" data-lk="leg">保留（必要）</button>${chip(1)}</div><div class="er"><span>指北</span><span class="seg"><button class="t" data-no="big" aria-pressed="${o.north=='big'}">大型裝飾羅盤</button><button class="t" data-no="small" aria-pressed="${o.north=='small'}">簡潔指北符號</button></span>${chip(1)}</div><div class="er"><span>比例尺</span><span class="seg"><button class="t" data-sc="0" aria-pressed="${!o.scale}">未加入</button><button class="t" data-sc="1" aria-pressed="${o.scale}">加入比例尺</button></span>${chip(o.scale)}</div>`);
  put('labLayers',LY.map(l=>`<label class="chk"><input type="checkbox" data-ly="${l.k}" ${o[l.k]?'checked':''}>${l.n}</label>`).join(''));
- document.querySelectorAll('[data-ly]').forEach(c=>c.addEventListener('change',()=>{const l=LY.find(x=>x.k==c.dataset.ly);lab[l.k]=c.checked;let m;if(!c.checked)m=(l.need?'<b>等一下。</b>':'')+l.off;else m=l.need?'很好，必要元素回來了。':'重新開啟「'+l.n+'」。它能回答本次任務嗎？';drawLab(m);const s=document.getElementById('labScore').textContent;if(s=='100')put('labFb',m+'<br><b>完成。</b>只剩完成任務所需的元素；資料一樣多，理解卻差很多。')}))};
-document.getElementById('labReset').addEventListener('click',()=>{LY.forEach(l=>lab[l.k]=true);drawLab('已重新開啟全部圖層。')});
-document.getElementById('labBest').addEventListener('click',()=>{LY.forEach(l=>lab[l.k]=l.need||l.k=='bnd');drawLab('參考答案：保留面量、圖例、標題與細白縣市界。比例尺在全臺專題圖中功能有限，若保留應小而低調。')});
+ document.querySelectorAll('[data-lk]').forEach(b=>b.addEventListener('click',()=>drawLab('<b>這一項不能刪。</b>'+ESS_MSG[b.dataset.lk])));
+ document.querySelectorAll('[data-no]').forEach(b=>b.addEventListener('click',()=>{lab.north=b.dataset.no;drawLab(lab.north=='small'?'改得好。北方朝上是慣例，但「指北」的概念仍要保留；簡潔的指北符號就足夠，不必用大型裝飾羅盤搶走視覺重量。':'大型裝飾羅盤有指北功能，但它的視覺重量幾乎和圖例一樣大，會把視線拉離主題。')}));
+ document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{lab.scale=b.dataset.sc=='1';drawLab(lab.scale?'補得好。比例尺是地圖基本要素，讓讀者能估算距離，例如臺灣本島南北長約 390 公里。':'<b>比例尺是地圖基本要素。</b>少了它，讀者無法判斷距離與尺度。')}));
+ document.querySelectorAll('[data-ly]').forEach(c=>c.addEventListener('change',()=>{const l=LY.find(x=>x.k==c.dataset.ly);lab[l.k]=c.checked;let m;
+  if(c.checked)m='重新開啟「'+l.n+'」。它能幫助完成本次任務嗎？';
+  else if(l.k=='gra')m=lab.scale?'刪得好。比例尺已提供距離資訊，全臺尺度的專題圖不需要經緯網格。':'可以刪，但請注意：經緯網格原本也提供了距離與位置的參考。拿掉它之前，先在上方加入比例尺。';
+  else m=l.off;drawLab(m)}))};
+document.getElementById('labReset').addEventListener('click',()=>{labInit();drawLab('已回到加法版。')});
+document.getElementById('labBest').addEventListener('click',()=>{LY.forEach(l=>lab[l.k]=l.k=='bnd');lab.north='small';lab.scale=true;drawLab('參考答案：保留主題面量與細白縣市界，加上四項基本要素：圖名、圖例、比例尺（取代經緯網格提供距離資訊）與簡潔指北符號。')});
 drawLab();
 // QUIZ
 const QZ={
@@ -579,7 +604,7 @@ space:[['下列何者「不是」留白的功能？',['分群資訊','建立閱�
 document.querySelectorAll('.quiz').forEach(el=>{const u=el.dataset.u;el.innerHTML='<h3>自我檢核</h3>'+QZ[u].map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}" class="${j==q[2]?'ans':''}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div><div class="exp">答案：<b>${String.fromCharCode(65+q[2])}</b>。${q[3]}</div></div>`).join('');
  el.querySelectorAll('.q').forEach((qd,i)=>qd.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const ok=+b.dataset.j==QZ[u][i][2];b.classList.add(ok?'right':'wrong');if(ok)qd.querySelector('.exp').classList.add('on');else{const e=qd.querySelector('.exp');e.classList.remove('on')}})))});
 // GLOSSARY
-const GL=[['視覺對比','Visual Contrast','要素之間、要素與背景之間的視覺差異程度。'],['視覺變數','Visual Variables','可用來編碼資訊的圖形屬性，如明度、彩度、大小、形狀、紋理。'],['易讀性','Legibility','符號與文字能被快速且正確辨識的程度。'],['光暈','Halo','文字周圍的淺色描邊，用以將文字與底圖分離。'],['圖形—背景','Figure–Ground','讀者區分主體與環境的知覺組織。'],['暈渲','Hillshade','以模擬光照的明暗表現地形起伏。'],['視覺層次','Visual Hierarchy','資訊被讀者感知的先後與重要程度。'],['參考地圖','Reference Map','呈現多種地理要素位置，供查找的一般用途地圖。'],['專題地圖','Thematic Map','聚焦單一主題分布或變化的地圖。'],['面量圖','Choropleth Map','以區域填色表示各統計單元數值的專題圖。'],['視覺重量','Visual Weight','元素吸引注意的程度，受大小、顏色、密度影響。'],['插圖','Inset Map','置於主圖內的小圖，用以呈現離島或位置脈絡。'],['任務導向設計','Task-oriented Design','依使用者要完成的任務決定地圖內容與符號。'],['地圖概括化','Generalization','依比例尺與目的，選取、簡化與合併地理要素。'],['順序色階','Sequential Scheme','明度單調變化的色階，表現由少到多。'],['發散色階','Diverging Scheme','由有意義的中點向兩端加深，表現正負或偏離。'],['質性色階','Qualitative Scheme','以不同色相區分類別，不暗示大小。'],['色覺異常','Color Vision Deficiency','對特定色相辨識能力較弱，常見為紅綠色弱。'],['留白','White Space','刻意保留、不放置元素的空間。'],['認知負荷','Cognitive Load','讀者理解資訊時所需耗費的心智資源。']];
+const GL=[['視覺對比','Visual Contrast','要素之間、要素與背景之間的視覺差異程度。'],['視覺變數','Visual Variables','可用來編碼資訊的圖形屬性，如明度、彩度、大小、形狀、紋理。'],['易讀性','Legibility','符號與文字能被快速且正確辨識的程度。'],['光暈','Halo','文字周圍的淺色描邊，用以將文字與底圖分離。'],['圖形—背景','Figure–Ground','讀者區分主體與環境的知覺組織。'],['暈渲','Hillshade','以模擬光照的明暗表現地形起伏。'],['視覺層次','Visual Hierarchy','資訊被讀者感知的先後與重要程度。'],['地圖基本要素','Map Elements','使地圖能被正確解讀的基本構成，至少包括圖名、圖例、比例尺與指北。'],['參考地圖','Reference Map','呈現多種地理要素位置，供查找的一般用途地圖。'],['專題地圖','Thematic Map','聚焦單一主題分布或變化的地圖。'],['面量圖','Choropleth Map','以區域填色表示各統計單元數值的專題圖，例如以縣市為單元的人口面量圖。'],['視覺重量','Visual Weight','元素吸引注意的程度，受大小、顏色、密度影響。'],['插圖','Inset Map','置於主圖內的小圖，用以呈現離島或位置脈絡。'],['任務導向設計','Task-oriented Design','依使用者要完成的任務決定地圖內容與符號。'],['地圖概括化','Generalization','依比例尺與目的，選取、簡化與合併地理要素。'],['順序色階','Sequential Scheme','明度單調變化的色階，表現由少到多。'],['發散色階','Diverging Scheme','由有意義的中點向兩端加深，表現正負或偏離。'],['質性色階','Qualitative Scheme','以不同色相區分類別，不暗示大小。'],['色覺異常','Color Vision Deficiency','對特定色相辨識能力較弱，常見為紅綠色弱。'],['留白','White Space','刻意保留、不放置元素的空間。'],['認知負荷','Cognitive Load','讀者理解資訊時所需耗費的心智資源。']];
 put('gloss',GL.map(r=>`<tr><td data-l="中文"><b>${r[0]}</b></td><td data-l="英文">${r[1]}</td><td data-l="定義">${r[2]}</td></tr>`).join(''));
 document.querySelectorAll('section').forEach(s=>{const c=s.querySelector('.case'),t=s.querySelector('.txt');if(c&&t)t.appendChild(c)});
 // TOC highlight
