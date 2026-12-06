@@ -145,7 +145,7 @@ footer{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 48px;font-size:
   </div>
   <div class="pair">
    <div class="plate bad"><div id="heroA"></div><div class="cap"><b>加法：</b>把手上所有圖層都放進來。資料都在，重點不見了。</div></div>
-   <div class="plate good"><div id="heroB"></div><div class="cap"><b>減法：</b>任務是「比較各縣市人口密度」，只保留回答它所需的元素。</div></div>
+   <div class="plate good"><div id="heroB"></div><div class="cap"><b>減法：</b>任務是「比較各縣市人口密度」。保留並調整支援任務的圖層，移除無關圖層，補齊地圖基本要素。</div></div>
   </div>
  </div>
 </header>
@@ -485,7 +485,7 @@ const den=k=>ORRD[cls(DEN[k])];
 const denRB=k=>RB(Math.min(1,Math.log10(DEN[k]/50)/Math.log10(10000/50)));
 // HERO
 put('heroA',svg(L.sea('#5fa8d3')+L.grat('#2b4a63')+L.cty(denRB,'#000',1.6)+L.relief(.6)+L.riv('#0a3dff',2.2)+L.hwy('#e01b1b',3)+L.rail('#000',2.2)+L.shelt(true)+L.peaks('#000')+L.cities({fs:13,fw:700,halo:false,col:'#000'})+L.north(390,500,1,true)+L.ctyNames(10,'#000')+`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`,'加法：所有圖層疊在一起的臺灣人口面量圖'));
-put('heroB',svg(L.sea('#eef2f5')+L.cty(den,'#fff',.9)+L.cities({only:['臺北','新竹','嘉義'],fs:14,fw:700})+L.label(22,48,'臺灣人口面量圖',20)+`<text x="22" y="68" font-size="12" fill="#56616b">各縣市人口密度，2024 年底（約值）</text>`+L.legend(330,420,'人／km²',ORRD,DLAB)+L.scale(36,560)+L.north(40,112,1,false),'減法：只保留人口密度面量、圖例與三個地名'));
+// heroB drawn after LAB
 // CONTRAST
 const hex=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0),f(8),f(4)]};
 const lum=c=>{const t=c.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*t[0]+.7152*t[1]+.0722*t[2]};
@@ -568,10 +568,11 @@ const lab={};const labInit=()=>{LY.forEach(l=>lab[l.k]=0);lab.north='big';lab.sc
 const grMsg=v=>v<2?LY[6].m[v]:(lab.scale?'比例尺已提供距離資訊，全臺尺度的專題圖可以不需要經緯網格。':'可以移除，但經緯網格原本也提供了距離與位置參考。移除之前，請先加入比例尺。');
 const lyMsg=l=>l.k=='gra'?grMsg(lab.gra):l.m[lab[l.k]];
 const chip=ok=>`<span class="st ${ok?'y':'n'}">${ok?'已具備':'缺少'}</span>`;
+const labC=o=>{const nameL=o.nam==0?Object.entries(G.c).map(([k,v])=>`<text x="${v.x}" y="${v.y}" font-size="12.5" font-weight="700" fill="#000" text-anchor="middle">${nm(k)}</text>`).join(''):o.nam==1?L.ctyNames(10.5,'#3d4750'):'';
+ const c=L.sea('#eef2f5')+(o.gra==0?L.grat('#5d6f7c'):o.gra==1?L.grat('#c3ccd3'):'')+L.cty(den,o.bnd==0?'#333':o.bnd==1?'#fff':'none',o.bnd==0?1.4:.9)+(o.rel==0?L.relief(.6):o.rel==1?L.relief(.3):'')+(o.riv==0?L.riv('#1f5fd1',2):o.riv==1?L.riv('#9dbbd6',1):'')+(o.hwy==0?L.hwy('#c0392b',2.6):o.hwy==1?L.hwy('#b9b3ad',1.1):'')+(o.rai==0?L.rail('#222',1.8):o.rai==1?L.rail('#b9b3ad',.9):'')+(o.she==0?L.shelt(false):o.she==1?SH.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#8a959e"/>`).join(''):'')+nameL+L.label(22,46,'臺灣人口面量圖',22,700)+`<text x="22" y="66" font-size="12" fill="#56616b">各縣市人口密度，2024 年底（約值）</text>`+L.legend(330,420,'人／km²',ORRD,DLAB)+(o.north=='big'?L.north(70,160,1,true):L.north(40,112,1,false))+(o.scale?L.scale(30,560):'')+(o.frm==0?`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`:o.frm==1?`<rect x="13" y="7" width="418" height="586" fill="none" stroke="#9aa4ac" stroke-width="1"/>`:'');return c};
+const REF={bnd:1,nam:1,rel:1,riv:2,hwy:2,rai:2,gra:2,she:2,frm:1,north:'small',scale:true};
 const drawLab=(msg)=>{const o=lab;
- const nameL=o.nam==0?Object.entries(G.c).map(([k,v])=>`<text x="${v.x}" y="${v.y}" font-size="12.5" font-weight="700" fill="#000" text-anchor="middle">${nm(k)}</text>`).join(''):o.nam==1?L.ctyNames(10.5,'#3d4750'):'';
- const c=L.sea('#eef2f5')+(o.gra==0?L.grat('#5d6f7c'):o.gra==1?L.grat('#c3ccd3'):'')+L.cty(den,o.bnd==0?'#333':o.bnd==1?'#fff':'none',o.bnd==0?1.4:.9)+(o.rel==0?L.relief(.6):o.rel==1?L.relief(.3):'')+(o.riv==0?L.riv('#1f5fd1',2):o.riv==1?L.riv('#9dbbd6',1):'')+(o.hwy==0?L.hwy('#c0392b',2.6):o.hwy==1?L.hwy('#b9b3ad',1.1):'')+(o.rai==0?L.rail('#222',1.8):o.rai==1?L.rail('#b9b3ad',.9):'')+(o.she==0?L.shelt(false):o.she==1?SH.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#8a959e"/>`).join(''):'')+nameL+L.label(22,46,'臺灣人口面量圖',22,700)+`<text x="22" y="66" font-size="12" fill="#56616b">各縣市人口密度，2024 年底（約值）</text>`+L.legend(330,420,'人／km²',ORRD,DLAB)+(o.north=='big'?L.north(70,160,1,true):L.north(40,112,1,false))+(o.scale?L.scale(30,560):'')+(o.frm==0?`<rect x="12" y="6" width="420" height="588" fill="none" stroke="#000" stroke-width="5"/>`:o.frm==1?`<rect x="13" y="7" width="418" height="586" fill="none" stroke="#9aa4ac" stroke-width="1"/>`:'');
- put('labMap',svg(c,'減法實驗室地圖'));
+ put('labMap',svg(labC(o),'減法實驗室地圖'));
  if(msg)put('labFb',msg);
  put('labEss',`<div class="er"><span>圖名</span><button class="t lock" data-lk="tit">保留（必要）</button>${chip(1)}</div><div class="er"><span>圖例</span><button class="t lock" data-lk="leg">保留（必要）</button>${chip(1)}</div><div class="er"><span>指北</span><span class="seg"><button class="t" data-no="big" aria-pressed="${o.north=='big'}">大型裝飾羅盤</button><button class="t" data-no="small" aria-pressed="${o.north=='small'}">簡潔指北符號</button></span>${chip(1)}</div><div class="er"><span>比例尺</span><span class="seg"><button class="t" data-sc="0" aria-pressed="${!o.scale}">未加入</button><button class="t" data-sc="1" aria-pressed="${o.scale}">加入比例尺</button></span>${chip(o.scale)}</div>`);
  put('labLayers',LY.map(l=>`<div class="er ly"><span>${l.n}</span><span class="seg">${ST.map((s,i)=>`<button class="t" data-ly="${l.k}" data-v="${i}" aria-pressed="${o[l.k]==i}">${s}</button>`).join('')}</span></div>`).join(''));
@@ -581,8 +582,9 @@ const drawLab=(msg)=>{const o=lab;
  document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{lab.scale=b.dataset.sc=='1';drawLab(lab.scale?'比例尺是地圖基本要素，讓讀者能估算距離，例如臺灣本島南北長約 390 公里。':'<b>比例尺是地圖基本要素。</b>少了它，讀者無法判斷距離與尺度。')}));
  document.querySelectorAll('[data-ly]').forEach(b=>b.addEventListener('click',()=>{const l=LY.find(x=>x.k==b.dataset.ly);lab[l.k]=+b.dataset.v;drawLab(`<b>${l.n}：${ST[lab[l.k]]}。</b>`+lyMsg(l))}))};
 document.getElementById('labReset').addEventListener('click',()=>{labInit();drawLab('已回到加法版。')});
-document.getElementById('labBest').addEventListener('click',()=>{Object.assign(lab,{bnd:1,nam:1,rel:1,riv:2,hwy:2,rai:2,gra:2,she:2,frm:1,north:'small',scale:true});drawLab('這是<b>一種</b>參考設計，不是唯一答案：縣市界、縣市名稱、地形暈渲與圖框都經過調整而保留，與任務無關的圖層移除，並補齊四項基本要素。你也可以選擇保留淡色河川或經緯網格，只要說得出理由。')});
+document.getElementById('labBest').addEventListener('click',()=>{Object.assign(lab,REF);drawLab('這是<b>一種</b>參考設計，不是唯一答案：縣市界、縣市名稱、地形暈渲與圖框都經過調整而保留，與任務無關的圖層移除，並補齊四項基本要素。你也可以選擇保留淡色河川或經緯網格，只要說得出理由。')});
 drawLab();
+put('heroB',svg(labC(REF),'減法：人口面量圖的一種參考設計'));
 // QUIZ
 const QZ={
 contrast:[['一張颱風路徑圖中，路徑線與底圖都是中等明度的灰紅色，讀者難以辨識路徑。最直接的修正是？',['為底圖加上更多顏色，增加豐富度','拉大明度差：底圖變淡，路徑加深','把所有線條一起加粗','在圖例中多寫幾行說明'],1,'對比的關鍵是「差異」。所有線條一起加粗，彼此的差異並沒有改變。'],
