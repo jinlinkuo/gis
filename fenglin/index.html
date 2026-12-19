@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鳳林地景觀測站｜LTSER 花蓮站</title>
+<meta name="description" content="比對 2000 年以來花蓮縣鳳林鎮的 Landsat 衛星影像、植生、裸土與水分指標，篩選地景變化區，規劃田野查證。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="ltser-hualien.svg"></head><body>
+<header>
+<a class="station" title="前往 LTSER 花蓮站官網" href="https://www.ltsertw-hualien.org/" target="_blank" rel="noopener"><img src="ltser-hualien.svg" alt="LTSER 花蓮站官網"></a>
+<div class="brand"><strong>鳳林地景觀測站</strong><small>FENGLIN LANDSCAPE OBSERVATORY</small></div>
+<div class="host">LTSER <span>花蓮站</span></div><div class="grow"></div>
+<button id="historyBtn" data-i="time">政策沿革</button><button id="methodBtn" data-i="info">資料與方法</button><button id="share" data-i="share">分享視圖</button></header>
+<main>
+<aside id="side">
+<nav><button data-panel="compare" data-i="compare" class="on">影像比對</button><button data-panel="detect" data-i="scan">變化篩選</button><button data-panel="field" data-i="list">田野清單 <b id="count">0</b></button></nav>
+<div class="scroll">
+<section id="compare">
+<h2>比對年份 <button class="textbtn" id="swap" data-i="swap">對調</button></h2>
+<div class="pair"><label class="yearbox"><span><i>A</i> 左側影像</span><select aria-label="左側年份" id="start"></select><small id="sensorA"></small></label><label class="yearbox"><span><i class="b">B</i> 右側影像</span><select aria-label="右側年份" id="end"></select><small id="sensorB"></small></label></div>
+<div class="hint" id="yearNote"></div>
+<hr>
+<h2>遙測圖層 <button class="textbtn" id="meta" data-i="info">影像資訊</button></h2>
+<div id="modes"></div>
+<div class="row"><span>影像不透明度</span><input aria-label="影像不透明度" id="alpha" type="range" min="0" max="100" value="100"><output id="percent">100%</output></div>
+<hr><h2>地圖套疊 <button class="textbtn" id="homeText">回到全鎮</button></h2>
+<label class="toggle"><span data-i="grid">鳳林鎮里界與里名</span><input id="vill" type="checkbox" checked></label>
+<label class="toggle"><span data-i="map">臺灣通用電子地圖</span><input id="basemap" type="checkbox" checked></label>
+<p class="hint">調低影像不透明度，即可對照底圖道路與地名。</p>
+<button class="outline wide" id="loadArea" data-i="upload">匯入造林範圍 GeoJSON</button><input id="geo" type="file" accept=".geojson,.json" hidden>
+<div id="geoState"></div>
+</section>
+<section id="detect" hidden>
+<h2>篩選連續變化區</h2><div class="pairline"></div>
+<p>以右期減左期（B − A），找出相連、方向一致的變化像元。結果供田野選點，仍須查證原因。</p>
+<label>分析範圍<select id="area"><option value="">鳳林鎮全域</option></select></label>
+<p class="hint" id="scopeNote">未限定造林地，河床和農田也會列入。</p>
+<div class="pair"><label>分析指標<select id="channel"><option value="0">植生 NDVI</option><option value="1">裸土 BSI</option><option value="2">水分 NDMI</option></select></label><label>變化方向<select id="direction"><option value="-1">下降</option><option value="1">上升</option><option value="0">雙向</option></select></label></div>
+<div class="row"><span>變化絕對值 ≥</span><input aria-label="變化門檻" id="threshold" type="range" min="0.05" max="0.8" step="0.05" value="0.25"><output id="thresholdText">0.25</output></div>
+<label>最小連片面積<select id="min"><option value="0.5">0.5 公頃</option><option value="1">1 公頃</option><option selected value="2">2 公頃</option><option value="5">5 公頃</option><option value="10">10 公頃</option></select></label>
+<div class="row"><button class="primary wide" id="run" data-i="scan">篩選變化區</button><button id="clearScan" class="outline">清除</button></div>
+<div id="summary" role="status"></div><div id="exportScan" hidden><div class="pair"><button class="outline" id="zonesJson" data-i="download">GeoJSON</button><button class="outline" id="zonesCsv" data-i="download">CSV 清單</button></div><p class="hint">點選結果可定位、註記並加入田野清單。</p></div><div id="hits"></div>
+</section>
+<section id="field" hidden>
+<h2>田野查核清單</h2>
+<p>點選地圖或框選範圍，記錄想查證的地點。資料只保存在這部裝置的瀏覽器，分享視圖不會包含筆記。</p>
+<div class="pair"><button class="outline" data-action="pin" data-i="pin">點選位置</button><button class="outline" data-action="box" data-i="box">框選範圍</button></div>
+<hr><div id="records"></div>
+<div class="pair"><button class="primary" id="fieldJson" data-i="download">GeoJSON</button><button class="primary" id="fieldCsv" data-i="download">CSV 清單</button></div>
+<p class="hint">GeoJSON 保留完整幾何，CSV 含代表點與地圖連結。請勿記錄可辨識受訪者的個資。</p>
+</section>
+</div></aside>
+<div id="stage">
+<div id="map"></div>
+<div id="divider" role="slider" aria-label="左右影像分隔線" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><button tabindex="-1" aria-label="拖曳比對"><svg viewBox="0 0 32 24"><path d="M11 6l-6 6 6 6M21 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="stamp left"><i>A</i><span id="la"></span></div><div class="stamp right"><i class="b">B</i><span id="lb"></span></div>
+<div class="toolbar"><button data-action="pin" class="selected" data-i="pin">點選查值</button><button data-action="box" data-i="box">框選範圍</button></div>
+<div class="zoom"><button id="plus" title="放大" aria-label="放大" data-i="plus"></button><button id="minus" title="縮小" aria-label="縮小" data-i="minus"></button><button id="home" title="全鎮範圍" aria-label="全鎮範圍" data-i="home"></button><button id="gps" title="我的位置" aria-label="我的位置" data-i="gps"></button></div>
+<div id="legend"></div>
+<div id="status" role="status">正在讀取衛星影像…</div>
+<div id="toast" role="status" hidden></div>
+<div id="instructions" hidden>依序點選矩形的兩個對角 <button id="cancel">取消</button></div>
+<div id="bottom"><span id="coord"></span><span>USGS Landsat · <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">© 國土測繪中心</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a></span></div>
+</div>
+</main>
+<dialog id="dialog"><div class="dialogTitle"><h2 id="title"></h2><button data-i="close" id="close" aria-label="關閉"></button></div><div id="content"></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="analysis.js"></script><script src="app.js"></script>
+<script src="trend.js"></script><script src="field.js"></script><script src="start.js"></script>
+</body></html>
