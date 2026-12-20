@@ -140,7 +140,7 @@ $('run').onclick=screenChanges;$('clearScan').onclick=clearZones;
 for(let id of ['channel','direction','threshold','min','area'])$(id).oninput=()=>{
  clearZones();$('thresholdText').value=(+$('threshold').value).toFixed(2);
  if(id==='area'){let val=$('area').value;
- $('scopeNote').textContent=val==='aoi'?'限匯入範圍與鳳林鎮重疊部分。':'未限定造林地，河床和農田也會列入。';
+ $('scopeNote').textContent=val==='aoi'?'僅分析匯入範圍與鳳林鎮重疊的部分。':'分析涵蓋所選範圍內的各類地表，包括河床與農田。';
  if(val==='aoi')map.fitBounds(customLayer.getBounds());else if(val)map.fitBounds(L.geoJSON(villages.features.find(f=>f.properties.name===val)).getBounds());else focusTown()}
 };
 $('loadArea').onclick=()=>$('geo').click();
@@ -153,7 +153,7 @@ $('geo').onchange=async e=>{
  let data={type:'FeatureCollection',features},ly=L.geoJSON(data,{style:{color:'#dfa6ff',fillOpacity:.09,weight:2},interactive:false});
  if(!limits.intersects(ly.getBounds()))throw Error('匯入圖層與鳳林範圍不重疊');
  customLayer?.remove();custom=data;customLayer=ly.addTo(map);
- if(!$('area').querySelector('[value="aoi"]'))$('area').add(new Option('匯入造林範圍','aoi'));
+ if(!$('area').querySelector('[value="aoi"]'))$('area').add(new Option('匯入範圍','aoi'));
  $('geoState').innerHTML=features.length+' 筆面資料，僅在本機顯示。 <button class="textbtn" id="unload">移除</button>';
  $('unload').onclick=()=>{customLayer.remove();custom=null;$('area').querySelector('[value="aoi"]').remove();$('geoState').textContent='';$('area').value='';$('area').oninput()};
  $('area').value='aoi';$('area').oninput();panel('detect')

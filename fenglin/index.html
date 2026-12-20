@@ -27,14 +27,15 @@
 <label class="toggle"><span data-i="grid">鳳林鎮里界與里名</span><input id="vill" type="checkbox" checked></label>
 <label class="toggle"><span data-i="map">臺灣通用電子地圖</span><input id="basemap" type="checkbox" checked></label>
 <p class="hint" id="baseHint">調低影像不透明度，即可對照底圖道路與地名。</p>
-<button class="outline wide" id="loadArea" data-i="upload">匯入造林範圍 GeoJSON</button><input id="geo" type="file" accept=".geojson,.json" hidden>
+<button class="outline wide" id="loadArea" data-i="upload" aria-describedby="importHint">匯入GeoJOSN</button><input id="geo" type="file" accept=".geojson,.json" hidden>
+<p class="hint" id="importHint">可套疊光電場、造林地等範圍。請使用 WGS84 經緯度的 GeoJSON 面資料（8 MB 以內）。</p>
 <div id="geoState"></div>
 </section>
 <section id="detect" hidden>
 <h2>篩選連續變化區</h2><div class="pairline"></div><p id="reason" hidden></p>
 <p>以右期減左期（B − A），找出相連、方向一致的變化像元。結果供田野選點，仍須查證原因。</p>
 <label>分析範圍<select id="area"><option value="">鳳林鎮全域</option></select></label>
-<p class="hint" id="scopeNote">未限定造林地，河床和農田也會列入。</p>
+<p class="hint" id="scopeNote">分析涵蓋所選範圍內的各類地表，包括河床與農田。</p>
 <div class="pair"><label>分析指標<select id="channel"><option value="0">植生 NDVI</option><option value="1">裸土 BSI</option><option value="2">水分 NDMI</option></select></label><label>變化方向<select id="direction"><option value="-1">下降</option><option value="1">上升</option><option value="0">雙向</option></select></label></div>
 <div class="row"><span>變化絕對值 ≥</span><input aria-label="變化門檻" id="threshold" type="range" min="0.05" max="0.8" step="0.05" value="0.25"><output id="thresholdText">0.25</output></div>
 <label>最小連片面積<select id="min"><option value="0.5">0.5 公頃</option><option value="1">1 公頃</option><option selected value="2">2 公頃</option><option value="5">5 公頃</option><option value="10">10 公頃</option></select></label>
@@ -66,5 +67,5 @@
 <dialog id="dialog"><div class="dialogTitle"><h2 id="title"></h2><button data-i="close" id="close" aria-label="關閉"></button></div><div id="content"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="analysis.js"></script><script src="app.js?v=2"></script>
 <script src="composite.js?v=2"></script><script src="s2.js"></script><script src="sources.js?v=3"></script>
-<script src="trend.js?v=2"></script><script src="field.js?v=2"></script><script src="start.js?v=3"></script>
+<script src="trend.js?v=2"></script><script src="field.js?v=4"></script><script src="start.js?v=4"></script>
 </body></html>
