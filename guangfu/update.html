@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年度影像製備｜光復地景觀測站</title>
+<style>body{max-width:750px;margin:40px auto;padding:20px;font:16px/1.7 system-ui;color:#163d33;background:#f4f8f5}a{color:#145d48}button,input{font:inherit;border:1px solid #aec6b9;border-radius:6px;padding:6px 12px}button{background:#155642;color:white;cursor:pointer}canvas{max-width:100%}code{overflow-wrap:anywhere}</style>
+<a href="./">← 光復地景觀測站</a>
+<h1>製備下一年度影像</h1>
+<p>這個工具在瀏覽器內向 Microsoft Planetary Computer 取得五景 Landsat C2 L2 資料。需下載數十至數百 MB，建議使用桌機與穩定的網路。站內不會自動上傳或改寫資料。</p>
+<label>年份 <input id="yr" type="number" min="2000"></label> <button id="go">開始製備</button>
+<p id="msg" role="status"></p><div id="results"></div>
+<h2>發布前核對</h2>
+<ol><li>核對日期、感測器、有效比例、雲影與影像位置。單景覆蓋有限，若鄉內缺值過多，請先暫緩更新。</li><li>下載自然色、指標及新清冊，確認本機沒有自動附加「(1)」等字樣。務必保留舊版。</li><li>在 GitHub 的 <a href="https://github.com/jinlinkuo/gis/tree/main/guangfu">gis/guangfu 目錄</a>把三個檔案一同提交。新清冊會指向 PNG，先前的 WebP 可保留。更新既有年度時應註明重製日期與原因。</li><li>開啟網站檢查年份選單、村界對位與指標讀值。清冊紀錄取景日期，跨版比較應保留使用當時的清冊。</li></ol>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script><script src="composite.js"></script>
+<script>
+const yr=document.querySelector('#yr'),go=document.querySelector('#go'),msg=document.querySelector('#msg'),out=document.querySelector('#results');
+yr.max=yr.value=new Date().getFullYear();
+go.onclick=async()=>{
+ if(!yr.checkValidity()||!yr.value)return;
+ go.disabled=true;out.replaceChildren();msg.textContent='讀取現有年度…';
+ try{
+ const year=Number(yr.value),list=await (await fetch('years.json',{cache:'no-store'})).json();
+ const {rgb,indices,...meta}=await composite(year,s=>msg.textContent=s,null,5);
+ if(meta.dates.length<5)throw Error('可用景數未達五景，請稍後再試或等待新影像。');
+ meta.ext='png';const next=list.filter(x=>x.year!==year).concat(meta).sort((a,b)=>a.year-b.year);
+ msg.textContent=meta.sensor+'　'+meta.dates.join('、')+'　全圖有效 '+(meta.coverage*100).toFixed(1)+'%';
+ function link(name,url){let a=document.createElement('a');a.textContent='下載 '+name;a.download=name;a.href=url;out.append(a,document.createElement('br'))}
+ link(year+'.png',rgb.toDataURL());link(year+'-i.png',indices.toDataURL());link('years.json',URL.createObjectURL(new Blob([JSON.stringify(next,null,2)],{type:'application/json'})));out.append(rgb)
+ }catch(e){msg.textContent='未產製檔案。'+e.message}finally{go.disabled=false}
+};
+</script></html>
