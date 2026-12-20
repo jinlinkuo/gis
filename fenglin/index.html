@@ -4,7 +4,7 @@
 <title>鳳林地景觀測站｜LTSER 花蓮站</title>
 <meta name="description" content="比對 2000 年以來花蓮縣鳳林鎮的 Landsat 衛星影像、植生、裸土與水分指標，篩選地景變化區，規劃田野查證。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="compare.css?v=2">
 <link rel="icon" href="ltser-hualien.svg"></head><body>
 <header>
 <a class="station" title="前往 LTSER 花蓮站官網" href="https://www.ltsertw-hualien.org/" target="_blank" rel="noopener"><img src="ltser-hualien.svg" alt="LTSER 花蓮站官網"></a>
@@ -16,8 +16,9 @@
 <nav><button data-panel="compare" data-i="compare" class="on">影像比對</button><button data-panel="detect" data-i="scan">變化篩選</button><button data-panel="field" data-i="list">田野清單 <b id="count">0</b></button></nav>
 <div class="scroll">
 <section id="compare">
-<h2>比對年份 <button class="textbtn" id="swap" data-i="swap">對調</button></h2>
-<div class="pair"><label class="yearbox"><span><i>A</i> 左側影像</span><select aria-label="左側年份" id="start"></select><small id="sensorA"></small></label><label class="yearbox"><span><i class="b">B</i> 右側影像</span><select aria-label="右側年份" id="end"></select><small id="sensorB"></small></label></div>
+<h2>比對來源與日期 <button class="textbtn" id="swap" data-i="swap">對調</button></h2>
+<div id="selectors" class="pair"></div>
+<div class="eventRow"><label for="eventDay">事件日期</label><input id="eventDay" type="date" title="依事件日期標示各景相差天數"><button class="textbtn" id="eventExample">9/23 前後</button></div>
 <div class="hint" id="yearNote"></div>
 <hr>
 <h2>遙測圖層 <button class="textbtn" id="meta" data-i="info">影像資訊</button></h2>
@@ -26,12 +27,12 @@
 <hr><h2>地圖套疊 <button class="textbtn" id="homeText">回到全鎮</button></h2>
 <label class="toggle"><span data-i="grid">鳳林鎮里界與里名</span><input id="vill" type="checkbox" checked></label>
 <label class="toggle"><span data-i="map">臺灣通用電子地圖</span><input id="basemap" type="checkbox" checked></label>
-<p class="hint">調低影像不透明度，即可對照底圖道路與地名。</p>
+<p class="hint" id="baseHint">調低影像不透明度，即可對照底圖道路與地名。</p>
 <button class="outline wide" id="loadArea" data-i="upload">匯入造林範圍 GeoJSON</button><input id="geo" type="file" accept=".geojson,.json" hidden>
 <div id="geoState"></div>
 </section>
 <section id="detect" hidden>
-<h2>篩選連續變化區</h2><div class="pairline"></div>
+<h2>篩選連續變化區</h2><div class="pairline"></div><p id="reason" hidden></p>
 <p>以右期減左期（B − A），找出相連、方向一致的變化像元。結果供田野選點，仍須查證原因。</p>
 <label>分析範圍<select id="area"><option value="">鳳林鎮全域</option></select></label>
 <p class="hint" id="scopeNote">未限定造林地，河床和農田也會列入。</p>
@@ -60,10 +61,11 @@
 <div id="status" role="status">正在讀取衛星影像…</div>
 <div id="toast" role="status" hidden></div>
 <div id="instructions" hidden>依序點選矩形的兩個對角 <button id="cancel">取消</button></div>
-<div id="bottom"><span id="coord"></span><span>USGS Landsat · <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">© 國土測繪中心</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a></span></div>
+<div id="bottom"><span id="coord"></span><span><span id="credit"></span> · <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">© 內政部國土測繪中心</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a></span></div>
 </div>
 </main>
 <dialog id="dialog"><div class="dialogTitle"><h2 id="title"></h2><button data-i="close" id="close" aria-label="關閉"></button></div><div id="content"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="analysis.js"></script><script src="app.js"></script>
-<script src="trend.js"></script><script src="field.js"></script><script src="start.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="analysis.js"></script><script src="app.js?v=2"></script>
+<script src="composite.js?v=2"></script><script src="s2.js"></script><script src="sources.js?v=2"></script>
+<script src="trend.js?v=2"></script><script src="field.js?v=2"></script><script src="start.js?v=2"></script>
 </body></html>

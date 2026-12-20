@@ -1,0 +1,60 @@
+{
+  "2025-09-21": {
+    "year": 2025,
+    "date": "2025-09-21",
+    "id": "S2C_MSIL2A_20250921T022541_R046_T51QUG_20250921T054914",
+    "sensor": "Sentinel-2C",
+    "baseline": 5.11,
+    "cloud": 18.645827,
+    "offset": 1000,
+    "dates": [
+      "2025-09-21"
+    ],
+    "scenes": [
+      "S2C_MSIL2A_20250921T022541_R046_T51QUG_20250921T054914"
+    ],
+    "collection": "sentinel-2-l2a",
+    "source": "Copernicus Sentinel-2 L2A · Microsoft Planetary Computer",
+    "crs": "EPSG:3857",
+    "width": 1935,
+    "height": 2616,
+    "bounds": [
+      121.37,
+      23.625,
+      121.56,
+      23.86
+    ],
+    "coverage": 0.7787570427265328,
+    "coverage2": 0,
+    "local": 0.8661188139833671
+  },
+  "2025-10-01": {
+    "year": 2025,
+    "date": "2025-10-01",
+    "id": "S2C_MSIL2A_20251001T022551_R046_T51QUG_20251001T055313",
+    "sensor": "Sentinel-2C",
+    "baseline": 5.11,
+    "cloud": 6.756122,
+    "offset": 1000,
+    "dates": [
+      "2025-10-01"
+    ],
+    "scenes": [
+      "S2C_MSIL2A_20251001T022551_R046_T51QUG_20251001T055313"
+    ],
+    "collection": "sentinel-2-l2a",
+    "source": "Copernicus Sentinel-2 L2A · Microsoft Planetary Computer",
+    "crs": "EPSG:3857",
+    "width": 1935,
+    "height": 2616,
+    "bounds": [
+      121.37,
+      23.625,
+      121.56,
+      23.86
+    ],
+    "coverage": 0.9001418422903381,
+    "coverage2": 0,
+    "local": 0.9332805040846539
+  }
+}

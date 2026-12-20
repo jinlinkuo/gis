@@ -38,43 +38,38 @@ async function readYear(year){
  const d={...meta,pattern:ctx.createPattern(bg,'repeat'),rgb,pixels:g.getImageData(0,0,idx.width,idx.height).data,colors:[]};
  cache.set(year,d);if(cache.size>5)cache.delete(cache.keys().next().value);return d
 }
-async function load(){
- let v=++version,a=+$('start').value,b=+$('end').value;
- clearZones();setAction('pin');A=B=null;draw();$('status').textContent='讀取 '+a+' 與 '+b+' 年影像…';$('run').disabled=true;
- $('la').textContent=a;$('lb').textContent=b;
- for(let [y,t] of [[a,'sensorA'],[b,'sensorB']])$(t).textContent=years.find(d=>d.year===y).sensor;
- $('yearNote').textContent=a===b?'目前為同年影像，請選擇另一年進行篩選。':`相隔 ${Math.abs(b-a)} 年　·　拖曳分隔線，點地圖查值`;
- document.querySelector('.pairline').innerHTML=`<i>A</i> ${a} 年　→　<i class="b">B</i> ${b} 年 <button class="textbtn" id="back">更換</button>`;
- $('back').onclick=()=>panel('compare');
- try{
-  let pair=await Promise.all([readYear(a),readYear(b)]);if(v!==version)return;
-  [A,B]=pair;$('status').textContent='';$('run').disabled=a===b;setMode(mode);
- }catch(e){if(v===version){$('status').innerHTML='影像載入失敗 <button id="retry">重試</button>';$('retry').onclick=load}}
-}
 function setMode(k){
- mode=k;let tags=['低','高'];
+ mode=k;let d=B?.pixels?B:A?.pixels?A:null;
  $('modes').innerHTML='';
  for(let i of [3,0,1,2]){
  let b=document.createElement('button');b.setAttribute('aria-pressed',i===k);b.innerHTML=`<strong>${labels[i]}</strong><small>${keys[i]}</small>${i===k?icon('check'):''}`;b.onclick=()=>setMode(i);
- if(B){let c=makeCanvas(285,150);c.getContext('2d').drawImage(raster(B,i),200,236,270,142,0,0,c.width,c.height);b.append(c)}$('modes').append(b)
+ b.disabled=!d;if(d){let c=makeCanvas(285,150),f=d.width/645,g=c.getContext('2d');g.drawImage(d.rgb,200*f,236*f,270*f,142*f,0,0,c.width,c.height);
+ if(i!==3){let out=g.createImageData(c.width,c.height);for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+ let j=(Math.floor((236+142*y/c.height)*f)*d.width+Math.floor((200+270*x/c.width)*f))*4,t=(y*c.width+x)*4;if(!d.pixels[j+3])continue;out.data.set(lut[i][d.pixels[j+i]],t);out.data[t+3]=255}
+ g.putImageData(out,0,0)}b.append(c)}$('modes').append(b)
  }
  if(!spots.length&&k<3)$('channel').value=k;
  legend();draw()
 }
 function legend(){
  let k=mode;
- $('legend').innerHTML=`<b>${labels[k]} · ${keys[k]}</b>${k===3?'<div class="line">Landsat <small>30 m　年度合成</small></div>':`<div class="gradient" style="background:linear-gradient(90deg,${palettes[k].join(',')})"></div><div class="ticks"><span>低 ${k?'−0.55':'−0.35'}</span><span>${k?'0.55':'0.90'} 高</span></div>`}${$('vill').checked?'<div class="line"><span>┄　村里界</span><small><em class="legend-missing"></em>缺值</small></div>':''}${spots.length?'<div class="line"><span><em class="key" style="background:#ef522f"></em>下降</span><span><em class="key" style="background:#28cefd"></em>上升</span>'+keys[+$('channel').value]+'</div>':''}${custom?'<div class="line"><span><em class="key" style="background:#cc93ff"></em>匯入範圍</span></div>':''}`
+ const sensors=Array.from(new Set([A,B].filter(d=>d?.pixels).map(d=>d.kind==='ls'?'Landsat 30 m':'Sentinel-2 '+(k===1||k===2?'10/20 m':'10 m'))));
+ if(!sensors.length){$('legend').innerHTML='<b>地圖與影像定位</b><div class="line">不提供光譜指標</div>';return}
+ $('legend').innerHTML=`<b>${labels[k]} · ${keys[k]}</b>${k===3?'':`<div class="gradient" style="background:linear-gradient(90deg,${palettes[k].join(',')})"></div><div class="ticks"><span>低 ${k?'−0.55':'−0.35'}</span><span>${k?'0.55':'0.90'} 高</span></div>`}${sensors.map(v=>'<div class="line">'+v+'</div>').join('')}${$('vill').checked?'<div class="line"><span>┄　村里界</span><small><em class="legend-missing"></em>缺值</small></div>':''}${spots.length?'<div class="line"><span><em class="key" style="background:#ef522f"></em>下降</span><span><em class="key" style="background:#28cefd"></em>上升</span>'+keys[+$('channel').value]+'</div>':''}${custom?'<div class="line"><span><em class="key" style="background:#cc93ff"></em>匯入範圍</span></div>':''}`
 }
 function draw(){
  if(!ctx)return;
  let {x:w,y:h}=map.getSize(),dpr=Math.min(devicePixelRatio,2);
  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px'}
  L.DomUtil.setPosition(canvas,map.containerPointToLayerPoint([0,0]));ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- if(!A)return;
+ clipPhoto(w,h,w*split/100);if(!A)return;
  let p=map.latLngToContainerPoint(bounds.getNorthWest()),q=map.latLngToContainerPoint(bounds.getSouthEast()),x=w*split/100;
  ctx.imageSmoothingEnabled=map.getZoom()<13.6;ctx.globalAlpha=+$('alpha').value/100;
  for(let [s,start,end] of [[A,0,x],[B,x,w]]){
- ctx.save();ctx.beginPath();ctx.rect(start,0,end-start,h);ctx.clip();
+ if(ref(s.kind))continue;ctx.save();ctx.beginPath();ctx.rect(start,0,end-start,h);ctx.clip();
+ if(!s.pixels){ctx.globalAlpha=1;ctx.fillStyle=fillPattern;ctx.fillRect(start,0,end-start,h);ctx.restore();continue}
+ ctx.imageSmoothingEnabled=map.getZoom()<(s.kind==='s2'?15.1:13.6);
+ if(s.kind==='s2'&&mode!==3&&!s.colors[mode])s.colors=[];
  if(ctx.globalAlpha>0){ctx.drawImage(raster(s,mode),p.x,p.y,q.x-p.x,q.y-p.y);if(ctx.globalAlpha===1){ctx.globalCompositeOperation="destination-over";ctx.fillStyle=s.pattern;ctx.fillRect(p.x,p.y,q.x-p.x,q.y-p.y)}}ctx.restore()
  }
 }
@@ -92,7 +87,7 @@ function setupMap(){
  let [w,s,e,n]=years[0].bounds;bounds=L.latLngBounds([s,w],[n,e]);
  map=L.map('map',{attributionControl:false,zoomControl:false,zoomSnap:.1,zoomDelta:.5,zoomAnimation:false,preferCanvas:true,minZoom:10,maxZoom:19,maxBounds:[[23.49,121.19],[24,121.75]],maxBoundsViscosity:.9});
  tile=L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/EPSG:3857/{z}/{y}/{x}',{maxZoom:19}).addTo(map);
- let tileOK=false;tile.on('tileload',()=>tileOK=true).on('load',()=>{if(!tileOK&&+$('alpha').value<100)tell('通用電子地圖暫時無法連線')});
+ let tileOK=false;tile.on('tileload',()=>tileOK=true).on('load',()=>{if(!tileOK&&($('basemap').disabled||+$('alpha').value<100))tell('通用電子地圖暫時無法連線')});
  const p=map.createPane('raster');p.style.zIndex=310;p.style.pointerEvents='none';canvas=L.DomUtil.create('canvas','leaflet-layer',p);ctx=canvas.getContext('2d');
  layerVill=L.geoJSON(villages,{interactive:false,style:{color:'#fff',weight:1.5,opacity:.83,dashArray:'5 5',fill:false}});
  limits=layerVill.getBounds();labelsVill=L.layerGroup();for(let f of villages.features){

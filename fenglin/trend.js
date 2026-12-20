@@ -3,8 +3,8 @@ async function showTrend(f){
  const btn=$('trend'),holder=$('series'), runId=holder.dataset.id=crypto.randomUUID();
  btn.disabled=true;let data=[],todo=years.slice(),geom=f.geometry,idx=[];
  if(geom.type==='Point'){
- let [x,y]=xy(geom.coordinates);idx.push(4*(Math.floor(y)*A.width+Math.floor(x)))
- }else{maskFor([{geometry:geom}]).forEach((v,i)=>{if(v)idx.push(i*4)})}
+ let [x,y]=xy(geom.coordinates,years[0]);idx.push(4*(Math.floor(y)*years[0].width+Math.floor(x)))
+ }else{maskFor([{geometry:geom}],years[0]).forEach((v,i)=>{if(v)idx.push(i*4)})}
  const alive=()=>holder.isConnected&&$('dialog').open&&holder.dataset.id===runId;
  async function worker(){
  while(todo.length&&alive()){
@@ -29,7 +29,7 @@ async function showTrend(f){
  if(i>0&&data[i-1].valid)chart+=`<path d="M${x(i-1)} ${y(data[i-1].values[j])}L${x(i)} ${y(v)}" stroke="${colors[j]}" stroke-width="1.8"/>`;
  chart+=`<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${colors[j]}"><title>${d.year} ${keys[j]} ${fmt(v)}</title></circle>`
  })}
- holder.innerHTML='<div>'+colors.map((c,i)=>`<b style="color:${c}">● ${keys[i]}</b>`).join('　')+'</div>'+chart+'</svg><p class="hint">各年依當年有效像元計算，與上表兩期共同有效範圍可能不同。缺值不連線。</p><details><summary>逐年讀值與有效像元</summary><table><tr><th>年</th><th>NDVI</th><th>BSI</th><th>NDMI</th><th>有效數</th></tr>'+data.map(d=>`<tr><td>${d.year}</td>${d.values.map(v=>'<td>'+fmt(v)+'</td>').join('')}<td>${d.err?'讀取失敗':d.valid}</td></tr>`).join('')+'</table></details><button class="textbtn" id="seriesCSV">下載歷年 CSV</button>';
+ holder.innerHTML='<div>'+colors.map((c,i)=>`<b style="color:${c}">● ${keys[i]}</b>`).join('　')+'</div>'+chart+'</svg><p class="hint">Landsat 年度合成，各年依當年有效像元計算，與上表兩期共同有效範圍可能不同。缺值不連線。</p><details><summary>逐年讀值與有效像元</summary><table><tr><th>年</th><th>NDVI</th><th>BSI</th><th>NDMI</th><th>有效數</th></tr>'+data.map(d=>`<tr><td>${d.year}</td>${d.values.map(v=>'<td>'+fmt(v)+'</td>').join('')}<td>${d.err?'讀取失敗':d.valid}</td></tr>`).join('')+'</table></details><button class="textbtn" id="seriesCSV">下載歷年 CSV</button>';
  $('seriesCSV').onclick=()=>download(data.map(d=>({geometry:f.geometry,properties:{id:f.properties.id,lat:f.properties.lat,lng:f.properties.lng,year:d.year,dates:d.dates,valid:d.valid,total:d.total,NDVI:d.values[0],BSI:d.values[1],NDMI:d.values[2],read_error:d.err}})),'csv','歷年指標_'+f.properties.id)
 }
 

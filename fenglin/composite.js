@@ -108,6 +108,11 @@
     a.putImageData(pixels,0,0); b.putImageData(metrics,0,0);
     return {rgb,indices,coverage:once/N,coverage2:twice/N};
   }
+  window.readLandsatScene=async(id,date,signal)=>{
+    const bands=await read({id,date},signal);
+    if(!bands)throw Error(date+' 有效範圍太小，請改選日期。');
+    return render([bands]);
+  };
   window.composite=async (year,onProgress=()=>{},signal,limit=3)=>{
     year=Number(year);
     if(!Number.isInteger(year)||year<1984||year>2100)throw Error('年份錯誤');
