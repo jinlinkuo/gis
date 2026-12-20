@@ -9,7 +9,7 @@ const labelSide=d=>ref(d.kind)?abbr(d.kind):d.date||String(d.year);
 const short=d=>ref(d.kind)?abbr(d.kind):d.date?d.date.slice(2).replaceAll('-','/') :d.year+' 年';
 const canCompare=()=>A&&B&&A.pixels&&B.pixels&&A.kind===B.kind&&!!A.date===!!B.date&&A.key!==B.key;
 function provenance(){
- return {source:[...new Set([A.source,B.source])].join(' / '),source_A:A.sensor,source_B:B.sensor,year_A:A.year||'',year_B:B.year||'',dates_A:A.dates.join('|'),dates_B:B.dates.join('|'),scene_A:A.scenes.join('|'),scene_B:B.scenes.join('|'),label_A:labelSide(A),label_B:labelSide(B),event_date:$('eventDay').value}
+ return {source:[...new Set([A.source,B.source])].join(' / '),source_A:A.sensor,source_B:B.sensor,year_A:A.year||'',year_B:B.year||'',dates_A:A.dates.join('|'),dates_B:B.dates.join('|'),scene_A:A.scenes.join('|'),scene_B:B.scenes.join('|'),label_A:labelSide(A),label_B:labelSide(B)}
 }
 const getYear=k=>+$(sideIds[k]).value;
 function card(k){
@@ -46,7 +46,6 @@ function sideYear(k,kind,year,date){
    ds.add(new Option(ready?(list.length?'選擇取景日':'查無可用影像'):'查詢日期…',''));
    for(let r of list)ds.add(new Option(r.date.slice(5).replace('-','/')+' · 雲 '+Math.round(r.cloud)+'%',r.date));
    if(date&&list.some(r=>r.date===date))ds.value=date;
-   annotateOptions(ds);
   };
   let y=+ys.value;
   const local=Object.values(samples).filter(o=>o.year===y);
@@ -96,9 +95,6 @@ function setupSources(){
   $(sideIds[k]).onchange=()=>{sideYear(k,$('type'+c).value,getYear(k),'');load()};
   $('day'+c).onchange=()=>{if($('day'+c).value==='retry')sideYear(k,'s2',getYear(k),'');load()}
  });
- $('eventDay').value=query.get('event')||'';
- $('eventDay').onchange=()=>{showDates();clearZones()};
- $('eventExample').onclick=()=>{$('eventDay').value='2025-09-23';choosePair({kind:'s2',year:2025,date:'2025-09-21'},{kind:'s2',year:2025,date:'2025-10-01'})};
  $('swap').onclick=()=>choosePair(readRequest(1),readRequest(0));
  photoPane=map.createPane('photo');photoPane.style.zIndex=269;photoPane.style.pointerEvents='none';
  photo=L.tileLayer('https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/EPSG:3857/{z}/{y}/{x}',{maxZoom:19,pane:'photo'});
@@ -106,31 +102,15 @@ function setupSources(){
  $('basemap').onchange=syncMaps;
  let bg=makeCanvas(10,10),bc=bg.getContext('2d');bc.fillStyle='#344b51';bc.fillRect(0,0,10,10);bc.strokeStyle='#67777b';bc.beginPath();bc.moveTo(0,0);bc.lineTo(10,10);bc.stroke();fillPattern=ctx.createPattern(bg,'repeat')
 }
-function offsetText(t){
- let event=$('eventDay').value;
- if(!event)return '';
- const diff=Math.round((Date.parse(t)-Date.parse(event))/86400000);
- return diff===0?'當日':(diff<0?'前':'後')+Math.abs(diff)+'天'
-}
-function annotateOptions(ds){
- for(const opt of ds.options){
-  if(!/^20\d\d-\d\d-\d\d$/.test(opt.value))continue;
-  if(!opt.dataset.original)opt.dataset.original=opt.textContent;
-  const when=offsetText(opt.value);
-  opt.textContent=opt.dataset.original+(when&&!opt.selected?' · '+when:'')
- }
-}
 function showDates(){
  requested.forEach((d,k)=>{
   let c=sides[k],v=$('dates'+c);v.replaceChildren();
-  annotateOptions($('day'+c));
   if(ref(d.kind)){v.textContent=d.kind==='photo'?'依圖幅拼接，無統一航拍日。':'現行道路與地名，無衛星取景日。';return}
   let dates=d.date?[d.date]:d.kind==='ls'?yMeta(d.year).dates:[];
   if(!dates.length){v.textContent='選取日期後載入單景';return}
   for(let t of dates){
-   let when=offsetText(t);
-   let el=document.createElement('button');el.className='tag '+(!when?'':when.startsWith('前')?'prior':'post');
-   el.textContent=t.slice(5).replace('-','/')+(when?' '+when:'');el.title='查看 '+t+' 單景';
+   let el=document.createElement('button');el.className='tag';
+   el.textContent=t.slice(5).replace('-','/');el.title='查看 '+t+' 單景';
    el.onclick=()=>{let ds=$('day'+c);if([...ds.options].some(o=>o.value===t)){ds.value=t;load()}};
    v.append(el)
   }
@@ -198,7 +178,7 @@ async function load(){
   $('sensor'+c).textContent=r?'國土測繪中心':d.kind==='ls'?(single?'Landsat':yMeta(d.year).sensor)+' · 30 m':'單景 · 10 m';
   $(k?'lb':'la').innerHTML=`<b>${safe(labelSide(d))}</b><small>${r?'國土測繪中心':abbr(d.kind)+(single?' 單景':d.kind==='ls'?' 合成':' 待選日')}</small>`
  });
- $('yearNote').textContent=requested.some(d=>d.kind==='s2')?'Sentinel-2 原生 10 m，選單雲量為整景估計。其他日期每景約需下載 61 MB。':requested.some(d=>d.kind==='ls'&&!d.date)?'年度合成使用多個日期。點選月／日可切換單景。':'單景供事件前後比對，地圖與正射影像僅供定位。';
+ $('yearNote').textContent=requested.some(d=>d.kind==='s2')?'Sentinel-2 原生 10 m，選單雲量為整景估計。其他日期每景約需下載 61 MB。':requested.some(d=>d.kind==='ls'&&!d.date)?'年度合成使用多個日期。點選月／日可切換單景。':requested.some(d=>d.kind==='ls')?'單景顯示當日拍攝的影像，雲影遮蔽處以斜線標示。':'地圖與正射影像僅供定位，無統一拍攝日期。';
  document.querySelector('.pairline').innerHTML=`<i>A</i> ${safe(short(a))} → <i class="b">B</i> ${safe(short(b))}<button class="textbtn" id="back">更換</button>`;
  $('back').onclick=()=>panel('compare');
  let report=s=>{if(ver===version)$('status').textContent=s};

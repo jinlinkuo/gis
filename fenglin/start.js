@@ -5,9 +5,9 @@ $('historyBtn').onclick=()=>dialog('平地造林政策沿革',`<p>選一組年�
 <h3>2022 年前後｜早期案件陸續期滿</h3><p>各地塊核准、提前退出與期滿時間不同。林冠變化也可能來自間伐、風災、河道改變、輪作或整地。</p>
 <h3>2025 年｜期滿後續輔導</h3><p>符合生物棲地及景觀價值或木材生產價值條件的土地，可按規定申請後續輔導。應以個案臺帳和現勘確認是否持續經營。</p><button class="outline" data-years="2021,2026">比對 2021 與 2026 年</button>
 <hr><a href="https://www.fonglin.gov.tw/cp.aspx?n=1866" target="_blank" rel="noopener">鳳林鎮公所 · 地方發展</a>　<a href="https://www.forest.gov.tw/0000061/0000836" target="_blank" rel="noopener">林業保育署 · 作業規範</a>`);
-$('content').addEventListener('click',e=>{if(e.target.dataset.years){let [a,b]=e.target.dataset.years.split(',');$('dialog').close();$('eventDay').value='';choosePair({kind:'ls',year:a},{kind:'ls',year:b})}});
+$('content').addEventListener('click',e=>{if(e.target.dataset.years){let [a,b]=e.target.dataset.years.split(',');$('dialog').close();choosePair({kind:'ls',year:a},{kind:'ls',year:b})}});
 $('methodBtn').onclick=()=>dialog('資料與方法',`<h3>哪些地方值得走一趟？</h3><p>先選兩年，用分隔線比較同一地點。按「變化篩選」可用里界或自行匯入的造林範圍限定區域。點選變化區記錄提問，再從田野清單匯出。</p><p><b>本站沒有核准造林地籍與補助名冊。</b>全鎮掃描包含河川、聚落及一般農地。判定造林、期滿、轉作或光電開發，須另查地籍、臺帳、航照與訪談。</p>
-<h3>取景日與重大事件</h3><p>選擇事件日期後，各景會註明距事件的天數。「9/23 前後」以 2025 年 9 月 23 日為基準，顯示 9 月 21 日與 10 月 1 日的 Sentinel-2C 單景。雲影及拍攝時差會影響判讀，無法代表事件當下。</p>
+<h3>如何查看拍攝日期</h3><p>年度合成會列出各景的拍攝日期。點選月／日可切換到該日的單景，也可以從左右兩側選單分別選取日期。按「影像資訊」可查看完整取景日與景號。</p>
 <h3>Sentinel-2 與正射影像</h3><p>含經處理的 Copernicus Sentinel-2 L2A 資料，年份依各景標示。自然色與 NDVI 用 10 公尺波段。BSI、NDMI 使用 20 公尺的短波紅外 B11，重採樣到 10 公尺格網。依處理基線校正反射率偏移，SCL 僅保留植被、非植被與水體。選單雲量是整幅圖磚估計，與鳳林鎮內雲量不同。除預載兩景外，其餘單景需連線至 Microsoft Planetary Computer，可能受雲量、資料庫更新或連線影響。日期按臺灣時間標示。</p>
 <p>國土測繪中心正射影像與臺灣通用電子地圖分別使用 PHOTO2、EMAP。正射圖的拍攝年份依圖幅而異，不能視為同一天。兩種圖層均供目視定位。跨衛星或合成搭配單景可分別查值，僅同類影像計算變化。歷年曲線一律使用 Landsat 年度合成。</p>
 <h3>年度影像如何製作</h3><p>USGS Landsat 5、7、8、9 Collection 2 Level-2 Tier 1 地表反射率，透過 Microsoft Planetary Computer 取得。每年按雙月分組，依雲量排序並跨組選景，保留全幅至少 10% 有效的不同日期，最多五景。排除填充值、膨脹雲、卷雲、雲、雲影、雪、飽和與異常反射率。各波段經比例與偏移校正後，對可用觀測取中位數再計算指標。</p>
@@ -17,7 +17,7 @@ $('methodBtn').onclick=()=>dialog('資料與方法',`<h3>哪些地方值得走�
 <h3>資料來源與隱私</h3><p>內政部國土測繪中心臺灣通用電子地圖、村里界 VILLAGE_NLSC_1150817（2026 年 8 月 17 日，經 plotdb/pdmaptw 簡化，政府資料開放授權條款第1版）。各年均套用同一版界線，僅供定位。</p><p>筆記只存本機瀏覽器，匯入面資料僅本次使用。分享連結包含視圖中心與年份，不含紀錄及匯入圖層。下載的資料請由團隊妥善保存。</p>
 <p class="sources"><a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener">Landsat C2 L2</a>　<a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a" target="_blank" rel="noopener">Sentinel-2 L2A</a>　<a href="https://github.com/plotdb/pdmaptw" target="_blank" rel="noopener">村里界</a>　<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">國土測繪中心</a>　<a href="years.json" target="_blank" rel="noopener">影像清冊</a>　<a href="update.html" target="_blank" rel="noopener">年度更新工具</a></p>`);
 $('share').onclick=async()=>{
- let c=map.getCenter(),u=new URL(location.href);u.search=new URLSearchParams({a:$('start').value,b:$('end').value,m:mode,s:Math.round(split),x:c.lng.toFixed(6),y:c.lat.toFixed(6),z:map.getZoom().toFixed(1),o:$('alpha').value,v:+$('vill').checked,t:+wantBase,srcA:readRequest(0).kind,srcB:readRequest(1).kind,dateA:readRequest(0).date,dateB:readRequest(1).date,event:$('eventDay').value});
+ let c=map.getCenter(),u=new URL(location.href);u.search=new URLSearchParams({a:$('start').value,b:$('end').value,m:mode,s:Math.round(split),x:c.lng.toFixed(6),y:c.lat.toFixed(6),z:map.getZoom().toFixed(1),o:$('alpha').value,v:+$('vill').checked,t:+wantBase,srcA:readRequest(0).kind,srcB:readRequest(1).kind,dateA:readRequest(0).date,dateB:readRequest(1).date});
  try{await navigator.clipboard.writeText(u.href);tell('已複製比對連結，不含田野紀錄或匯入範圍')}catch{dialog('分享視圖','<textarea rows="4" readonly>'+safe(u.href)+'</textarea>')}
 };
 

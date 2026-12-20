@@ -4,11 +4,11 @@
 <title>鳳林地景觀測站｜LTSER 花蓮站</title>
 <meta name="description" content="比對 2000 年以來花蓮縣鳳林鎮的 Landsat 衛星影像、植生、裸土與水分指標，篩選地景變化區，規劃田野查證。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="compare.css?v=2">
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="compare.css?v=3">
 <link rel="icon" href="ltser-hualien.svg"></head><body>
 <header>
 <a class="station" title="前往 LTSER 花蓮站官網" href="https://www.ltsertw-hualien.org/" target="_blank" rel="noopener"><img src="ltser-hualien.svg" alt="LTSER 花蓮站官網"></a>
-<div class="brand"><strong>鳳林地景觀測站</strong><small>FENGLIN LANDSCAPE OBSERVATORY</small></div>
+<a class="brand" href="./" aria-label="鳳林地景觀測站首頁" title="回到鳳林地景觀測站首頁"><strong>鳳林地景觀測站</strong><small>FENGLIN LANDSCAPE OBSERVATORY</small></a>
 <div class="host">LTSER <span>花蓮站</span></div><div class="grow"></div>
 <button id="historyBtn" data-i="time">政策沿革</button><button id="methodBtn" data-i="info">資料與方法</button><button id="share" data-i="share">分享視圖</button></header>
 <main>
@@ -18,7 +18,6 @@
 <section id="compare">
 <h2>比對來源與日期 <button class="textbtn" id="swap" data-i="swap">對調</button></h2>
 <div id="selectors" class="pair"></div>
-<div class="eventRow"><label for="eventDay">事件日期</label><input id="eventDay" type="date" title="依事件日期標示各景相差天數"><button class="textbtn" id="eventExample">9/23 前後</button></div>
 <div class="hint" id="yearNote"></div>
 <hr>
 <h2>遙測圖層 <button class="textbtn" id="meta" data-i="info">影像資訊</button></h2>
@@ -66,6 +65,6 @@
 </main>
 <dialog id="dialog"><div class="dialogTitle"><h2 id="title"></h2><button data-i="close" id="close" aria-label="關閉"></button></div><div id="content"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="analysis.js"></script><script src="app.js?v=2"></script>
-<script src="composite.js?v=2"></script><script src="s2.js"></script><script src="sources.js?v=2"></script>
-<script src="trend.js?v=2"></script><script src="field.js?v=2"></script><script src="start.js?v=2"></script>
+<script src="composite.js?v=2"></script><script src="s2.js"></script><script src="sources.js?v=3"></script>
+<script src="trend.js?v=2"></script><script src="field.js?v=2"></script><script src="start.js?v=3"></script>
 </body></html>

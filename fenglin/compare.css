@@ -8,10 +8,9 @@
 #selectors .yearbox small{font-size:11px;margin-top:5px;line-height:1.45}
 .dates{display:flex;gap:3px;flex-wrap:wrap;align-content:start;font-size:12px;color:#587066;line-height:1.5;margin-top:5px}
 .tag{font:600 11px/1.35 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.2px;background:#e5eee8;padding:3px 4px;border-radius:4px;color:#21564a}.tag:hover,.tag:focus{background:#cedfd7}
-.tag.prior{background:#d5ede8;color:#095648}.tag.post{background:#ffedce;color:#7c4905}
-.eventRow{display:flex;gap:5px;align-items:center;justify-content:space-between;margin-top:12px;font-size:12px;white-space:nowrap;font-weight:600}
-.eventRow input{border:1px solid #d3dfd9;border-radius:5px;font-size:12px;min-width:0;max-width:138px;padding:4px 3px}
-#eventExample{border:1px solid #d2e3da;border-radius:6px;background:#f5f9f5;padding:5px 6px;font-size:12px;font-weight:600}
+header .brand{color:inherit;text-decoration:none;border-radius:3px}
+header .brand:hover strong{text-decoration:underline;text-underline-offset:3px}
+header .brand:focus-visible{outline:2px solid #daf1a9;outline-offset:4px}
 #yearNote{font-size:12px;line-height:1.5}
 #compare hr{margin:14px 0}
 #reason{padding:8px 10px;border-left:3px solid #d59047;background:#fff5de;color:#6f4d26}
@@ -34,7 +33,6 @@
 #selectors .yearbox select{padding:3px 2px;margin:3px 0;min-height:26px}
 #selectors .yearbox small{margin:2px 0}#selectors .dates{margin:2px 0}
 #selectors .tag{font-size:11px;padding:2px 4px}
-.eventRow{margin-top:8px}
 .stamp{padding:6px 7px;gap:4px;font-size:12px}
 .stamp small{font-size:9px;margin-top:3px}
 .toolbar{top:11px}
@@ -42,5 +40,5 @@
 #compare hr{margin:9px 0}
 #legend .line{font-size:10px}
 }
-@media(max-width:340px){.toolbar{top:61px}.stamp{font-size:12px}.tag{font-size:10px!important}.eventRow input{max-width:104px}}
+@media(max-width:340px){.toolbar{top:61px}.stamp{font-size:12px}.tag{font-size:10px!important}}
 
