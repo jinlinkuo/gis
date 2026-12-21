@@ -753,7 +753,7 @@ dialog::backdrop{background:#0c231f9c;backdrop-filter:blur(5px)}
 #expand{display:flex;grid-area:1/2;border:none;padding:7px}nav{grid-area:2/1/3/3;width:100%;margin:0;justify-content:space-between;gap:4px;border-top:1px solid #d1d0c3}nav button{font-size:13px;letter-spacing:0}
 #tools{right:12px;top:78%;flex-direction:row}#tools button+button{border-top:0;border-left:1px solid #1f392c24}body.comparing #viewport,body.comparing #over{inset:50% 0 auto;transform:translateY(-50%);height:min(84vw,100%)}body.comparing #stage{background:#203a34}body.comparing #viewport{overflow:hidden}#tools button{height:36px;width:36px}#caption{top:5.5%}#kicker{font-size:11px;gap:6px;letter-spacing:.07em}#kicker:before{width:14px}h1{font-size:clamp(26px,7.7vw,38px);letter-spacing:.04em;margin:.26em 0}#teaser{font-size:13px;max-width:60vw;line-height:1.65;letter-spacing:0}
 #card{top:5.5%;padding:4px;width:24vw;max-width:125px}#card div{font-size:11px;letter-spacing:0;padding:4px 1px}#card i{display:none}#card div>span{gap:4px}
-#foot{bottom:16px;left:12px;right:12px;gap:7px;grid-template-columns:1fr auto}#angles{padding:3px;gap:0;justify-self:stretch}#angles button{padding:9px 0;flex:1;letter-spacing:0;font-size:13px}#notes{font-size:12px;padding:12px 8px;gap:4px}
+#foot{bottom:16px;left:12px;right:12px;gap:7px;grid-template-columns:1fr auto}#angles{padding:3px;gap:0;justify-self:stretch}#angles button{padding:9px 0;flex:1;letter-spacing:0;font-size:clamp(11px,3.25vw,13px);white-space:nowrap}#angles button[data-view="sea"]{flex:1.38}@media(max-width:355px){#notes{font-size:11px!important;padding:10px 4px!important}#notes svg{display:none}}#notes{font-size:12px;padding:12px 8px;gap:4px}
 footer{padding:0 9px;gap:6px}#times button{gap:2px;flex-direction:column}#times button>svg{width:65px;height:32px}#times button span{gap:4px;font-size:21px;text-align:center}#times button small{font-size:11px;letter-spacing:.02em}#actions{width:44px;line-height:1.45;flex:none;padding:5px 8px;font-size:12px}#actions svg{width:19px;height:19px}
 #panel{top:12px;left:12px;width:calc(100% - 24px);max-width:none;padding:12px 15px}#panel small{font-size:11px}#panel h2{font-size:19px;display:inline-block;margin:0 0 0 10px}#panel p{font-size:13px;margin:4px 0}#seePhoto{font-size:12px;padding:0}.end span{display:none}.end{bottom:12px}.replica,.original{padding:7px 10px;font-size:12px}
 #drawer{border-radius:6px;width:96vw}#scroll{padding:15px}.dialogHead{padding:12px 16px}.dialogHead h2{font-size:23px}.dialogHead small{font-size:9px}#photoView{grid-template-columns:31px 1fr 31px}#enlarge img{height:31dvh;min-height:130px}#photoInfo{align-items:start;flex-direction:column;gap:4px;margin:12px 0}#photoInfo p{font-size:14px}#photoInfo h3,.page h3{font-size:19px}#thumbs{grid-template-columns:repeat(4,1fr)}.credit{font-size:12px!important}
@@ -791,7 +791,7 @@ footer{padding:0 9px;gap:6px}#times button{gap:2px;flex-direction:column}#times 
  <div id="tools"><button id="more" title="放大" aria-label="放大" data-ico="plus"></button><button id="less" title="縮小" aria-label="縮小" data-ico="minus"></button><button id="back" title="重設視角" aria-label="重設視角" data-ico="reset"></button><button id="rotate" title="自動環繞" aria-label="自動環繞" data-ico="play"></button></div>
  <div id="foot"><div class="helper" data-ico="drag">拖曳旋轉　滾輪縮放</div>
  <div id="angles" aria-label="觀察視角">
- <button data-view="plaza" class="choice">站前</button><button data-view="front">正面</button><button data-view="top">鳥瞰</button><button data-view="rail">月臺</button><button data-view="train">列車</button>
+ <button data-view="plaza" class="choice">站前</button><button data-view="front">正面</button><button data-view="top">鳥瞰</button><button data-view="rail">月臺</button><button data-view="train">列車</button><button data-view="sea" title="從站房上方朝出站右側看，遠方是南濱與太平洋">往海看</button>
  </div>
  <button id="notes" aria-pressed="false" data-ico="point">建築解說</button></div>
  <div id="over" hidden><div id="photoLayer"><img id="match" alt=""></div><div id="line"></div><input id="wipe" type="range" min="0" max="100" value="48" aria-label="調整照片顯示比例"><span class="original">歷史照片</span><span class="replica">3D 推估</span>
@@ -833,9 +833,9 @@ footer{padding:0 9px;gap:6px}#times button{gap:2px;flex-direction:column}#times 
  <p><strong>第一代</strong>　正面照片能辨認屋脊兩端的尖飾、長排窗格與偏右的小雨庇。模型以門旁旅客作為尺度參照，把門框淨高設為約 2 公尺。這是依照片比例做的推估，原照沒有站在門框旁可供量測的人物。另一張明信片題名是花蓮港至鯉魚尾間的列車，只用來參考車輛，畫面左側的建築尚無法確認為花蓮港驛。</p>
  <p><strong>第二代</strong>　合照讓我們看清圓鐘刻度、牆燈、拱門和入口雨庇的支架。遠景有助於判斷兩翼與附屬建物的關係。模型時針依合照約略設定，沒有據此推算班次。</p>
  <p><strong>第三代</strong>　1949 年重建落成時還有方鐘。這裡取 1960 年後白色粉牆、深色屋緣的後期樣貌，選用兩張照片所見的四格右讀站牌。另一張可見沒有方框的站名，兩種樣式的更換時間仍待核對。</p>
- <h3>照片之外，站前和站後還有什麼？</h3>
+ <h3>從站前廣場辨認方向</h3>
  <p>在第二代站房的兩張廣場遠景和第三代的街景照片中，畫面左側都能看到一根雙臂燈柱。這兩代模型各呈現照片裡的這一根。花蓮縣文化局的<a href="https://tcmb.culture.tw/zh-tw/detail?id=510109&amp;indexCode=Culture_Object" target="_blank" rel="noopener">〈日治時期的花蓮港驛〉</a>與<a href="https://tcmb.culture.tw/zh-tw/detail?id=516029&amp;indexCode=Culture_Object" target="_blank" rel="noopener">〈車站前廣場2〉</a>圖說記載，當時廣場左、右前方各有一座路燈。</p>
- <p>切換到「鳥瞰」，越過股道可以看到成排的宿舍與長條形廠房。這片鐵道聚落參照<a href="https://tcmb.culture.tw/zh-tw/detail?id=593851&amp;indexCode=Culture_Object" target="_blank" rel="noopener">1945 年美軍都市圖</a>與陳欣煜<a href="https://student.hlc.edu.tw/action/file/952/20250810103638882.pdf#page=75" target="_blank" rel="noopener">《花蓮市舊火車站周邊地景變遷及現況發展研究》</a>（2011，頁 61）。模型示意站場西南側的宿舍與機廠，棟數、外觀及排列皆為推估。</p>
+ <p>從車站出口面向廣場，右手邊往東南方是南濱，背後則是內陸山地。選「往海看」，可以從站房上方辨認這個方向。山稜和海岸依<a href="https://tcmb.culture.tw/zh-tw/detail?id=593851&amp;indexCode=Culture_Object" target="_blank" rel="noopener">舊市區地圖</a>與航照示意，站後街區從簡，僅以低矮灌木襯托站房。</p>
  <h3>哪些地方仍是推估？</h3>
  <p>本次依立面可見的門窗數量、層高比例和轉角關係建模。尚未取得可核定尺寸的原始施工圖。站房深度、背面、屋頂平面、穿堂及附翼連接皆為推估，沒有復原室內隔間。圖室的投影圖由模型產生，不能當作實測圖。</p>
  <p>列車、月臺、廣場、圓環、街樹、人物與山景用來呈現尺度及時代氣氛。模型將不同時間的線索放入同一場景，色彩為詮釋。站後只畫一股 762 毫米窄軌，無法據此認定股道數或精確位置。參考<a href="https://tcmb.culture.tw/zh-tw/detail?id=300722&amp;indexCode=Culture_Place" target="_blank" rel="noopener">東線鐵路火車</a>與<a href="https://tcmb.culture.tw/zh-tw/detail?id=515289&amp;indexCode=Culture_Object" target="_blank" rel="noopener">光華號特快車</a>。</p>
@@ -2196,8 +2196,8 @@ function createScene(holder,notice,onmove){
       let a=Math.sin(angle*7+ph)*36+Math.sin(angle*17+ph*4)*16+Math.sin(angle*36+ph)*6+Math.sin(angle*93+ph*3)*3+rough;
       // View from the plaza is roughly SW. Fade the hills toward the eastern coast.
       const ridge=level+(a*(1-.12*i))+Math.sin(2*angle+.4)*18;
-      const coast=T.MathUtils.smoothstep(Math.sin(angle+56*pi/180),-.33,.57);
-      yy[x]=ridge+(705+i*9-ridge)*coast;
+      const coast=T.MathUtils.smoothstep(Math.cos(angle-47*pi/180),-.36,.21);
+      yy[x]=ridge+(728+i*9-ridge)*coast;
     }
     c.beginPath();c.moveTo(0,H);for(let x=0;x<W;x++)c.lineTo(x,yy[x]);c.lineTo(W,H);c.closePath();
     c.fillStyle=grad(level-38,770,[[0,colors[i]],[1,'#efe8ce']]);c.fill();
@@ -2217,6 +2217,42 @@ function createScene(holder,notice,onmove){
    return sky;
  }
  const sky=panorama();
+ // Small distant horizon band. The shore is estimated from the old town map
+ // and aerial photo. +Z is the way out to the plaza, -X is the traveller’s right.
+ function pacific(){
+   const c=document.createElement('canvas');c.width=3072;c.height=192;
+   const g=c.getContext('2d'),grad=g.createLinearGradient(0,0,0,192);
+   let rng=1945;const ripple=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296);
+   for(const [t,k] of [[0,'#b5cfd0'],[.17,'#8fb4bc'],[.49,'#80adb3'],[.56,'#91bbbc'],[.592,'#dfebe0'],[.62,'#d4cbb3'],[.7,'#b5b598'],[1,'#e2d8bb']])grad.addColorStop(t,k);
+   g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);
+   for(let i=0;i<1150;i++){
+     g.fillStyle=i%3?'#f2ffed40':'#507b8c25';
+     g.fillRect(ripple()*3072,8+ripple()*101,3+ripple()*42,.8+ripple()*1.5);
+   }
+   const fade=(x,y,w,h,stops)=>{
+     let f=g.createLinearGradient(0,0,x,y);for(let [t,a] of stops)f.addColorStop(t,'rgba(0,0,0,'+a+')');
+     g.fillStyle=f;g.fillRect(0,0,w,h)
+   };
+   g.globalCompositeOperation='destination-in';
+   fade(3072,0,3072,192,[[0,0],[.105,1],[.91,1],[1,0]]);
+   fade(0,192,3072,192,[[0,0],[.048,.97],[.58,.97],[.72,.73],[1,0]]);
+   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
+   const geo=new T.BufferGeometry(),p=[],uv=[],ix=[],R=152;
+   // Smooth angular variation in viewing distance. These are not shoreline survey points.
+   const bearings=[[34,2080],[57,930],[88,607],[114,514],[132,540],[146,625],[157,742],[164,955],[172,1850]];
+   for(let i=0;i<=276;i++){
+     const a=34+i*.5,ang=(a-56)*pi/180,j=bearings.findIndex(t=>t[0]>=a);
+     const [end,d2]=bearings[j],[start,d1]=bearings[Math.max(0,j-1)];
+     const distance=j===0?d1:d1+(a-start)/(end-start)*(d2-d1);
+     const x=-Math.sin(ang)*R,z=Math.cos(ang)*R;
+     p.push(x,0,z,x,-R/(distance*.592),z);uv.push(i/276,1,i/276,0);
+     if(i){const n=i*2;ix.push(n-2,n-1,n,n,n-1,n+1)}
+   }
+   geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ix);
+   const obj=new T.Mesh(geo,new T.MeshBasicMaterial({map:tex,transparent:true,side:T.DoubleSide,depthWrite:false,fog:false}));
+   obj.material.forceSinglePass=true;obj.frustumCulled=false;scene.add(obj);return obj;
+ }
+ const ocean=pacific();
  function landscape(id,g){
   seed=95426;
   let tex=document.createElement('canvas');tex.width=2048;tex.height=1024;
@@ -2246,82 +2282,23 @@ function createScene(holder,notice,onmove){
     inst(stick,0x765a38,x,h*.5,z,.1,h,.1);for(let k=0;k<16;k++){let a=k*pi/8,l=.5+rand()*.33;
      inst(leaf,green(),x+Math.sin(a)*l,h-.05+rand()*.38,z+Math.cos(a)*l,.16,.065,l*1.18,0,a,(rand()-.5)*1.3)}
   }
-  if(id===2){
-   // Southwest railway quarter. Compress distances and leave the yard clear.
-   const block=new T.BoxGeometry(1,1,1);
-   const gable=new T.BufferGeometry();
-   gable.setAttribute('position',new T.Float32BufferAttribute([-.5,0,0,.5,0,0,0,1,0],3));
-   gable.computeVertexNormals();
-   function house(X,Z,length,depth,angle,works,variant){
-     const c=Math.cos(angle),s=Math.sin(angle),W=length,D=depth,H=works?4.38:2.83;
-     const wall=(works?[0xb1a28a,0xb9a78b]:[0xc5b494,0xbfa585,0xb09c7b])[variant];
-     const roof=(works?[0x696e68,0x555d59]:[0x565c55,0x60635c,0x595851])[variant];
-     const pitch=works?.32:.422,half=D*.5+.52,rise=half*Math.tan(pitch),top=H+rise-.16;
-     const frame=0x715842,trim=0x564b3b;
-     function piece(geo,col,x,y,z,w,h,d,rx=0,ry=0){
-       inst(geo,col,X+c*x+s*z,y,Z-s*x+c*z,w,h,d,0,angle+ry,rx)
-     }
-     const box=(...a)=>piece(block,...a);
-     box(0x93856f,0,.155,0,W+.21,.37,D+.16);
-     box(wall,0,H/2+.15,0,W,H-.29,D);
-     box(0x544f43,0,top+.085,0,W+1.01,.17,.25);
-     for(const k of [-1,1]){
-       piece(gable,wall,k*W*.5,H-.018,0,D,top-H+.04,1,0,k*pi*.5);
-       box(roof,0,top-rise*.5,k*half*.5,W+.88,.16,half/Math.cos(pitch)+.04,k*pitch);
-       box(trim,0,H-.17,k*half,W+.94,.145,.11);
-       box(frame,0,.52,k*(D*.5+.03),W,.31,.09);
-       const count=works?7:4,span=W/count;
-       for(let j=0;j<count;j++){
-         const x=(j+.5)*span-.5*W,z=k*(D*.5+.083),door=works?j===3:j===1;
-         const height=door?H-.62:works?1.63:1.18,mid=door?.34+height/2:works?2.52:1.57,wd=door?span*.79:span*.68;
-         box(trim,x,mid,z,wd+.16,height+.16,.084);
-         box(door?frame:0x4d5955,x,mid,z+k*.055,wd,height,.064);
-         box(frame,x,mid,z+k*.099,.071,height,.041);
-         if(!door)box(frame,x,mid+.23,z+k*.10,wd,.066,.04);
-         box(frame,x-span/2,H/2,k*(D*.5+.041),.101,H,.09);
-       }
-       if(!works){
-         box(roof,-W*.11,2.42,k*(D*.5+.56),3.47,.11,1.26,k*.21);
-         for(let side of [-1,1])box(frame,-W*.11+side*1.48,1.134,k*(D*.5+.963),.088,2.27,.104);
-         box(0xa79a82,-W*.11,.13,k*(D*.5+.58),3.28,.33,1.21);
-       }
-       const x=k*(W*.5+.045);
-       box(frame,x,H-.119,0,.102,.203,D);
-       box(trim,x,H+.356,0,.115,.38,1.23);
-       if(works){
-         box(frame,x,1.96,0,.14,3.35,4.38);
-         box(0x403e38,x+k*.091,1.90,0,.08,3.19,3.96);
-       }else for(const side of [-1,1]){
-         box(frame,x,1.54,side*1.34,.106,1.32,1.52);
-         box(0x485551,x+k*.067,1.54,side*1.34,.09,1.11,1.31);
-       }
-     }
+  if(id===1){
+   for(let k=0;k<70;k++){
+     const x=-84+rand()*168,z=-46-rand()*14,h=2+rand()*5;
+     inst(stick,0x736248,x,h/2,z,.21,h,.21);grove(x,h,z,1+rand()*2.15)
    }
-   boxBase();
-   function boxBase(){
-     inst(block,0xc5b79c,-4,-.019,-54,118,.012,40);
-     for(let z of [-49,-62.8])inst(block,0xd7c9aa,-4,-.007,z,118,.018,3.35);
-     for(let x of [-33,-4,22,47])inst(block,0xd7c9aa,x,-.007,-54,2.78,.018,39.8);
+   for(let k=0;k<12;k++){let x=41+rand()*6,z=rand()*33-15,h=2+rand()*5;inst(stick,0x78583b,x,h/2,z,.17,h,.17);grove(x,h,z,1+rand()*1.7)}
+  }else{
+   // A deliberately quiet ground plane behind the platform.
+   for(const [x,z] of [[-52,-39],[-37,-29],[-22,-40],[-12,-31],[4,-42],[14,-29],[31,-37],[41,-26],[59,-46],[45,-9],[42,5]]){
+    for(let k=0;k<4;k++){
+      const r=.42+rand()*.46;
+      grove(x+k*1.34,r*.49,z+rand()*1.68,r)
+    }
    }
-   house(-23,-40,21,7.9,.04,true,0);
-   house(-46,-42,18,8,-.05,true,1);
-   house(-18,-55.3,20.5,7.2,.04,true,1);
-   for(const [j,z] of [-41.6,-55.8,-69].entries()){
-     for(const [i,x] of [-53,-40,-26,-12,3,15.6,28.5,40.8,53.2].entries()){
-       if(j===0&&x<0 || j===1&&x>-33&&x<0)continue;
-       let dx=x+rand()*.9,dz=z+rand()*1.24;
-       house(dx,dz,8.55+rand()*1.68,5.54+rand()*.46,j%2?.035:-.053,false,(i+j)%3);
-       for(let k of [-1,1])inst(block,0x978365,dx+3.3*k,.35,dz+4.72,3.75,.72,.14);
-       if(i%2===0)grove(dx+3,.54,dz+4.16,.82);
-     }
-   }
-   for(const [x,z,h] of [[-57,-48,3.35],[-34,-53,4.6],[-5,-42,3.7],[9,-47,3.1],[23,-53,4.2],[35,-41,3.5],[49,-56,4.7],[-20,-66,4.1]]){
-     inst(stick,0x735944,x,h/2,z,.11,h,.11);grove(x,h,z,1.23)
-   }
-  }else for(let k=0;k<83;k++){let x=-92+rand()*184,z=-46-rand()*14,h=2+rand()*7;inst(stick,0x736248,x,h/2,z,.21,h,.21);grove(x,h,z,1+rand()*2.9)}
-  for(let s of [-1,1]){
-   for(let k=0;k<(id===2?2:16);k++){let x=s*(41+rand()*6),z=rand()*33-15,h=2+rand()*5;inst(stick,0x78583b,x,h/2,z,.17,h,.17);grove(x,h,z,1+rand()*1.7)}
-   if(id===3)for(let k=0;k<3;k++)palm(s*(24+k*3),11+rand()*6,3.6+rand()*2);
+  }
+  for(const [x,z] of [[-44,-24],[-39,-7],[-53,9],[-64,-27],[-60,20],[-75,4]]){
+    for(let j=0;j<4;j++)grove(x+j*1.42,.36,z+rand()*2,.56+rand()*.28)
   }
   inst(drum,0xa49370,0,.08,16,7,.18,3.14);inst(drum,id===1?0x828748:0xa6a269,0,.165,16,6.86,.1,3.02);
   for(let k=0;k<48;k++){let a=k*pi/24;inst(tree,green(),6.26*Math.cos(a),.28,16+2.62*Math.sin(a),.48,rand()*.23+.18,.41,.13,a)}
@@ -2356,7 +2333,8 @@ function createScene(holder,notice,onmove){
   front:()=>[0,.02,era===1?23.8:36,0,era===1?3.32:4.45,0,.565],
   side:()=>[-.51,.084,era===1?24:30,0,4.05,0,.555],
   rail:()=>[2.64,.21,32,1,2.28,-13,.56],
-  top:()=>[.51,.82,era===1?48:era===2?73:67,0,1,era===2?-9:-1,.55],
+  top:()=>[.51,.82,era===1?48:67,0,1,-1,.55],
+  sea:()=>[1.72,.235,era===1?41:54,0,3.38,0,.615],
   clock:()=>[.21,.045,era===1?19:20,0,5.72,0,.55],
   train:()=>[2.21,.104,18,10,1.8,-17,.55]
  };
@@ -2393,6 +2371,7 @@ function createScene(holder,notice,onmove){
    cam.position.set(x+Math.sin(yaw)*Math.cos(el)*r,Math.max(1.56,y+Math.sin(el)*r),z+Math.cos(yaw)*Math.cos(el)*r);
    cam.lookAt(x,y,z);cam.fov=view.lens;cam.setViewOffset(w,h,w*(.5-view.u),h*(.5-v),w,h);cam.updateProjectionMatrix();cam.updateMatrixWorld();
    sky.position.x=cam.position.x;sky.position.z=cam.position.z;
+   ocean.position.copy(cam.position);ocean.scale.y=cam.position.y+8;
    let sideBehind=Math.abs(Math.sin(yaw))>.45&&r>41;
    for(let node of here.env.children){
      if(!node.isInstancedMesh)continue;
