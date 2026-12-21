@@ -834,7 +834,7 @@ footer{padding:0 9px;gap:6px}#times button{gap:2px;flex-direction:column}#times 
  <p><strong>第二代</strong>　合照讓我們看清圓鐘刻度、牆燈、拱門和入口雨庇的支架。遠景有助於判斷兩翼與附屬建物的關係。模型時針依合照約略設定，沒有據此推算班次。</p>
  <p><strong>第三代</strong>　1949 年重建落成時還有方鐘。這裡取 1960 年後白色粉牆、深色屋緣的後期樣貌，選用兩張照片所見的四格右讀站牌。另一張可見沒有方框的站名，兩種樣式的更換時間仍待核對。</p>
  <h3>照片之外，站前和站後還有什麼？</h3>
- <p>第二代站房的兩張廣場遠景，畫面左側都看得到一根雙臂燈柱。模型依照片呈現這一根。花蓮縣文化局的<a href="https://tcmb.culture.tw/zh-tw/detail?id=510109&amp;indexCode=Culture_Object" target="_blank" rel="noopener">〈日治時期的花蓮港驛〉</a>與<a href="https://tcmb.culture.tw/zh-tw/detail?id=516029&amp;indexCode=Culture_Object" target="_blank" rel="noopener">〈車站前廣場2〉</a>圖說記載，當時廣場左、右前方各有一座路燈。</p>
+ <p>在第二代站房的兩張廣場遠景和第三代的街景照片中，畫面左側都能看到一根雙臂燈柱。這兩代模型各呈現照片裡的這一根。花蓮縣文化局的<a href="https://tcmb.culture.tw/zh-tw/detail?id=510109&amp;indexCode=Culture_Object" target="_blank" rel="noopener">〈日治時期的花蓮港驛〉</a>與<a href="https://tcmb.culture.tw/zh-tw/detail?id=516029&amp;indexCode=Culture_Object" target="_blank" rel="noopener">〈車站前廣場2〉</a>圖說記載，當時廣場左、右前方各有一座路燈。</p>
  <p>切換到「鳥瞰」，越過股道可以看到成排的宿舍與長條形廠房。這片鐵道聚落參照<a href="https://tcmb.culture.tw/zh-tw/detail?id=593851&amp;indexCode=Culture_Object" target="_blank" rel="noopener">1945 年美軍都市圖</a>與陳欣煜<a href="https://student.hlc.edu.tw/action/file/952/20250810103638882.pdf#page=75" target="_blank" rel="noopener">《花蓮市舊火車站周邊地景變遷及現況發展研究》</a>（2011，頁 61）。模型示意站場西南側的宿舍與機廠，棟數、外觀及排列皆為推估。</p>
  <h3>哪些地方仍是推估？</h3>
  <p>本次依立面可見的門窗數量、層高比例和轉角關係建模。尚未取得可核定尺寸的原始施工圖。站房深度、背面、屋頂平面、穿堂及附翼連接皆為推估，沒有復原室內隔間。圖室的投影圖由模型產生，不能當作實測圖。</p>
@@ -1801,7 +1801,7 @@ function buildContext(T,root,era) {
       ball(g,brass,.423,.862,.476*i,.054,.068,.054);
     }
   }
-  // One post carries two arms. The interwar scene follows the visible postcard framing.
+  // Both plaza scenes follow the single left-hand post visible in the reference views.
   function lantern(x,z) {
     const g=group(scene,x,0,z), stone=0xb1a892, band=0x7e7b6a;
     const h=7.16;
@@ -2014,7 +2014,6 @@ function buildContext(T,root,era) {
     traveler(-3.19,3.061,2.418,buff,2,0,.927);
   } else {
     lantern(-11,11);
-    if(era===3)lantern(11,11);
     if(era===2) {
       steam(13.39); coach(4.557,false); coach(-6.817,false);
       for(let j=0;j<4;j++)carriage(-21.51+j*1.782,4.731,-1.334);
@@ -2166,10 +2165,10 @@ function createScene(holder,notice,onmove){
  R.setPixelRatio(Math.min(1.8,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
  R.shadowMap.autoUpdate=false;
  const el=R.domElement;holder.prepend(el);el.setAttribute('aria-label','拖曳旋轉、滾輪縮放，按方向鍵改變視角');el.tabIndex=0;
- const hemi=new T.HemisphereLight(0xfff8eb,0xf5dcc5,1.98);scene.add(hemi);
- const sun=new T.DirectionalLight(0xffefd6,2.36);sun.position.set(34,51,28);sun.castShadow=true;
- Object.assign(sun.shadow.camera,{left:-43,right:43,top:35,bottom:-35,near:1,far:145});
- sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00018;sun.shadow.normalBias=.026;scene.add(sun);
+ const hemi=new T.HemisphereLight(0xfffbf3,0xf5e1ce,2.19);scene.add(hemi);
+ const key=new T.DirectionalLight(0xfff3df,1.98);key.position.set(-24,56,31);key.castShadow=true;
+ Object.assign(key.shadow.camera,{left:-43,right:43,top:35,bottom:-35,near:1,far:145});
+ key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00018;key.shadow.normalBias=.026;key.shadow.radius=3;scene.add(key);
  const fill=new T.DirectionalLight(0xd8eeff,.62);fill.position.set(-42,30,-23);scene.add(fill);
  scene.fog=new T.Fog(0xfdf2d7,74,171);
  let seed=4467;function rand(){return(seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296}
@@ -2180,13 +2179,11 @@ function createScene(holder,notice,onmove){
    const b=document.createElement('canvas');b.width=6144;b.height=1080;
    const c=b.getContext('2d'),W=b.width,H=b.height;
    const grad=(y,d,stops)=>{let g=c.createLinearGradient(0,y,0,d);stops.forEach(([a,s])=>g.addColorStop(a,s));return g};
-   c.fillStyle=grad(0,H,[[0,'#739ca7'],[.34,'#abc6c5'],[.58,'#eadfc4'],[.68,'#fff5dc'],[1,'#f6ecd4']]);c.fillRect(0,0,W,H);
+   c.fillStyle=grad(0,H,[[0,'#759fae'],[.34,'#aecdd1'],[.58,'#e0e9e2'],[.68,'#f6f1db'],[1,'#f6ecd4']]);c.fillRect(0,0,W,H);
    for(let i=0;i<450;i++){
     let x=rand()*W,y=rand()*700;
     c.save();c.translate(x,y);c.scale(2+rand()*8,.25+rand()*.7);let g=c.createRadialGradient(0,0,0,0,0,42);g.addColorStop(0,'rgba(255,253,235,'+(.055+rand()*.16)+')');g.addColorStop(1,'rgba(255,253,235,0)');c.fillStyle=g;c.fillRect(-42,-42,84,84);c.restore()
    }
-   const sx=3216,sy=548;let halo=c.createRadialGradient(sx,sy,0,sx,sy,170);halo.addColorStop(0,'rgba(255,219,146,.65)');halo.addColorStop(1,'rgba(255,226,152,0)');c.fillStyle=halo;c.fillRect(sx-180,sy-180,360,360);
-   c.beginPath();c.arc(sx,sy,34,0,pi*2);c.fillStyle='#f5b77c';c.fill();
    for(let i=0;i<13;i++){
     const x=2770+rand()*235,y=506+rand()*47+Math.sin(x/75)*22,s=rand()*3.4+2;
     c.beginPath();c.moveTo(x-s,y-1);c.quadraticCurveTo(x-s*.4,y-1.4,x,y+1);c.quadraticCurveTo(x+s*.4,y-2,x+s,y-2);c.strokeStyle='rgba(61,84,77,.59)';c.lineWidth=1.15;c.stroke()
@@ -2197,7 +2194,10 @@ function createScene(holder,notice,onmove){
     for(let x=0;x<W;x++){
       let angle=x/W*2*pi;rough=.935*rough+(rand()-.5)*3.2;
       let a=Math.sin(angle*7+ph)*36+Math.sin(angle*17+ph*4)*16+Math.sin(angle*36+ph)*6+Math.sin(angle*93+ph*3)*3+rough;
-      yy[x]=level+(a*(1-.12*i))+Math.sin(2*angle+.4)*18;
+      // View from the plaza is roughly SW. Fade the hills toward the eastern coast.
+      const ridge=level+(a*(1-.12*i))+Math.sin(2*angle+.4)*18;
+      const coast=T.MathUtils.smoothstep(Math.sin(angle+56*pi/180),-.33,.57);
+      yy[x]=ridge+(705+i*9-ridge)*coast;
     }
     c.beginPath();c.moveTo(0,H);for(let x=0;x<W;x++)c.lineTo(x,yy[x]);c.lineTo(W,H);c.closePath();
     c.fillStyle=grad(level-38,770,[[0,colors[i]],[1,'#efe8ce']]);c.fill();
