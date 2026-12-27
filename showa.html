@@ -5210,10 +5210,9 @@ function createScene(canvas){
  * 委託者標註圖 946 × 615。圖面與中研院圖磚以局部影像相關配準。平移只作用於歷史影像，
  * 不覆寫錨點、復原模型或中研院服務提供的原始位置。
  */
-window.initMap = function initMap(container, airDataURL) {
+window.initMap = function initMap(container) {
   if (typeof container === 'string') container = document.getElementById(container);
   if (container.showaMap) { container.showaMap.resize(); return container.showaMap; }
-  const air = airDataURL || window.showaAir;
   const home = [23.978773441069254,121.6130187313502];
   const lat = home[0] * Math.PI/180, cosLat = Math.cos(lat);
   // WGS84 local radii of curvature used for the short distances at the site.
@@ -5229,7 +5228,6 @@ window.initMap = function initMap(container, airDataURL) {
   const rel=(e,n)=>[center[0]+n/latM,center[1]+e/lonM];
   const c = Math.cos(35*Math.PI/180), s = Math.sin(35*Math.PI/180);
   const local = ([x,z]) => rel(1.059*(x*c+z*s),1.059*(x*s-z*c));
-  const siteBounds = [pix(0,615),pix(946,0)];
   const green = '#153f3b', red = '#a44b32', cream = '#faf8f0';
   const sinica = 'https://gis.sinica.edu.tw/hualien/';
   const link = (href, label) => '<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
@@ -5237,7 +5235,6 @@ window.initMap = function initMap(container, airDataURL) {
     ['1931C','1931','職業明細','花蓮港街職業明細圖'],
     ['1937A','1937','市區計畫','花蓮港市區計畫圖'],
     ['1945D','1945','美軍航拍','美軍舊市區航拍'],
-    ...(air ? [['photo','1945','標註航拍','郭俊麟提供的美軍航拍判讀圖']] : []),
     ['1951','1951','戰後航拍','能資所花蓮市航拍'],
     ['now','現代','電子地圖','臺灣通用電子地圖']
   ];
@@ -5360,7 +5357,6 @@ window.initMap = function initMap(container, airDataURL) {
      <span class="swm-pos" aria-live="polite"></span>
      <div class="swm-grid">${['西','北','南','東'].map((dir,i)=>'<button class="swm-b" type="button" aria-label="向'+dir+'平移一公尺" title="向'+dir+'移 1 公尺" data-step="'+i+'">'+'←↑↓→'[i]+'</button>').join('')}<button class="swm-b swm-reset" type="button">歸零</button></div>
      <div>每次移動約 1 公尺，標記固定。各圖層的偏移量只保留到重新整理前。</div>
-     <div class="swm-refrow" hidden style="margin-top:8px"><button class="swm-b swm-ref" type="button" aria-pressed="false">改與中研院 1945 航拍核對</button></div>
     </div>
    </div>
    <div>
@@ -5377,7 +5373,7 @@ window.initMap = function initMap(container, airDataURL) {
   const area = q('.swm-map'), help = q('.swm-help'), divider = q('.swm-split'), knob = q('.swm-split span');
   const oldTag = q('.swm-l'), baseTag = q('.swm-r'), slider = q('.swm-slider input'), out = q('.swm-slider output');
   const modes = all('.swm-modes .swm-b'), years = all('.swm-years .swm-b');
-  const mark = q('.swm-mark'), tune = q('.swm-tune'), walk = q('.swm-walk'), info = q('.swm-info'), refBtn = q('.swm-ref');
+  const mark = q('.swm-mark'), tune = q('.swm-tune'), walk = q('.swm-walk'), info = q('.swm-info');
   const pressed = (b,flag) => b.setAttribute('aria-pressed',String(!!flag));
   const map = L.map(area,{minZoom:13,maxZoom:21,zoomSnap:.5,zoomDelta:1,attributionControl:false,zoomControl:false,zoomAnimation:false,fadeAnimation:false,scrollWheelZoom:true});
   container.showaMap = map;
@@ -5392,7 +5388,7 @@ window.initMap = function initMap(container, airDataURL) {
   const pane = map.createPane('showaHistory');
   pane.style.zIndex = 280; pane.style.pointerEvents = 'none';
   const offsets = Object.create(null);
-  let base, top, code, marks=true, remote=false, around=false, compare=false, split=false, late=false, timer;
+  let base, top, code, marks=true, around=false, split=false, late=false, timer;
   const show = (layer,yes) => {if(map.hasLayer(layer)!==!!yes) yes ? layer.addTo(map) : layer.remove()};
   const popupOpts = {maxWidth:220,autoPanPadding:[26,26]};
   function pin(p,t,dir,style,html) {
@@ -5438,8 +5434,8 @@ window.initMap = function initMap(container, airDataURL) {
   const rings = L.layerGroup([20,50,100,200,500,1000].map(radius=>L.circle(home,{radius,color:green,weight:1,opacity:.4,dashArray:'5 5',fill:false,interactive:false})));
   function redraw(){
     const close = map.getZoom()>=18.5;
-    show(outline,marks&&close);show(refPoint,marks&&close&&code!=='photo');
-    show(details,marks&&map.getZoom()>=19&&code!=='photo');
+    show(outline,marks&&close);show(refPoint,marks&&close);
+    show(details,marks&&map.getZoom()>=19);
     show(single,(marks||around)&&map.getZoom()<19);
     show(nearby,around);
   }
@@ -5452,7 +5448,6 @@ window.initMap = function initMap(container, airDataURL) {
       '1931C':'職業明細圖適合比對街廓與地名，建物形狀仍以航拍推估。',
       '1937A':'計畫圖顯示規劃中的街廓，不能據此判定道路與建物已經完工。',
       '1945D':'主館中心依屋頂估計，在參考點東北方約 22 公尺。獅像為推估位置。',
-      photo:'原圖文字與紅線為後加標註。依 47 處影像紋理配準至中研院 1945 年航拍。',
       '1951':'比對戰前、戰後的屋頂與道路。單一航照無法判斷室內用途。',
       now:'此處後來改建為國軍英雄館。圖上記號表示舊址，現代底圖可能尚未反映拆除。'
     }[code];
@@ -5488,7 +5483,6 @@ window.initMap = function initMap(container, airDataURL) {
     else if(top&&!seen) msg=late||top.failed?'舊圖暫時無法載入，可點選年代重試。':'載入歷史圖層中…';
     else if(!ok) msg=late||base.failed?'對照底圖暫時無法載入，目前只顯示舊圖。':'載入對照底圖中…';
     else if(top?.failed||base.failed) msg='部分圖磚無法載入，請點選年代重試。';
-    if(remote&&code==='photo'&&seen) msg=ok?'線上舊圖暫無回應，改用標註航拍。':'線上圖資暫無回應，改用標註航拍。';
     help.hidden=!msg;
     if(help.textContent!==msg)help.textContent=msg;
     clip();
@@ -5496,61 +5490,49 @@ window.initMap = function initMap(container, airDataURL) {
   function source(id,isTop){
     const pane=isTop?'showaHistory':'tilePane';
     const url = id==='now' ? 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}' : sinica+'file-exists.php?img=Hualien_'+id+'-png-{z}-{x}-{y}';
-    const layer = id==='photo' ? L.imageOverlay(air,siteBounds,{pane,alt:'1945 美軍航拍，後加主館、迴廊及獅像位置標註',attribution:'航拍判讀圖／郭俊麟提供'}) :
-      L.tileLayer(url,{maxNativeZoom:['1945D','now'].includes(id)?19:18,maxZoom:21,keepBuffer:1,updateWhenIdle:true,pane,
+    const layer = L.tileLayer(url,{maxNativeZoom:['1945D','now'].includes(id)?19:18,maxZoom:21,keepBuffer:1,updateWhenIdle:true,pane,
         attribution:id==='now'?link('https://maps.nlsc.gov.tw/','國土測繪中心'):link(sinica,'中研院花蓮百年歷史地圖')});
     const rec={id,layer,ready:false,failed:false,done:false};
     const active=()=>rec===(isTop?top:base);
-    layer.on(id==='photo'?'load':'tileload',()=>{if(active()&&!rec.ready){rec.ready=true;status()}});
-    layer.on(id==='photo'?'error':'tileerror',()=>{if(active()&&!rec.failed){rec.failed=true;status()}});
+    layer.on('tileload',()=>{if(active()&&!rec.ready){rec.ready=true;status()}});
+    layer.on('tileerror',()=>{if(active()&&!rec.failed){rec.failed=true;status()}});
     layer.on('load',()=>{
       if(!active())return;
       rec.done=true;
       if(rec.failed&&!rec.ready){
-        if((!top||top.done)&&base.done){late=true;fallback()}
-        else status();
+        if((!top||top.done)&&base.done)late=true;
+        status();
       }
     });
     return rec;
-  }
-  function fallback(){
-    if(air&&!top?.ready&&code!=='photo'&&code!=='now'&&(!base?.ready||code==='1945D')){select('photo',true);return}
-    status();
   }
   function tuneView(open){
     info.hidden=!open;
     pressed(tune,open);
     tune.setAttribute('aria-expanded',String(open));
-    q('.swm-refrow').hidden=code!=='photo';
-    pressed(refBtn,compare);
-    refBtn.textContent=compare?'改與現代電子地圖核對':'改與中研院 1945 航拍核對';
   }
-  function select(id,auto=false){
+  function select(id){
     map.closePopup();
     if(code!==id && +slider.value===0) slider.value=86;
-    remote=auto; code=id; offsets[id] ||= [0,0];
+    code=id; offsets[id] ||= [0,0];
     const [,yr,label] = layers.find(l=>l[0]===id);
-    if(code!=='photo') compare=false;
-    const baseID=compare?'1945D':'now';
     years.forEach(b=>pressed(b,b.dataset.code===id));
     oldTag.textContent=yr+' '+label;
-    baseTag.textContent=compare?'1945 中研院航拍':'現代電子地圖';
+    baseTag.textContent='現代電子地圖';
     tune.disabled=code==='now';
     tuneView(!tune.disabled&&!info.hidden);
     late=false;clearTimeout(timer);
-    timer=setTimeout(()=>{late=true;fallback()},7500);
+    timer=setTimeout(()=>{late=true;status()},7500);
     if(top){top.layer.remove();top=null}
-    if(!base||base.id!==baseID||base.failed||!base.ready){
-      base?.layer.remove(); base=source(baseID,false); base.layer.addTo(map);
+    if(!base||base.failed||!base.ready){
+      base?.layer.remove(); base=source('now',false); base.layer.addTo(map);
     }
     if(code!=='now'){top=source(code,true);top.layer.addTo(map)}
-    if(id==='photo'&&(!map.getBounds().intersects(siteBounds)||(!auto&&(around||map.getZoom()<18.5))))locate(false);
     redraw();explain();status();
   }
   function locate(others){
     around=others;map.closePopup();pressed(walk,around);
     if(around){
-      if(code==='photo')select('1945D');
       map.fitBounds([home,...walks.map(w=>w[0])],{paddingTopLeft:[76,48],paddingBottomRight:[76,62],maxZoom:17.5,animate:false});
     }else map.setView(mapCenter,siteZoom(),{animate:false});
     redraw();clip();
@@ -5561,7 +5543,12 @@ window.initMap = function initMap(container, airDataURL) {
   q('.swm-home').onclick=()=>locate(false);
   tune.onclick=()=>tuneView(info.hidden);
   q('.swm-close').onclick=()=>{tuneView(false);tune.focus()};
-  refBtn.onclick=()=>{compare=!compare;select('photo')};
+  map.showAerial=()=>{
+    locate(false);
+    if(code!=='1945D'||!top?.ready)select('1945D');
+    if(!marks){marks=true;pressed(mark,true);redraw()}
+    if(+slider.value===0){slider.value=86;clip()}
+  };
   all('[data-step]').forEach(btn=>btn.onclick=()=>{
     const dv=[[-1,0],[0,1],[0,-1],[1,0]][+btn.dataset.step];
     offsets[code]=offsets[code].map((v,i)=>v+dv[i]);clip();explain();
@@ -5660,7 +5647,7 @@ function go(t,j,write=true){
  scene?.play(live);
  if(t==='model')shot(j??index,last===t&&write);
  if(t==='compare')compare(j??pic);
- if(t==='map')mapObj=window.initMap($('maps'),plates[3]);
+ if(t==='map')mapObj=window.initMap($('maps'));
  if(live&&(t!==last||matchMedia('(max-width:820px)').matches))$('exhibit').scrollTop=0;
  if(write){let hash='#'+t+(live?'-'+(t==='model'?index:pic):'');if(location.hash!==hash)history.pushState({},'',hash)}
 }
@@ -5680,7 +5667,7 @@ async function exportFile(){
 }
 const acts={
  info:()=>{$('sources').showModal();document.querySelector('.source-content').scrollTop=0},
- back:()=>go('model',index),align:()=>compare(pic),map:()=>{go('map');$('maps').querySelector('[data-code=photo]')?.click()},
+ back:()=>go('model',index),align:()=>compare(pic),map:()=>{go('map');mapObj.showAerial()},
  day:()=>light(false),night:()=>light(true),in:()=>scene?.zoom(.8),out:()=>scene?.zoom(1.25),reset:()=>{spin(false);tab==='compare'?compare(pic):shot(index,false)},
  spin:()=>spin($('spin').getAttribute('aria-pressed')!=='true'),full:()=>full(!immersive),snap:()=>scene?.screenshot(),download:exportFile,
  rear:()=>{spin(false);reverse=!reverse;scene?.shot(reverse?7:4,false);$('rear').textContent=reverse?'回到講壇':'後排看講壇'},forward:()=>scene?.walk(1.8),backward:()=>scene?.walk(-1.8),turn:()=>{spin(false);scene?.turn()},
