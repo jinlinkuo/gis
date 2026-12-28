@@ -5200,6 +5200,24 @@ function initMap(el){
   .mp-slide input{min-width:58px;width:85px;flex:1;accent-color:#aa4934;cursor:ew-resize;touch-action:none;margin:0}
   .mp-slide output{font-weight:700;color:#aa4934;min-width:37px;text-align:right;font-variant-numeric:tabular-nums}
   .mp-foot .mp-desc{flex:1;font-size:13px;line-height:1.55}
+  .mp-tools{border-top:1px solid #173d3824;background:#f0eee4;display:flex;gap:16px;align-items:center;justify-content:center;padding:8px 14px;flex-wrap:wrap}
+  .mp-tools>strong{font:700 16px var(--serif);letter-spacing:.06em}
+  .mp-tools button,.mp-tools select{background:#fffdf7;touch-action:manipulation}
+  .mp-tools .mp-adjust{color:#fff;background:#173d38;border-color:transparent;min-width:112px}
+  .mp-tools .mp-adjust:hover{background:#26594f}
+  .mp-tools .mp-adjust[aria-pressed=true]{background:#a4432d}
+  .mp-tools .mp-reset{color:#923f2d;border-color:#aa493460}
+  .mp-tools button:disabled,.mp-tools select:disabled{opacity:.47;cursor:default}
+  .mp-tools svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .mp-pad,.mp-step,.mp-read{display:flex;align-items:center;gap:6px}
+  .mp-pad button{width:38px;padding:0;min-height:36px}
+  .mp-step{font-size:13px;color:#38534c}
+  .mp-step select{padding:5px 6px;font:inherit;height:36px;border:1px solid #173d383b;border-radius:5px;color:#173d38;cursor:pointer}
+  .mp-read{font-size:13px;font-weight:600;color:#923f2d;font-variant-numeric:tabular-nums;gap:12px;white-space:nowrap}
+  .mp-read span{min-width:73px}
+  .mp-grab{position:absolute;inset:0;z-index:780;touch-action:none;cursor:move;cursor:grab;box-shadow:inset 0 0 0 3px #a4432dc9;user-select:none;-webkit-user-select:none}
+  .mp-grab:active{cursor:grabbing}
+  .mp-grab:focus-visible{outline:2px dashed #fff;outline-offset:-5px}
   .mp-originalTools{width:100%;justify-content:space-between;padding:10px 14px;gap:10px}
   .mp-originalTools strong{flex:1;font-family:"Noto Serif TC","PMingLiU",serif;font-size:18px}
   .mp-shell .mp-originalTools .mp-return{background:#173d38;color:white}
@@ -5207,17 +5225,31 @@ function initMap(el){
   .mp-shell .mp-originalTools .mp-return:hover{background:#26594f}
   .mp-shell img.mp-sheet{position:absolute;top:0;left:0;display:block;width:880px!important;height:1080px!important;min-width:0!important;max-width:none!important;max-height:none!important;transform-origin:0 0;pointer-events:none;opacity:1;filter:sepia(.18);box-shadow:0 0 0 1px #a59172a0}
   @container (max-width:1060px){
+    .mp-tools{gap:8px;padding:6px}.mp-tools>strong{display:none}
     .mp-row{flex-wrap:wrap}.mp-years,.mp-actions{width:100%}.mp-years button,.mp-actions button{flex:1;min-width:0;padding:5px 2px}.mp-years button{min-height:46px;gap:1px}
     .mp-years{border-bottom:1px solid #173d3824}.mp-actions{padding:5px 7px;gap:4px}.mp-actions button{min-height:34px;font-size:12px}
     .mp-foot{gap:9px;padding:8px 12px}.mp-foot .mp-desc{font-size:12px}.mp-originalTools{padding:7px 9px}.mp-slide{min-width:214px}
   }
   @container (max-width:680px){
+    .mp-tools{display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;padding:7px 10px}
+    .mp-tools .mp-adjust{min-width:0;padding:6px 8px;gap:4px}
+    .mp-tools .mp-reset{padding:6px 9px}
+    .mp-tools .mp-read{gap:6px;justify-content:center;font-size:12px}
+    .mp-tools .mp-read span{min-width:0}
+    .mp-step{grid-area:2/1/3/2;justify-content:center;gap:5px;font-size:12px}
+    .mp-step select{padding:4px 2px}
+    .mp-pad{grid-area:2/2/3/4;gap:5px}.mp-pad button{flex:1;min-width:34px;min-height:38px}
+    .mp-tools .mp-read{grid-area:1/2/2/3}
     .mp-years b{font-size:16px}.mp-years button{font-size:11px}.mp-actions button{font-size:12px}
     .mp-foot{align-items:stretch;flex-direction:column;gap:5px;padding:7px 10px}.mp-slide{flex:auto;width:100%;font-size:12px}
     .mp-shell .mp-tag{font-size:11px;padding:3px 5px}.mp-legend{left:7px;bottom:35px;font-size:11px;padding:4px 7px}
     .mp-originalTools{flex-wrap:wrap;gap:5px}.mp-originalTools strong{flex:0 0 100%;font-size:16px}.mp-originalTools button{flex:1;padding:5px}
     .mp-shell .leaflet-control-attribution{font-size:10px}.mp-actions .mp-long{display:none}.mp-notice{font-size:11px;top:9px;max-width:64%;padding:4px 7px}
     .mp-caption{top:9px;right:9px;font-size:11px}.mp-shell .mp-actions .mp-open{flex:1.3}
+  }
+  @container (max-width:365px){
+    .mp-tools{gap:5px;padding:5px}.mp-adjust svg,.mp-tools .mp-reset svg{display:none}
+    .mp-tools .mp-read{font-size:11px}
   }
   @media(max-height:485px) and (orientation:landscape){
     .mp-shell .mp-row{flex-wrap:nowrap}.mp-shell .mp-actions{padding:2px;gap:2px}.mp-shell .mp-actions button,.mp-shell .mp-years button{font-size:10px;padding:2px;min-height:37px}
@@ -5248,9 +5280,21 @@ function initMap(el){
       <div class="mp-legend"><span><i></i>推定屋簷</span><span><i></i>石燈籠</span><span hidden><i></i>參考視線</span></div>
       <div class="mp-notice" role="status" hidden></div>
     </div>
+    <div>
+    <div class="mp-tools" role="group" aria-label="1931 年職業明細圖位移調整" hidden>
+      <strong>1931 舊圖位移</strong>
+      <button type="button" class="mp-adjust" aria-pressed="false" title="固定底圖與標記，拖曳 1931 年職業明細圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></svg><span>拖曳舊圖</span></button>
+      <label class="mp-step">每次<select aria-label="單次位移距離"><option value="0.1">0.1 m</option><option value="1" selected>1 m</option><option value="5">5 m</option><option value="10">10 m</option></select></label>
+      <div class="mp-pad" role="group" aria-label="位移方向">
+        ${[['W','西',180],['E','東',0],['N','北',-90],['S','南',90]].map(([dir,label,a])=>'<button type="button" data-nudge="'+dir+'" title="向'+label+'移動舊圖" aria-label="向'+label+'移動舊圖"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate('+a+' 12 12)" d="M3 12h18m-7-7 7 7-7 7"/></svg></button>').join('')}
+      </div>
+      <output class="mp-read" aria-label="相對原始套疊的位移" aria-live="polite"><span>東 0.0 m</span><span>北 0.0 m</span></output>
+      <button type="button" class="mp-reset" title="清除位移，回到原始套疊"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></svg>歸零</button>
+    </div>
     <div class="mp-foot">
       <label class="mp-slide"><span>舊圖不透明度</span><input aria-label="舊圖不透明度" type="range" min="0" max="100" value="100" step="1"><output>100%</output></label>
       <div class="mp-desc"></div>
+    </div>
     </div>
   </div>`;
   const q=s=>el.querySelector(s),all=s=>[...el.querySelectorAll(s)],pressed=(b,s)=>b.setAttribute('aria-pressed',String(!!s));
@@ -5310,6 +5354,74 @@ function initMap(el){
   const oldObs=pin(stationOnMap,'圖上測候所','top','mp-lite',projectedInfo,18);
   const oldJing=pin(jing,'淨光寺','left','mp-lite','街圖上另有「淨光寺」題字，位於東台禪寺圖框上方。此點標示題字中心，僅供辨讀。',28);
   let id='1934',marked=true,looking=false,around=false,orig=false,raw=null,rawGroup,showRaw=true,topLayer,baseLayer,timer,late=false;
+  // Keep the 1931 shift in local metres. Reproject for each map zoom and the
+  // native WMTS zoom separately so panning cannot reveal a strip of missing tiles.
+  const tools=q('.mp-tools'),adjust=q('.mp-adjust'),step=q('.mp-step select'),read=q('.mp-read');
+  const grab=L.DomUtil.create('div','mp-grab',area);
+  grab.hidden=true;grab.tabIndex=0;grab.setAttribute('aria-label','拖動 1931 年舊圖，方向鍵微調，Esc 結束');
+  L.DomEvent.disableClickPropagation(grab);
+  let dx=0,dy=0,editing=false,drag=null,frame=0,otherOpacity=100,oldOpacity=100;
+  const offset=z=>map.project(en(dx,dy),z).subtract(map.project(home,z));
+  const ShiftTiles=L.TileLayer.extend({
+    _getTiledPixelBounds(center){
+      const b=L.TileLayer.prototype._getTiledPixelBounds.call(this,center),d=offset(this._tileZoom);
+      return L.bounds(b.min.subtract(d),b.max.subtract(d));
+    }
+  });
+  function place(){
+    if(id!=='1931C'||(!dx&&!dy)){topPane.style.transform='';return}
+    const p=offset(map.getZoom());
+    topPane.style.transform='translate3d('+p.x+'px,'+p.y+'px,0)';
+  }
+  function shift(x,y){
+    dx=Math.round(x*10)/10;dy=Math.round(y*10)/10;
+    read.children[0].textContent=(dx<0?'西 ':'東 ')+Math.abs(dx).toFixed(1)+' m';
+    read.children[1].textContent=(dy<0?'南 ':'北 ')+Math.abs(dy).toFixed(1)+' m';
+    place();
+    if(!frame)frame=requestAnimationFrame(()=>{
+      frame=0;
+      if(id==='1931C'&&topLayer)topLayer.layer._update();
+    });
+  }
+  function stopDrag(){if(drag&&grab.hasPointerCapture(drag.id))grab.releasePointerCapture(drag.id);drag=null}
+  function edit(on){
+    stopDrag();editing=on;grab.hidden=!on;pressed(adjust,on);
+    q('.mp-adjust span').textContent=on?'結束拖曳':'拖曳舊圖';
+    if(on){
+      map.closePopup();map.stop();map.dragging.disable();map.touchZoom.disable();
+      if(+slider.value===100||+slider.value===0)slider.value=65;
+      grab.focus({preventScroll:true});
+    }else{map.dragging.enable();map.touchZoom.enable()}
+  }
+  adjust.onclick=()=>{edit(!editing);status()};
+  q('.mp-reset').onclick=()=>{stopDrag();shift(0,0)};
+  const directions={E:[1,0],W:[-1,0],N:[0,1],S:[0,-1]};
+  function nudge(dir){
+    if(id!=='1931C'||orig||!topLayer?.ok)return;
+    const [a,b]=directions[dir];stopDrag();shift(dx+a*+step.value,dy+b*+step.value);
+  }
+  all('[data-nudge]').forEach(b=>b.onclick=()=>nudge(b.dataset.nudge));
+  el.addEventListener('keydown',e=>{
+    if(id!=='1931C'||orig||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(editing&&e.key==='Escape'){edit(false);status();adjust.focus();e.preventDefault();return}
+    if(e.target.matches('input,select')||(!editing&&!tools.contains(e.target)))return;
+    const dir={ArrowUp:'N',ArrowRight:'E',ArrowDown:'S',ArrowLeft:'W'}[e.key];
+    if(dir){e.preventDefault();e.stopPropagation();nudge(dir)}
+  },true);
+  grab.onpointerdown=e=>{
+    if(!editing||drag||e.button!==0||!e.isPrimary)return;
+    e.preventDefault();e.stopPropagation();grab.setPointerCapture(e.pointerId);
+    grab.focus({preventScroll:true});
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,point:map.project(en(dx,dy))};
+  };
+  grab.onpointermove=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const pos=map.unproject(drag.point.add([e.clientX-drag.x,e.clientY-drag.y]));
+    shift((pos.lng-home[1])*east,(pos.lat-home[0])*north);
+  };
+  grab.onpointerup=grab.onpointercancel=grab.onlostpointercapture=e=>{if(drag?.id===e.pointerId)stopDrag()};
+  map.on('zoomstart',stopDrag).on('zoom viewreset resize',place);
+  map.endEdit=()=>{if(editing){edit(false);status()}};
   function draw(){
     const zoom=map.getZoom(),detail=marked&&zoom>=17.5;
     show(outline,detail);show(temple,marked||looking||around);show(nearby,around);
@@ -5321,6 +5433,8 @@ function initMap(el){
   }
   function status(){
     const modern=id==='now',old=id==='1934',hasBase=!!baseLayer?.ok,ok=old||!!topLayer?.ok;
+    tools.hidden=orig||id!=='1931C';
+    if(!tools.hidden)tools.querySelectorAll('button,select').forEach(b=>b.disabled=!ok);
     let msg='';
     if(modern&&!hasBase&&!late&&!baseLayer?.ended)msg='載入現代底圖中…';
     else if(!modern&&!ok){
@@ -5339,19 +5453,25 @@ function initMap(el){
     q('.mp-slide output').textContent=Math.round(opacity*100)+'%';
     if(orig)desc.textContent='東京興信交通社《花蓮港街》（1934）局部。原圖保留出版時的方向，彩框沿題字所在圖框另繪。點選標記可讀說明。';
     else if(backup)desc.textContent='目前顯示離線街圖。現代底圖和其餘歷史圖層需連線。';
+    else if(editing)desc.textContent='現在只移動 1931 年舊圖。拖曳或按方向鍵微調，選「結束拖曳」恢復平移地圖。';
+    else if(id==='1931C'&&ok)desc.textContent='可拖曳舊圖或用箭頭微調。切換年代會保留位移，重新載入即歸零。店名框僅供辨位。';
     else if(looking&&id==='1934')desc.textContent=projectedInfo;
     else if(looking)desc.textContent='虛線連接氣象站參照點與東台寺，只表示大致方向，拍攝站位未定。';
     else desc.textContent=maps.find(r=>r[0]===id)[3]+(!modern&&late&&!hasBase?' 現代底圖未載入，暫停透明度調整。':'');
   }
   function remote(code,isTop){
     const now=code==='now',url=now?'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}':sinica+'file-exists.php?img=Hualien_'+code+'-png-{z}-{x}-{y}';
-    const layer=L.tileLayer(url,{maxNativeZoom:now||code==='1945D'?19:18,maxZoom:21,pane:isTop?'mpHistory':'tilePane',updateWhenIdle:true,keepBuffer:1,attribution:now?anchor('https://maps.nlsc.gov.tw/','國土測繪中心'):anchor(sinica,'中研院花蓮百年歷史地圖')});
+    const Tiles=code==='1931C'?ShiftTiles:L.TileLayer;
+    const layer=new Tiles(url,{maxNativeZoom:now||code==='1945D'?19:18,maxZoom:21,pane:isTop?'mpHistory':'tilePane',updateWhenIdle:true,keepBuffer:1,attribution:now?anchor('https://maps.nlsc.gov.tw/','國土測繪中心'):anchor(sinica,'中研院花蓮百年歷史地圖')});
     const r={layer,ok:false,ended:false,errors:false};
     layer.on('tileload',()=>{if(!r.ok){r.ok=true;status()}}).on('tileerror',()=>{r.errors=true}).on('load',()=>{r.ended=true;status()});return r;
   }
   const credit='東京興信交通社《花蓮港街》1934';
   function select(code){
     map.closePopup();clearTimeout(timer);late=false;
+    if(editing)edit(false);
+    if(id==='1931C')oldOpacity=+slider.value;else otherOpacity=+slider.value;
+    slider.value=code==='1931C'?oldOpacity:otherOpacity;
     if(id==='1934')map.attributionControl.removeAttribution(credit);
     if(+slider.value===0)slider.value=90;
     id=code;all('.mp-years button').forEach(b=>pressed(b,b.dataset.layer===id));
@@ -5360,7 +5480,7 @@ function initMap(el){
     if(id==='1934')map.attributionControl.addAttribution(credit);
     else if(id!=='now'){topLayer=remote(id,true);topLayer.layer.addTo(map)}
     timer=setTimeout(()=>{late=true;status()},6500);
-    align();draw();status();
+    place();align();draw();status();
   }
   function locate(mode){
     map.closePopup();looking=mode==='line';around=mode==='street';
@@ -5372,6 +5492,7 @@ function initMap(el){
   const bounds=[[0,0],[1080,880]],xy=([u,v])=>[1080-v,u];
   function fitPaper(){raw?.fitBounds(bounds,{padding:[9,9],animate:false})}
   function original(open){
+    if(editing)edit(false);
     orig=open;area.hidden=open;paper.hidden=!open;q('.mp-north').hidden=open;q('.mp-caption').hidden=!open;
     q('.mp-years').hidden=q('.mp-actions').hidden=open;q('.mp-originalTools').hidden=!open;
     if(open&&!raw){
@@ -5407,7 +5528,7 @@ function initMap(el){
   map.showAerial=()=>{if(orig)original(false);locate('home');select('1945D')};
   const observer=window.ResizeObserver&&new ResizeObserver(map.resize);
   observer?.observe(q('.mp-area'));map.on('unload',()=>{clearTimeout(timer);observer?.disconnect();raw?.remove();delete el._toMap});
-  select('1934');return map;
+  select(new URLSearchParams(location.search).get('year')==='1931'?'1931C':'1934');return map;
 }
 
 ;
@@ -5415,7 +5536,7 @@ const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
 const icons={box:'M12 2 2.5 7v10L12 22l9.5-5V7ZM2.5 7 12 12l9.5-5M12 12v10M7 4.5l9.5 5',pic:'M2 4h20v16H2ZM2 17l6-6 5 5 3-3 6 6M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0',map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17',hill:'M2 19 10 4l5 9 3-5 5 11ZM7 10l3 1 2-2',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',plus:'M4 12h16M12 4v16',minus:'M4 12h16',home:'M2 11 12 3l10 8M5 10v11h5v-7h4v7h5V10',rotate:'M21 8Q18 4 12 4C-2 4-2 19 12 19q7 0 9-6M21 3v6h-6',moon:'M20 15A9 9 0 0 1 9 3a9.3 9.3 0 1 0 11 12Z',full:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',mouse:'M4.8 9a7.2 7.2 0 0 1 14.4 0v5a7.2 7.2 0 0 1-14.4 0ZM12 6v4',save:'M12 2v13M7 10l5 5 5-5M4 16v5h16v-5',split:'M12 2v20M2 12h7M5 9l-3 3 3 3M15 12h7M19 9l3 3-3 3',eye:'M1 12q11-16 22 0-11 16-22 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'};
 const icon=n=>'<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[n]+'"/></svg>';
 all('[data-ico]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.ico)));
-const refs=[['國史館臺灣文獻館｜大樹山東臺寺建立許可，檔號 00001936012','00001936012'],['毛利之俊《東臺灣展望》｜東台寺，1933 年 4 月 10 日出版，花蓮縣文化局，PDM','506186'],['花蓮縣文化局｜花蓮港測候所與市街一覽，片山寫真館發行，CC BY 3.0 TW +','555926'],['國立臺東生活美學館｜東淨寺，林子煜撰，1999','273341'],['花蓮縣文化局｜淨光寺，震後重建紀錄','555928'],['東京興信交通社《花蓮港街》，昭和九年（1934）10 月 26 日發行，郭俊麟提供圖版局部。',''],['中央研究院｜花蓮百年歷史地圖 WMTS','https://gis.sinica.edu.tw/hualien/'],['內政部地政司｜2025 年版全臺灣 20 公尺 DTM，政府資料開放授權條款第 1 版','https://data.gov.tw/dataset/176927'],['中央氣象署｜臺灣氣象觀測要素排序集，附錄一測站位置','https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240415102059.pdf#page=131'],['國土測繪中心｜臺灣通用電子地圖','https://maps.nlsc.gov.tw/'],['姓名標示 3.0 臺灣授權說明','https://creativecommons.org/licenses/by/3.0/tw/'],['〈臺灣花蓮港街東台寺〉，片山發行，郭俊麟提供。約 1920 年代為研究者推估。','']];
+const refs=[['國史館臺灣文獻館｜大樹山東臺寺建立許可，檔號 00001936012','00001936012'],['毛利之俊《東臺灣展望》｜東台寺，1933 年 4 月 10 日出版，花蓮縣文化局，PDM','506186'],['花蓮縣文化局｜花蓮港測候所與市街一覽，片山寫真館發行，CC BY 3.0 TW +','555926'],['國立臺東生活美學館｜東淨寺，林子煜撰，1999','273341'],['花蓮縣文化局｜淨光寺，震後重建紀錄','555928'],['東京興信交通社《花蓮港街》，昭和九年（1934）10 月 26 日發行，郭俊麟提供圖版局部。',''],['中央研究院｜花蓮百年歷史地圖 WMTS','https://gis.sinica.edu.tw/hualien/'],['內政部地政司｜2025 年版全臺灣 20 公尺 DTM，政府資料開放授權條款第 1 版','https://data.gov.tw/dataset/176927'],['中央氣象署｜臺灣氣象觀測要素排序集，附錄一測站位置','https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240415102059.pdf#page=131'],['國土測繪中心｜臺灣通用電子地圖','https://maps.nlsc.gov.tw/'],['姓名標示 3.0 臺灣授權說明','https://creativecommons.org/licenses/by/3.0/tw/'],['〈臺灣花蓮港街東台寺〉，片山發行，葉柏強提供。約 1920 年代為研究者推估。','']];
 const src=i=>i>4?refs[i][1]:'https://tcmb.culture.tw/zh-tw/detail?id='+refs[i][1]+'&indexCode='+(i===0?'CultureMemory_FC':'Culture_Object');
 $('refs').innerHTML=refs.map(([t,url],i)=>url?'<a id="s'+(i+1)+'" href="'+src(i)+'" rel="noopener" target="_blank">['+(i+1)+'] '+t+' ↗</a>':'<span id="s'+(i+1)+'">['+(i+1)+'] '+t+'</span>').join('');
 $('menu').innerHTML=[['花蓮港驛','karenko'],['常盤館','tokiwa'],['賀田組・朝日組','kada'],['花蓮港驛前街屋','karenko-street'],['稻住館','inazumi'],['昭和紀念館','showa'],['花蓮港廳','karenko-office'],['花蓮港神社','karenko-jinja']].map(([a,b])=>'<a target="_blank" rel="noopener" href="https://jinlinkuo.github.io/gis/'+b+'.html">'+a+'<span>↗</span></a>').join('');
@@ -5497,6 +5618,7 @@ function resize(){
 $('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('此瀏覽器未支援全螢幕模式。')}};
 window.addEventListener('resize',resize);
 function show(id,write=true){
+ if(tab==='maps'&&id!=='maps')atlas?.endEdit();
  if(id==='photos'&&tab==='view')photo=idx>=3?1:early?2:0;
  if(!$(id)||!$(id).classList.contains('page'))id='view';
  tab=id;all('.page').forEach(p=>p.hidden=p.id!==id);all('[data-tab]').forEach(b=>{b.classList.toggle('sel',b.dataset.tab===id);b.setAttribute('aria-current',b.dataset.tab===id?'page':'false')});
@@ -5526,7 +5648,7 @@ const desc=[
  ['大屋頂的輪廓','由兩端略微抬起的主脊，沿瓦面向下找垂脊，再看中央較低、向前伸出的向拜。模型以這幾段輪廓校正比例。','M143 65 L638 94 M188 79 L171 229 M604 106 Q644 192 691 222 M247 278 L668 287','455 117'],
  ['門扇與緣廊','中央開口較暗，左右橫向壁板清楚可見。這張照片未見另一張照片中的垂幔與題字提燈，不能只憑陳設判定改建。','M385 330L494 331 494 442 385 442Z M45 429L272 426 M587 424L803 420','452 391'],
  ['兩座石燈籠','方柱上有燈室與捲曲的笠頂。兩側基座收分，下段鑲有卵石。模型依此修正柱距、燈籠與階梯的相對位置。','M253 534L263 475 305 475 351 475 360 531Z M645 523L653 469 751 467 760 521Z M300 315L306 435 M696 322L699 431','235 511']
- ],'〈臺灣花蓮港街東台寺〉，片山發行，郭俊麟提供。1920 年代為推估攝年，確切日期待考。']
+ ],'〈臺灣花蓮港街東台寺〉，片山發行，葉柏強提供。1920 年代為推估攝年，確切日期待考。']
 ];
 const ratios=[2100/1447,4454/2877,4792/3190];
 function sizePic(){const f=$('photoframe'),w=Math.min(f.clientWidth,f.clientHeight*ratios[photo]);Object.assign($('lighttable').style,{width:w+'px',height:w/ratios[photo]+'px'})}
