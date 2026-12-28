@@ -777,6 +777,14 @@ body.focus #mast,body.focus #places,body.focus #caption,body.focus #archive{disp
 @media(max-width:1050px){.mp-year button{padding:13px 10px}.mp-year span{display:none}.mp-foot{font-size:13px}.mp-links button{padding:6px;font-size:12px}}
 @media(max-width:740px){.mp-bar{gap:1px;padding:0;flex-direction:column}.mp-year{width:100%;justify-content:center}.mp-year button{flex:1;padding:9px}.mp-year strong{font-size:15px}.mp-nav button{padding:4px 9px;font-size:12px}.mp-nav{padding:5px 0}.mp-foot{flex-direction:column;padding:8px 12px;font-size:12px;gap:7px}.mp-links{top:auto;left:0;right:0;bottom:0;border-radius:0;display:flex;justify-content:space-evenly;padding:0}.mp-links button{padding:5px 1px;font-size:10px;flex-direction:column;gap:1px;letter-spacing:0}#mp-map,#mp-plate{bottom:58px}.mp-area span,.mp-area a{font-size:11px!important}.mp-counter{transform-origin:center}#mp-msg{bottom:77px;width:90%}.mp-links b,#mp-paper b{font-size:11px;line-height:20px;width:20px}#mp-opacity input{width:45vw}}</style>
 <style>/* 東海本社　色彩推演 */
+#seeRoof{color:var(--red);border-bottom:1px solid currentColor;line-height:1.85}
+body.dark #seeRoof{color:#f5c585}
+#photobox.detail{overflow:hidden}
+#photobox.detail img{position:absolute;max-width:none;max-height:none}
+#photobox.detail #regions{display:none}
+body.dark #gableAngles{color:var(--ink)}
+@media(max-width:540px){#links:has(#seeRoof:not([hidden])){gap:10px}#links #seeRoof,#links #tryWall,#links #see{font-size:12px}}
+@media(max-width:400px){.compare #gableAngles button{padding-inline:6px}#links:has(#seeRoof:not([hidden])) i{display:none}}
 #roadName{position:absolute;transform:translate(-50%,-50%);background:#fef9eae8;box-shadow:0 2px 5px #443b3226;color:var(--ink);font:bold 14px/1.5 var(--serif);letter-spacing:.16em;padding:3px 6px 3px 9px;border-radius:4px;white-space:nowrap}
 @media(max-width:460px){#roadName{font-size:11px;letter-spacing:.06em;padding:3px 6px}#angles button,#switches button{padding-inline:6px}}
 @media(max-width:365px){#angles button,#switches button{padding-inline:4px;font-size:11px}}
@@ -941,6 +949,7 @@ body.focus.study #studyCaption{display:none}
 </aside>
 <div id="stage">
 <div id="upper">
+<div class="segment" id="gableAngles" aria-label="黑金通側屋頂細節" hidden><button data-camera="match">照片全景</button><button data-camera="roof">山牆</button><button data-camera="eave">出簷</button><button data-camera="oni">鬼瓦</button><button data-camera="aerial">鳥瞰</button></div>
 <div class="segment" id="angles" aria-label="切換視角"><button data-camera="home" class="on"><i data-ico="orbit"></i>斜看</button><button data-camera="front"><i data-ico="front"></i>正面</button><button data-camera="aerial"><i data-ico="aerial"></i>鳥瞰</button><button data-camera="road">黑金通</button><button data-camera="match" hidden>照片視角</button></div>
 <div class="segment studyOnly" id="studyAngles" aria-label="東海本社視角"><button data-camera="match">照片視角</button><button data-camera="front">正面</button><button data-camera="ornament">窗楣</button></div>
 <div class="segment studyOnly" id="tones" aria-label="模型顯色"><button data-tone="color" aria-pressed="true" class="on"><i data-ico="palette"></i>彩色</button><button data-tone="mono" aria-pressed="false"><i data-ico="tone"></i>黑白</button></div>
@@ -962,7 +971,7 @@ body.focus.study #studyCaption{display:none}
 <div id="summary" aria-live="polite"><div class="meta"><span id="category">1930 年代　／　街景推演</span><span id="dash"></span></div>
 <h1 id="heading">從火車換乘巴士</h1>
 <p id="story">走出花蓮港驛，圓環右手邊的這排街屋，串起了鐵道與蘇花公路。</p></div>
-<div id="links"><button id="see" class="word">查看老照片<i data-ico="right"></i></button><button id="tryWall" class="word" hidden><i data-ico="palette"></i>試換牆色</button></div>
+<div id="links"><button id="see" class="word">查看老照片<i data-ico="right"></i></button><button id="seeRoof" class="word" hidden>山牆與鬼瓦<i data-ico="right"></i></button><button id="tryWall" class="word" hidden><i data-ico="palette"></i>試換牆色</button></div>
 <div id="guide"><i data-ico="hand"></i><span>拖曳旋轉　滾輪縮放　右鍵平移</span></div>
 </div>
 <div class="studyOnly" id="studyCaption">
@@ -995,13 +1004,16 @@ body.focus.study #studyCaption{display:none}
 <section id="tokai">
 <div class="kicker">建築專題　／　東海自動車運輸株式會社</div>
 <h2>一個街角，兩面山牆</h2>
-<p>先遮住照片的下半部，看看兩面山牆指向哪裡。左側街道望去，是一道寬大的三角形輪廓。轉向廣場，長長的瓦坡末端又伸出一座小山牆。再看下半部，兩個立面由同一道柱廊接了起來。<strong>屋頂讓兩條街上的人都能認出建築，亭仔腳則讓人沿著轉角走。</strong></p>
+<p>先遮住照片的下半部，看看兩面山牆指向哪裡。從黑金通望去，大山牆兩側斜升，頂端留有一段平直的收邊。轉向廣場，長長的瓦坡末端又伸出一座小山牆。再看下半部，兩個立面由同一道柱廊接了起來。<strong>屋頂讓兩條街上的人都能認出建築，亭仔腳則讓人沿著轉角走。</strong></p>
 <figure><img data-scan="0" alt="本社照片中，電線桿位於大山牆與長向立面交會的轉角"><figcaption>圖一　東海自動車運輸株式會社。毛利之俊《東臺灣展望》，東臺灣曉聲會，1933 年，後置面［8］。臺大圖書館<a target="_blank" rel="noopener" href="https://dl.lib.ntu.edu.tw/s/photo/item/109717">記錄 pb0250889b082</a>註明是驛前本社。出版年提供了照片年代的上限。</figcaption></figure>
 <h3>一、瓦坡上的洋風從哪裡來？</h3>
 <p>左端大山牆以一列列淺色直條切分深色牆面，條帶往兩側逐漸變短。廣場一側的淺色壁柱與細格窗框也在深色底上形成清楚的節奏。所謂「半木式」的視覺特徵，就是牆面上可辨認出一格一格的構架線條。後來的仿作也可能只在表面加上飾板。</p>
 <p>花蓮縣文化局以「和洋混搭」說明東海本社。<a target="_blank" rel="noopener" href="https://opinion.cw.com.tw/blog/profile/194/article/6251">魚夫（2017）</a>進一步將屋頂解讀為日式，把歐洲半木式風格歸於牆面，並提到加強磚造。照片能確認瓦面、山牆和明暗分格，尚無原設計圖可核實屋架與牆體如何承重。因此這裡稱為<strong>帶有半木式立面語彙的和洋折衷建築</strong>。</p>
-<p>日本金澤的<a target="_blank" rel="noopener" href="https://api.online.bunka.go.jp/heritages/detail/284346">舊陸軍第九師團長官舍洋館部</a>（1922）同樣把半木式裝飾、長向瓦坡和朝外凸出的小山牆放在一起。它的大屋頂為半切妻，山尖上端另有一小片斜坡。東海的山尖恰被電桿遮住，兩者可比較構圖，還無法確定收頂方式相同。</p>
-<button data-spot="roof">對照兩面山牆　↗</button>
+<h3>沿著黑金通看屋頂</h3>
+<p>先看電桿左邊。從左下的簷腳往上，斜邊到了轉折處就沿著山牆下方橫帶的方向平收。再往右下方看，另一道淺色斜線從山牆中段向上伸出，末端加寬，底下有一片深影。模型將它做成向黑金通挑出的屋簷，轉到側面就能看到兩道簷口之間的距離。</p>
+<p>在平收段左端，瓦面上有一小塊輪廓向內勾起，這是辨認鬼瓦的線索。模型保留了這段彎曲的外形。照片看不清瓦面紋樣，電線桿也遮住了右側，其他脊端的配置與出簷深度皆為推演。</p>
+<p>日本金澤的<a target="_blank" rel="noopener" href="https://api.online.bunka.go.jp/heritages/detail/284346">舊陸軍第九師團長官舍洋館部</a>（1922）的大屋頂為半切妻，山牆上方另有一小片斜坡。這裡借用相近的做法，讓平收的上緣透過短瓦坡接往主脊。東海本社實際的接合方式，仍需其他角度的照片或建築圖確認。</p>
+<button data-spot="roof">看山牆平收　↗</button><button data-spot="eave">看突出屋簷　↗</button><button data-spot="oni">看鬼瓦　↗</button>
 <h3>二、右端窗楣上，有一對向內的捲紋</h3>
 <p>廣場面二樓三扇窗，只有最右一扇上方多了一道半圓框。框內的淺色紋樣從中央分向左右，再往內捲。往上是較小的圓形裝飾，最外一層才是人字形屋緣。三個輪廓把視線集中到同一扇窗，這也是辨認兩張照片交接處的線索。</p>
 <p>小山牆與運輸組高低錯落的檐口、朝日組運送部以女兒牆遮住屋坡的做法正好形成對照。三戶都把最醒目的裝飾或字樣放在行人與車輛上方。照片中的明暗可讀出捲紋，無法量出起伏深度。模型把它做成略微凸起的線飾，<strong>是否為泥塑浮雕、木雕或其他工法仍待查證</strong>。</p>
@@ -4558,8 +4570,12 @@ function makeRow(THREE) {
           bin.uv.push((Math.abs(n.x)>.6?v.z:v.x)/t,(Math.abs(n.y)>.6?v.z:v.y)/t);
         } else bin.uv.push(attrs.uv.getX(j),attrs.uv.getY(j));
       }
+      const first=bin.indices.length;
       if(g.index)for(const i of g.index.array)bin.indices.push(offset+i);
       else for(let j=0;j<attrs.position.count;j++)bin.indices.push(offset+j);
+      if(o.matrixWorld.determinant()<0)for(let j=first;j<bin.indices.length;j+=3){
+        const a=bin.indices[j+1];bin.indices[j+1]=bin.indices[j+2];bin.indices[j+2]=a;
+      }
     });
     const out=group(null);out.name=name;out.userData.width=w;out.userData.depth=d;
     buckets.forEach(({pos,nrm,uv,indices},m)=>{
@@ -4733,7 +4749,7 @@ function makeRow(THREE) {
       box(root,grey,x,y-h/2-.18,.08,1.95,.05,.17);
     }
     // Cross gable over the rightmost bay, with a fan-shaped ornamental panel.
-    const X=windows[2], yE=7.715, yR=10.002, yCross=9.32, F=.47,B=-d-.41,R=-d/2;
+    const X=windows[2], yE=7.715, yR=10.805, yCross=9.32, F=.47,B=-d-.47,R=-d/2;
     const W=half+.117, H=2.303, J=F+(R-F)*(yCross-yE)/(yR-yE);
     const transom=6.747;
     const arcPts=Array.from({length:29},(_,i)=>[X+.89*Math.cos(i*PI/28),transom+.78*Math.sin(i*PI/28)]);
@@ -4759,24 +4775,29 @@ function makeRow(THREE) {
     line(root,shadow,[X,8.17,.14],[X,8.17,.178],.257);
     arch(root,woodLight,X,8.17,.203,.25,.25,.046,0,2*PI,24);
     for(let i=-1;i<=1;i++)box(root,wood,X+i*.108,8.17,.197,.026,.37,.04);
-    // Main tiled gable and the two roof valleys.
-    const A=[-W,yE,F],M=[W,yE,F],C=[-W,yR,R],D=[W,yR,R],L=[X-H,yE,F],P=[X+H,yE,F],
+    // 黑金通側。大山牆頂留一段水平邊。背後小坡是對遮蔽處的推演。
+    // Set back the main ridge so the two roof planes and the short hip share vertices.
+    const eave=F-R, cap=1.91, slope=(yR-yE)/eave, yTop=yR-cap*slope;
+    const verge=.365, start=-half-verge, nearCap=[start,yTop,R+cap],farCap=[start,yTop,R-cap];
+    const A=[start,yE,F],M=[W,yE,F],C=[start+1.93,yR,R],D=[W,yR,R],L=[X-H,yE,F],P=[X+H,yE,F],
       apex=[X,yCross,F],join=[X,yCross,J];
-    cover(root,tile,[A,L,join,[X,yR,R],C]);
+    cover(root,tile,[A,L,join,[X,yR,R],C,nearCap]);
     cover(root,tile,[P,M,D,[X,yR,R],join]);
-    cover(root,tile,[C,D,[W,yE,B],[-W,yE,B]]);
+    cover(root,tile,[C,D,[W,yE,B],[start,yE,B],farCap]);
+    cover(root,tile,[farCap,nearCap,C],true);
+    ridge(farCap,C,.091);ridge(nearCap,C,.091);
     for(const edge of [L,P]){
       cover(root,tile,[edge,apex,join],true);
       line(root,metal,edge,join,.041);
     }
-    box(root,timber,0,yE-.139,B+.17,2*W,.259,.42);
-    box(root,timber,(L[0]-W)/2,yE-.139,F-.21,L[0]+W,.254,.472);
-    for(let x=-W+.075;x<X-H-.09;x+=.237){
+    box(root,timber,(W+start)/2,yE-.139,B+.17,W-start,.259,.42);
+    box(root,timber,(L[0]+start)/2,yE-.139,F-.21,L[0]-start,.254,.472);
+    for(let x=start+.075;x<X-H-.09;x+=.237){
       line(root,roofEdge,[x,yE-.031,F+.05],[x,yE+.063,F-.21],.066);
       if(Math.floor((x+W)/.237)%2===0)box(root,wood,x,7.363,.244,.105,.177,.428);
     }
     ridge(C,D,.113); ridge(apex,join,.082);
-    for(const x of [-W+.1,W-.1])line(root,roofEdge,[x,yR-.071,R],[x,yR+.193,R],.142);
+    line(root,roofEdge,[W-.1,yR-.071,R],[W-.1,yR+.193,R],.142);
     for(const s of [-1,1]){
       const x=X+s*H;
       line(root,cream,[x,yE-.104,F+.015],[X,yCross-.104,F+.015],.252,.196);
@@ -4799,16 +4820,84 @@ function makeRow(THREE) {
       if(j<3)pillar(-6.56,-d/2+x,.451,.463,sand,true);
     }
     for(let j=-1;j<=1;j++)sash(side,j*3.68,5.968,0,1.55,2.13,4,5,frames,{deep:false});
-    polygon(side,gableInfill,[[-6.12,yE-.1],[6.159,yE-.1],[0,yR]],-.068,.151);
-    for(let j=-9;j<=9;j++){
-      const h=(yR-yE)*(1-Math.abs(j)*.602/6.21);
-      box(side,cream,j*.602,yE+h/2,.116,j===0?.19:.11,h,.085);
+    // Local x runs from the back of the lot to the plaza. Local z projects over the street.
+    const wallOutline=[[-eave,yE-.12],[eave,yE-.12],[cap,yTop],[-cap,yTop]];
+    polygon(side,gableInfill,wallOutline,-.095,verge+.006);
+    const profile=u=>Math.min(yTop,yR-Math.abs(u)*slope);
+    for(let j=-8;j<=8;j++){
+      const u=j*.665, h=profile(u)-yE-.098;
+      box(side,cream,u,yE+h/2,.303,j===0?.24:.136,h,.116);
     }
-    box(side,cream,0,yE,.073,12.04,.162,.126);
-    for(let s of [-1,1]){
-      line(side,cream,[s*6.19,yE-.078,.107],[0,yR-.078,.107],.242,.1);
-      line(side,roofEdge,[s*6.19,yE+.078,.107],[0,yR+.078,.107],.079);
+    box(side,cream,0,yE-.023,.306,12.24,.201,.133);
+    box(side,timber,0,yE-.191,.229,12.03,.137,.355);
+    // Verge boards with flared square feet, cap tiles and timber lining.
+    function fascia(a,b,y0,y1,z,foot){
+      polygon(side,cream,[[a,y0],[b,y1],[b,y1-.258],[a,y0-.258]],z-.145,.193);
+      line(side,roofEdge,[a,y0+.041,z-.021],[b,y1+.041,z-.021],.075);
+      if(foot){
+        const u=foot<0?a:b,v=foot<0?y0:y1,dx=-foot*.78;
+        polygon(side,cream,[[u,v-.02],[u+dx,v+.32],[u+dx*.91,v-.328],
+          [u+dx*.52,v-.36],[u+dx*.42,v-.413],[u,v-.413]],z-.151,.22);
+      }
     }
+    fascia(-eave,-cap,yE,yTop,verge,-1);
+    fascia(-cap,cap,yTop,yTop,verge,0);
+    fascia(cap,eave,yTop,yE,verge,0);
+    // Small tile rolls on the flat line, with a continuous backing at each joint.
+    for(let j=0;j<16;j++){
+      const u=-cap+(j+.5)*2*cap/16;
+      line(side,roofEdge,[u,yTop+.034,verge+.08],[u,yTop+.132,verge-.12],.058);
+    }
+    // The second sloping bargeboard starts partway along the wall.
+    // The right plane continues the pitch of the front roof, with a true soffit and returns.
+    const lip=1.145, heel=-.32, crown=(heel+eave)/2, rise=profile(crown);
+    const shoe=verge-.015;
+    for(const u of [heel,eave]){
+      const strip=[[u,yE,shoe],[u,yE,lip],[crown,rise,lip],[crown,rise,shoe]];
+      cover(side,tile,strip,true);
+      const a=Math.min(crown,u),b=Math.max(crown,u),ay=u<crown?yE:rise,by=u<crown?rise:yE;
+      polygon(side,timber,[[a,ay-.016],[b,by-.016],[b,by-.145],[a,ay-.145]],shoe,lip-shoe-.01);
+      fascia(a,b,ay,by,lip,u<crown?-1:1);
+      for(let i=0;i<13;i++){
+        const t=(i+.45)/13;
+        box(side,wood,u+(crown-u)*t,yE+(rise-yE)*t-.174,(lip+shoe)/2,.09,.097,lip-shoe-.13);
+      }
+      for(let i=0;i<4;i++){
+        const at=shoe+(lip-shoe)*(i+.5)/4;
+        line(side,roofEdge,[u,yE-.02,at],[u+(crown-u)*.07,yE+.121,at],.057);
+      }
+    }
+    polygon(side,timber,[[heel,yE-.1],[eave,yE-.1],[crown,rise-.085]],shoe-.045,.093);
+    box(side,wood,(heel+eave)/2,yE-.137,.577,eave-heel,.157,.462);
+    for(let i=0;i<24;i++){
+      const u=heel+(eave-heel)*(i+.5)/24,h=rise-yE-Math.abs(u-crown)*slope;
+      box(side,wood,u,yE+h*.5-.073,shoe+.055,.034,h,.027);
+    }
+    line(side,roofEdge,[crown,rise+.058,shoe],[crown,rise+.058,lip+.095],.095);
+    // The photograph resolves a curled tile end, not a face or a crest.
+    // Give the finial a shaped, bevelled silhouette and a thick folded edge.
+    const fired=mat('#484744',{name:'鬼瓦（輪廓推演）',roughness:.78});
+    const edging=mat('#77746c',{roughness:.82});
+    function finial(u,y,z,scale,mirror){
+      const g=group(side,u,y,z);g.scale.set(mirror*scale,scale,scale);
+      const s=new T.Shape();
+      s.moveTo(-.305,-.039);s.lineTo(-.305,.039);
+      s.bezierCurveTo(-.185,.08,-.201,.292,-.085,.409);
+      s.bezierCurveTo(.013,.535,.164,.503,.221,.377);
+      s.quadraticCurveTo(.14,.415,.083,.331);
+      s.bezierCurveTo(.007,.237,.104,.091,.278,.055);
+      s.lineTo(.285,-.039);s.closePath();
+      mesh(g,new T.ExtrudeGeometry(s,{depth:.142,steps:1,curveSegments:10,bevelThickness:.018,bevelSize:.016,bevelSegments:2}),fired,0,0,-.086);
+      box(g,roofEdge,0,.016,-.028,.668,.114,.245);
+      box(g,edging,0,.071,-.007,.603,.027,.225);
+      const curl=new T.CatmullRomCurve3([[-.21,.086],[-.148,.205],[-.107,.326],[-.035,.412],[.055,.44],[.129,.412]].map(([x,y])=>V(x,y,.075)));
+      mesh(g,new T.TubeGeometry(curl,18,.019,7,false),edging,0,0,0);
+    }
+    finial(-cap+.125,yTop+.074,verge+.026,.93,1);
+    finial(cap-.125,yTop+.074,verge+.026,.93,-1);
+    // The smaller overhang is hidden in the print. End it with a plain rolled ridge tile.
+    line(side,roofEdge,[crown,rise+.058,lip-.068],[crown,rise+.058,lip+.135],.126);
+    arch(side,metal,crown,rise+.058,lip+.14,.098,.098,.013,0,PI*2,16);
     const right=group(root,half,0,-d/2,PI/2);
     polygon(right,darkBrick,[[-6.2,yE-.04],[6.2,yE-.04],[0,yR]],-.113,.115);
     for(const j of [-1,0,1])sash(right,j*3.08,5.872,0,1.17,1.72,3,4,timber,{sill:false});
@@ -5423,7 +5512,9 @@ function destination(){
  if(preset==='match'&&n===3){yaw=.23;width=15;height=9;x=19.9;z=-2.5;y=2.4}
  if(preset==='match'&&n===0&&host.closest('.study'))y=5.91;
  if(preset==='road'){x=-20.95;y=3.42;z=-5.05;yaw=-.68;pitch=.645;width=31.6;height=24.5}
- if(preset==='roof'){x=-17.4;y=7.62;z=-4.5;yaw=-.88;pitch=.42;width=23;height=10}
+ if(preset==='roof'){x=-23.97;y=8.67;z=-4.39;yaw=-.745;pitch=-.263;width=11.7;height=5.92}
+ if(preset==='eave'){x=-24.47;y=8.26;z=-2.68;yaw=-1.205;pitch=-.318;width=9.68;height=5.27}
+ if(preset==='oni'){x=-24.03;y=9.995;z=-7.49;yaw=-1.055;pitch=-.248;width=3.2;height=2.12}
  if(preset==='ornament'){x=-12.47;y=7.38;z=.2;yaw=-.14;pitch=.075;width=6.5;height=5.55}
  if(preset==='arcade'){x=-18.3;y=1.74;z=-1.13;yaw=-1.55;pitch=.009;width=7.2;height=4.9}
  if(preset==='pole'){x=-24.17;y=9.26;z=1.35;yaw=-.81;pitch=.16;width=10.8;height=9}
@@ -5444,7 +5535,8 @@ function select(n=-1,v='home',instant=false){
 }
 function draw(){
  if(!dist||!W||!H)return;
- camera.position.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(dist).add(focus);camera.lookAt(focus);camera.updateMatrixWorld();
+ const pitch=Math.max(el,Math.asin(clamp((.36-focus.y)/dist,-.42,0)));
+ camera.position.set(Math.sin(az)*Math.cos(pitch),Math.sin(pitch),Math.cos(az)*Math.cos(pitch)).multiplyScalar(dist).add(focus);camera.lookAt(focus);camera.updateMatrixWorld();
  let changed=false;
  // Fixed camera presets leave the frontage open. On oblique approaches hide a coach entering the near edge of the row.
  coaches.forEach((coach,i)=>{
@@ -5479,7 +5571,7 @@ function pan(dx,dy){
  let step=dist*.595/H;focus.addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,0),-dx*step);focus.addScaledVector(new V().setFromMatrixColumn(camera.matrixWorld,1),dy*step);
  focus.x=clamp(focus.x,-31,31);focus.y=clamp(focus.y,.48,12);focus.z=clamp(focus.z,-16,13)
 }
-function spin(dx,dy){az-=dx*.006;el=clamp(el+dy*.005,.008,1.554)}
+function spin(dx,dy){az-=dx*.006;el=clamp(el+dy*.005,Math.min(.008,Math.asin(clamp((.4-focus.y)/dist,-.37,0))),1.554)}
 function pair(){const [a,b]=Array.from(pointers.values());return [Math.hypot(a.x-b.x,a.y-b.y),(a.x+b.x)*.5,(a.y+b.y)*.5]}
 let many=false;
 canvas.oncontextmenu=e=>e.preventDefault();
@@ -5611,7 +5703,9 @@ const data=[
 ];
 const details={
  road:['黑金通與驛前廣場','沿電線桿旁的亭仔腳轉彎，便是黑金通（今中山路）。大山牆朝街道，小山牆面向廣場。路幅與鋪面為示意。'],
- roof:['兩個方向的山牆','側面的大山牆以直條分割，朝廣場的小山牆則跨出長向瓦坡，兩個方向各有一張可辨認的門面。'],
+ roof:['山牆頂端的一段平線','從黑金通望去，兩道斜邊在上方平收。比較上緣與下方橫帶，兩者沿同一方向延伸。上方瓦面如何銜接主脊，仍屬推演。'],
+ eave:['斜簷向街道挑出','從電線桿左側往下看。第二道淺色斜邊伸到山牆前方，簷腳加寬，下方留有陰影。模型依此推估出簷深度與簷底構造。'],
+ oni:['脊端上翹的鬼瓦','放大平收段左端，能看見一道向內彎的深色輪廓。模型據此塑出鬼瓦的外形，紋樣、尺寸與被電桿遮住的另一端都還有待查證。'],
  ornament:['小山牆下的半圓捲紋','循著右側窗楣往上看。半圓框內左右各有一道內捲紋，模型以凸線表現，原件材料與厚度仍待查證。'],
  arcade:['沿著亭仔腳轉彎','二樓外牆延伸到柱列上方，店面退到柱子後面。沿廊望去，可以想像行人如何在日曬或雨中通過街角。'],
  pole:['街角的多層橫擔','從斜撐往上看，成排的小點是架線用的礙子。照片可辨多層橫擔，線路用途與接線方向仍待查證。']
@@ -5643,7 +5737,7 @@ function wallState(){
  id('studyText').textContent=mono?'現在將照片與模型一起轉成灰階。試換色票，看看哪些牆色在黑白畫面裡看起來很接近。':tip;
 }
 function address(){
- const path=tab==='colors'?'colors'+(finish===finishes[0]&&!mono?'':'-'+finish[0]+(mono?'-bw':'')):tab==='street'?(view==='road'?'road':current===0?'tokai':''):tab==='photos'&&current===0?'photos-tokai':tab;
+ const path=tab==='colors'?'colors'+(finish===finishes[0]&&!mono?'':'-'+finish[0]+(mono?'-bw':'')):tab==='street'?(view==='road'?'road':current===0?'tokai':''):tab==='photos'&&current===0?(cropArea()?view:'photos-tokai'):tab;
  const next=location.pathname+location.search+(path?'#'+path:'');
  if(location.hash!==(path?'#'+path:''))try{history.replaceState(null,'',next)}catch{}
 }
@@ -5657,21 +5751,40 @@ all('[data-why]').forEach(b=>b.onclick=()=>openNotes('colorHistory'));
 id('inspectPhoto').onclick=()=>{mark=true;show(id('regions'),true);id('marks').setAttribute('aria-pressed','true');id('marks').querySelector('span').textContent='隱藏判讀框';mode('photos',0)};
 id('applyWall').onclick=()=>{if(document.body.classList.contains('focus'))toggleFocus();mode('street',-1)};
 id('tryWall').onclick=()=>mode('colors');
+id('seeRoof').onclick=()=>mode('photos',0,'roof');
+// 直接在既有圖版上取景，保留全圖以便核對。
+const crops={
+ roof:[294,267,676,506,'黑金通側山牆','上緣與下方淺色橫帶平行。電線桿遮住右半，屋頂背面的接法為推估。'],
+ eave:[432,370,504,378,'向外挑出的斜簷','在電線桿的左邊找第二道斜線，留意簷腳加寬處與簷底陰影。'],
+ oni:[439,338,243,182,'平收段左端的鬼瓦','深色瓦件的頂端略微內彎，照片無法分辨瓦面紋樣。']
+};
+function cropArea(){return tab==='photos'&&current===0&&Object.hasOwn(crops,view)?crops[view]:null}
 const plates=[
  ['《東臺灣展望》｜東海本社','1933 年出版。點選框線，對照側山牆、正面紋飾、轉角柱廊和電線桿。',[[18,30,15.5,19,'山牆','roof'],[71,38,16.5,17,'捲紋','ornament'],[17,66,68,24,'亭仔腳','arcade'],[29,17,13,23,'線桿','pole']]],
  ['片山寫真館｜花蓮港停車場前自動車發著場','拍攝年份待考。第 04 框只圈出推定的斜屋頂，右端另有一座大樓。',[[10.5,30.4,33.4,37.5,'02 運輸組',1],[44.6,32,26.4,31.5,'03 朝日組',2],[71.35,45,7,9.4,'04 ?',3]]]
 ];
 function photoSize(){
- const box=id('photobox'),p=box.parentElement,r=plate?2048/1424:2048/1492,w=Math.min(p.clientWidth,p.clientHeight*r);
+ const box=id('photobox'),p=box.parentElement,area=cropArea(),r=area?area[2]/area[3]:plate?2048/1424:2048/1492,w=Math.min(p.clientWidth,p.clientHeight*r);
  box.style.width=w+'px';box.style.height=w/r+'px';
 }
 new ResizeObserver(photoSize).observe(id('photobox').parentElement);
 function paintPhoto(){
  const [title,note,rects]=plates[plate];id('phName').textContent=title;id('phNote').textContent=note;id('plateNo').textContent='圖版　0'+(plate+1);
+ const area=cropArea(),image=id('pl0');
+ id('photobox').classList.toggle('detail',!!area);
+ show(id('marks'),!area);
+ image.removeAttribute('style');
+ if(area){
+  const [x,y,w,h,subject,note]=area;
+  Object.assign(image.style,{width:2048/w*100+'%',height:1492/h*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'});
+  id('phName').textContent='《東臺灣展望》｜'+subject;
+  id('phNote').textContent=note;
+  id('plateNo').textContent='圖版 01　局部';
+ }
  show(id('pl0'),!plate);show(id('pl1'),!!plate);
  all('[data-img]').forEach((b,i)=>b.classList.toggle('on',i===plate));
  id('regions').innerHTML=rects.map(([x,y,w,h,name,k],i)=>'<button data-reg="'+i+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" class="'+((plate?current:view)===k?'active':'')+'"><span>'+name+'</span></button>').join('');
- all('[data-reg]').forEach((b,i)=>b.onclick=()=>{let k=rects[i][5];select(plate?k:0,plate?'match':k)});
+ all('[data-reg]').forEach((b,i)=>b.onclick=()=>{let k=rects[i][5];select(plate?k:0,plate?'match':k);address()});
  photoSize();
 }
 function refresh(){
@@ -5680,6 +5793,10 @@ function refresh(){
  id('see').firstChild.nodeValue=current===0?'東海建築專題':tab==='photos'?'閱讀考證筆記':'查看老照片';
  all('[data-go]').forEach(b=>{b.classList.toggle('selected',+b.dataset.go===current);b.setAttribute('aria-pressed',+b.dataset.go===current)});
  show(id('tryWall'),current===0&&tab!=='colors');
+ show(id('seeRoof'),current===0&&tab==='street');
+ const inRoof=tab==='photos'&&current===0;
+ show(id('gableAngles'),inRoof);
+ show(id('angles'),!inRoof);
  show(document.querySelector('[data-camera="road"]'),tab==='street');
  all('[data-camera]').forEach(b=>{b.classList.toggle('on',view===b.dataset.camera);b.setAttribute('aria-pressed',view===b.dataset.camera);if(b.dataset.camera==='match')show(b,tab==='photos'||tab==='colors')});
  if(tab==='photos'||tab==='colors')paintPhoto();
@@ -5749,6 +5866,7 @@ all('[data-scan]').forEach(b=>b.src=id('pl'+b.dataset.scan).src);
 function route(){
  const hash=location.hash;
  if(hash==='#tokai')mode('street',0,'home');
+ else if(Object.hasOwn(crops,hash.slice(1)))mode('photos',0,hash.slice(1));
  else if(hash==='#road')mode('street',0,'road');
  else if(hash==='#architecture')openNotes('tokai');
  else if(hash==='#map')mode('map');
