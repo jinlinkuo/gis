@@ -4458,7 +4458,7 @@ window.initSurvey=function(){
  <div class="svnums">23.978246° N　121.608614° E</div>
  <p class="sub"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=23.97824633298421,121.60861441949822">查看現址</a>　<a target="_blank" rel="noopener" href="https://www.post.gov.tw/post/internet/I_location/post.jsp?ID=1302&amp;prsb_no=009119-1">中華郵政現址資料</a>所列花蓮中山路郵局位於中山路 188 號，定位約相距 10 公尺。兩者均無法精確指認舊門址。</p>
  <p class="sub">底圖連線讀取中央研究院人社中心 GIS 專題中心「花蓮百年歷史地圖」的《砂婆礑溪平面圖》（1931D）、美軍舊市區航拍（1945D）及《花蓮港街職業明細圖》（1931C）。平面圖與航照依影像特徵比對各自的判讀框，再用六處路口作局部套合。調整只影響本頁，不更動原始圖資。</p>
- <p class="sub">判讀線依研究者提供的圖面重繪。關閉歷史底圖或無法取得圖磚時，顯示簡化的街廓與判讀線。「別版重繪」取自另一張職業明細圖，與 1931 年版分開呈現。</p>
+ <p class="sub">判讀線依研究者提供的圖面重繪。關閉歷史底圖或無法取得圖磚時，顯示簡化的街廓與判讀線。「別版重繪」依齊藤昭二《1941–1945 年職業明細圖》（平成 9 年 8 月 15 日繪製）節錄，與中研院收錄的 1931 年版分開呈現。</p>
  <p class="sub"><a target="_blank" rel="noopener" href="https://tcmb.culture.tw/zh-tw/detail?id=506333&amp;indexCode=Culture_Object">街名對照</a>參考國家文化記憶庫〈黑金通〉。匯出的 GeoJSON 使用 WGS84 經緯度，含輪廓、屋緣、推定點、控制點與調整量，供教學研究。</p>
  </details>
  <p class="sub">拖曳平移，滾輪或雙指縮放。點選圖面地標或名稱可查看判讀依據。</p>
@@ -4469,7 +4469,7 @@ window.initSurvey=function(){
  '1931 年《砂婆礑溪平面圖》在街角標出「〒」。從截角循牆線往東北看，臨街輪廓一路延伸。圖上看不到室內隔間或單位分界。',
  '1945 年美軍舊市區航照沿街可見屋頂明暗變化。虛線只畫出較可辨識的片段，院內的亮斑或投影不足以直接認定為塔基。',
  '中研院收錄的 1931 年《花蓮港街職業明細圖》，在郵便局與技術官駐在所之間另列「電話交換室」。切換「別版重繪」，可看見同一街角的另一種記錄。',
- '另一版職業明細圖將郵便局與通信部技術官駐在所列在相鄰兩格，沒有另列電話交換室。圖下有「1930 A.D」字樣，與檔名所列年代不同，年代仍待考。此處依相對位置重繪，未按地理比例套疊。'
+ '齊藤昭二將郵便局與通信部技術官駐在所畫在相鄰兩格，沒有另列電話交換室。此處依兩者的相對位置重繪，未按地理比例套疊。</p><p class="sub"><b>圖源　《1941–1945 年職業明細圖》</b><br>齊藤昭二繪製，平成 9 年（1997 年）8 月 15 日。圖名所列為描繪年代。'
  ];
  const readings=[
  '門廳朝向兩街交會處。入口採用老照片可見的三折面，地圖只畫出簡化截角。',
@@ -4775,7 +4775,7 @@ window.initSurvey=function(){
    words.forEach((s,j)=>text(s,273,y+34+31*j,'bold 20px '+serif,ink));
    hits.push({x:x0+scale*213,y:y0+scale*y,w:scale*121,h:scale*130,i});
   }
-  text('街廓節錄重繪　·　無比例尺',177,332,'14px '+serif,'#685942');c.restore()
+  text('1941–1945 年職業明細圖　·　局部重繪',177,323,'bold 13px '+serif,dark);text('齊藤昭二繪製　·　1997 年 8 月 15 日　·　無比例尺',177,342,'11px '+serif,'#685942');c.restore()
  }
  function draw(){
   if(!width||!height)return;
@@ -5076,7 +5076,7 @@ function initStory(){
  <div class="event"><b>1942</b><div>臺灣遞信協會資料第 30 頁列出花蓮港電信電話技術官駐在所人員。名單能確認編制，沒有交代他們在哪一間辦公。</div></div>
  <div class="event"><b>1944</b><div>美國海軍手冊記載，花蓮港無線電臺設於郵局內。船舶靠近舊錨地時，可以市街西北側的無線電塔辨認方位。</div></div>
  <article><div><figure><img id="doorpic" src="${pics[2]}" alt="東臺灣展望所見花蓮港郵便局與行人"><figcaption>${streetCredit}</figcaption></figure></div><div><h3>兩個單位，共用一棟廳舍嗎？</h3>
- <p>1931 年《花蓮港街職業明細圖》在郵便局和技術官駐在所之間，另列一格「電話交換室」。齊藤昭二的街圖則把「通信部技術官駐在所」和郵便局畫成相鄰兩格。兩圖的分格有別，還無法據此判定交換室何時設置或搬遷。</p>
+ <p>1931 年《花蓮港街職業明細圖》在郵便局和技術官駐在所之間，另列一格「電話交換室」。齊藤昭二在 1997 年繪製的《1941–1945 年職業明細圖》則把「通信部技術官駐在所」和郵便局畫成相鄰兩格。兩圖的分格有別，還無法據此判定交換室何時設置或搬遷。</p>
  <p>1931 年《砂婆礑溪平面圖》畫出連續的外牆線，明信片也可見側翼接著轉角主體。1945 年航照還看得見部分屋緣。模型據此將駐在所安排在筑紫橋通側翼，保留相連的外觀。街圖上的分格無法確定室內隔牆位置，也不足以證明兩處同時完工。</p>
  <a class="btn" href="#map">比對街廓輪廓</a> <button class="btn" onclick="visit(2)">查看推定側翼</button></div></article>
  <hr><h3>查閱史料</h3>
@@ -5091,7 +5091,7 @@ function initStory(){
  <li>${link('org','《電務年鑑》昭和十五年度版，頁 592')}。${link('staff','臺灣遞信協會，1942 年 1 月，頁 30')}。花蓮港條目中的「電信」「電話」採並排小字。</li>
  <li>U.S. Navy, <i>Civil Affairs Handbook: Taiwan (Formosa), Karenko and Taito Provinces</i>, OPNAV 13-24 (1944). ${link('navy','頁 45，JFF','#:~:text=The%20Karenko%20station')}　${link('navy','頁 65，海上地標','#:~:text=As%20one%20approaches%20the%20old%20anchorage')}</li>
  <li>底圖由中研院人社中心地理資訊科學研究專題中心提供，介接<a href="https://gis.sinica.edu.tw/hualien/" target="_blank" rel="noopener">《花蓮百年歷史地圖》WMTS 服務 ↗</a>，含 1931 年《砂婆礑溪平面圖》《花蓮港街職業明細圖》及 1945 年美軍舊市區航拍。地標、描線與局部對位為本次判讀成果。</li>
- <li>研究另參照 1930 年代日本海軍航空隊斜空照與齊藤昭二街圖局部。${link('memory','街圖版本參考')}。附圓圈標示的空照全景另取自國家文化記憶庫。</li>
+ <li>齊藤昭二繪製，《1941–1945 年職業明細圖》，平成 9 年（1997 年）8 月 15 日。地圖套疊頁「別版重繪」節錄郵便局所在街廓。研究者提供的局部圖下另有「1930 A.D」字樣，該註記的意義仍待釐清。${link('memory','街圖版本參考')}。</li><li>電塔估高參照 1930 年代日本海軍航空隊斜空照。附圓圈標示的空照全景另取自國家文化記憶庫。</li>
  </ol>
  <footer>花蓮歷史空間　／　郭俊麟　·　國立東華大學臺灣文化學系<br>歷史空間研究與 AI 輔助數位重建　·　<a href="https://jinlinkuo.github.io/gis/karenko.html">花蓮港驛</a>　<a href="https://jinlinkuo.github.io/gis/karenko-bank.html">臺灣銀行花蓮港支店</a>　<a href="https://jinlinkuo.github.io/gis/higashi-karenko.html">東花蓮港驛</a></footer>
  </div>`;
