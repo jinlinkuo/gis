@@ -4661,7 +4661,7 @@ window.initSurvey=function(){
     road([[-200,i],[240,i]],'#40615d38',.85,[1,3]);
    }
   }
-  if(S>=2.2&&(!live||q('labels').checked)){
+  if(S>=(q('labels').checked&&!fitAll?3.55:2.2)&&(!live||q('labels').checked)){
    let fs=lim(S*2,10,compact?13:16),roadFont='600 '+fs+'px '+serif;
    let st1=S<4.8?'筑紫橋通':'筑 紫 橋 通   ·   今中正路',st2=S<4.8?'黑金通':'黑 金 通   ·   今中山路';
    text(st1,...project([36,-3]),roadFont,'#756c57',R,2.5);
@@ -4711,7 +4711,7 @@ window.initSurvey=function(){
    }
   }
   if(q('labels').checked&&!fitAll){
-   const mobile=compact||height<420,fs=mobile?12:15;
+   const mobile=compact||height<420||S<4,fs=mobile?12:15,placed=[],pins=sites.map(project);
    for(let i of [2,1,0]){
     const [x,y]=project(sites[i]);
     if(x<0||x>width||y<0||y>height)continue;
@@ -4721,8 +4721,24 @@ window.initSurvey=function(){
     if(i===2){dx=w/2+lim(7*S,13,48);dy=north?26:-8}
     if(north&&i===0)dx=w*.66;
     if(north&&i===1){dx=16;dy=-46}
-    let u=lim(x+dx,8+w/2,width-9-w/2),v=lim(y+dy,mobile?69:80,height-42);
-    if(v>height-145&&u+w/2>width-65)u=width-67-w/2;
+    // As the street block shrinks, fan labels away from its centre. Preserve
+    // their map anchors and avoid all pins as well as already placed labels.
+    if(S<4){
+     dx=[-w/2-17,w/2+17,north?-w/2-15:0][i];
+     dy=[7,-18,-h/2-18][i]
+    }
+    function candidate(a,b){
+     const v=lim(b,mobile?69:80,height-60);
+     return [lim(a,8+w/2,width-(v>height-145?67:9)-w/2),v]
+    }
+    const free=([a,b])=>placed.every(([p,r,l])=>Math.abs(p-a)>(w+l)/2+5||Math.abs(r-b)>h+5);
+    const clear=([a,b])=>pins.every(([p,r],j)=>Math.abs(p-a)>w/2+(!mobile&&!j?15:9)||Math.abs(r-b)>h/2+(!mobile&&!j?15:9));
+    const options=[candidate(x+dx,y+dy)];
+    for(let oy of [-h-6,0,h+6,-2*h-12,2*h+12]){
+     for(let ox of [0,-w/2-17,w/2+17])options.push(candidate(x+ox,y+oy))
+    }
+    const [u,v]=options.find(p=>free(p)&&clear(p))||options.find(free)||options[0];
+    placed.push([u,v,w]);
     let active=selected===i,ink=active?dark:'#39625a';
     stroke([[x,y],[u,v]],ink,1.15);
     circle(x,y,i===0&&!mobile?12:active?7:5.5,active?red:ink,'#fffcf0',2);
