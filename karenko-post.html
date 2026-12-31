@@ -4263,7 +4263,7 @@ const presets=[
 ];
 
 // Survey uses chart coordinates (X, Y) in metres. Pixel measurements refer to
-// the two north-up source frames, before rotation for display. No raster layer.
+// the two north-up source frames, before rotation for display. Live WMTS tiles are registered independently.
 ;(function(){
 'use strict';
 const sin=Math.sin,cos=Math.cos,rad=Math.PI/180,theta=35*rad, px=1.8, anchor=[12.305,9.805], ll=[121.60861441949822,23.97824633298421];
@@ -4312,6 +4312,36 @@ const air=[
  [[52,25],[52.5,31],[65,31.8]]
 ];
 
+// Hualien WMTS, GoogleMapsCompatible. At the indicated reference zoom,
+// [u,v] in a north-up survey frame -> [a*u+b*v+tx,c*u+d*v+ty] in global pixels.
+// The image match is separate from the six junctions used for change detection.
+// No screenshots, marked images, or copies of the service tiles are embedded.
+const wmtsURL='https://gis.sinica.edu.tw/hualien/file-exists.php?img=Hualien_';
+const layers=[
+ {id:'1931D',name:'1931 平面圖',z:17,m:[.52002484,.00181758,28111729.4222,-.00246835,.52098097,14473871.0762]},
+ {id:'1945D',name:'1945 航照',z:19,m:[2.07791856,.00002,112446906.9885,0,2.079732,57895468.6044]},
+ {id:'1931C',name:'1931 職業明細圖',z:19}
+];
+// The directory is diagrammatic. Use its own reading orientation and native
+// pixel units, never the building survey transform or its geographic scale.
+const pageAngle=-57*rad;
+function readPage(x,y){
+ x-=439247*256+650;y-=226155*256+370;
+ return [76+cos(pageAngle)*x-sin(pageAngle)*y,-30-sin(pageAngle)*x-cos(pageAngle)*y]
+}
+const directory=[
+ {name:'郵便局',poly:[[562,505],[887,500],[897,801],[565,804]]},
+ {name:'電話交換室',poly:[[561,363],[881,358],[887,500],[562,505]]},
+ {name:'技術官駐在所',poly:[[557,56],[874,57],[881,358],[561,363]]}
+].map(r=>({...r,poly:r.poly.map(([x,y])=>[(x-578)/2,(430-y)/2])}));
+function tileLocal(layer,X,Y){
+ if(!layer.m)return readPage(X,Y);
+ const [a,b,t,c,d,u]=layer.m,k=a*d-b*c;
+ X-=t;Y-=u;
+ const i=(X*d-Y*b)/k,j=(Y*a-X*c)/k;
+ return layer===layers[1]?offset(fit(i,j)):local(i,j)
+}
+
 function geoJSON(){
  const features=[];
  function add(type,pts,name,source,note,other={}){
@@ -4332,7 +4362,15 @@ function geoJSON(){
  controls.forEach((g,i)=>{
   for(let j=0;j<2;j++)add('Point',j?offset(g.photo):g.plan,'路口 '+g.id,j?'1945':'1931','路口中心目估。殘差只反映兩圖內符合度',{src_x:points[i][1+j*2],src_y:points[i][2+j*2],res_m:+residual(g).toFixed(2)});
  });
- return {type:'FeatureCollection',name:'Karenko_Post_Survey',description:'WGS84。以研究者提供定位點暫繫模型入口，局部 X 軸方位角約 55°。歷史圖資重繪，僅供教學與研究。',registration:{rmse_m:+error().toFixed(3),a:aa,b:ab,tx:K,ty:L,units:'px',extra_X_m:delta[0],extra_Y_m:delta[1],extra_deg_ccw:delta[2],pivot_local_m:cc},features};
+ return {type:'FeatureCollection',name:'Karenko_Post_Survey',description:'WGS84。以研究者提供定位點暫繫模型入口，局部 X 軸方位角約 55°。歷史圖資重繪，僅供教學與研究。',registration:{rmse_m:+error().toFixed(3),a:aa,b:ab,tx:K,ty:L,units:'px',extra_X_m:delta[0],extra_Y_m:delta[1],extra_deg_ccw:delta[2],pivot_local_m:cc,
+ wmts:{
+  attribution:'中央研究院人社中心 GIS 專題中心・花蓮百年歷史地圖',
+  source:'https://gis.sinica.edu.tw/hualien/wmts',
+  tileMatrixSet:'GoogleMapsCompatible',
+  note:'局部比對用。依原始判讀框左上角起算的像素 [u,v]，轉至對應圖層在 z 級的全球像素 [X,Y]。圖磚每邊 256 像素。顯示時反算至判讀框，再對 1945 年圖套用六點配準及手動微調。未更動來源圖資。',
+  matrix:'m = [a,b,tx,c,d,ty], X = a*u + b*v + tx, Y = c*u + d*v + ty',
+  layers:layers.slice(0,2).map(({id,z,m,name})=>({id:'Hualien_'+id,name,z,m}))
+ }},features};
 }
 window.getSurveyGeoJSON=geoJSON;
 window.downloadSurvey=function(){save(new Blob([JSON.stringify(geoJSON(),null,2)],{type:'application/geo+json'}),'Karenko_Post_Survey.geojson')};
@@ -4349,7 +4387,25 @@ window.initSurvey=function(){
  #map .svzoom button+button{border-top:1px solid var(--line)}
  #map .svzoom svg{width:19px;height:19px}#map .svbtns{display:flex;gap:7px;flex-wrap:wrap}
  #map .svbtns .btn{padding:6px 10px;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
- #map .svgrid{display:flex;gap:13px;flex-wrap:wrap;font-size:14px;margin:9px 0}
+ #map .svgrid{display:flex;gap:5px 13px;flex-wrap:wrap;font-size:13px;margin:9px 0}
+ #map .svtoggle{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+ #map .svgrid label{white-space:nowrap}
+ #map .svsource{position:absolute;z-index:2;right:76px;bottom:11px;background:#fffdf4f2;color:#284640;border-radius:4px;box-shadow:0 1px 6px #183b3a22;font:12px/1.5 "Noto Sans TC",sans-serif;display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 10px;align-items:center;max-width:calc(100% - 240px)}
+ #map .svsource a{text-underline-offset:2px;color:#3e5c54}
+ #map .svsource.warn output,#map #svretry{color:#963b28;font-weight:600}
+ #map #svretry{text-decoration:underline}
+ #map .svsource output{font-weight:600}
+ #map .svsource .svshort{display:none}
+ #map #svunits button{white-space:nowrap}
+ #map .svdirectory{color:#4d615c;font-size:13px}
+ #map .svsource.compact{bottom:9px;right:55px;display:grid;gap:1px;line-height:1.3;text-align:right;max-width:calc(100% - 164px);font-size:11px;padding:5px 7px}
+ #map .svsource.compact .svlong{display:none}
+ #map .svsource.compact .svshort{display:inline}
+ #map .svsource.compact.warn{bottom:7px}
+ #map .svsource.compact #svretry{justify-content:end}
+ #map .svsource.compact.warn a{display:none}
+ #map .svmodes{padding-right:6px}
+ @media(max-width:460px){#map .arttools.svmodes{top:10px;left:10px;gap:3px;padding:0}#map .svmodes button{font-size:11px!important;padding:5px 6px!important;min-height:32px!important}}
  #map .svgrid label{cursor:pointer;display:inline-flex;align-items:center;gap:5px}
  #map input[type=checkbox]{width:16px;height:16px;margin:0}
  #map .key{grid-template-columns:auto auto;gap:5px 9px}#map .key i{width:19px}
@@ -4363,24 +4419,29 @@ window.initSurvey=function(){
  @media(max-width:580px){#map .svNorth{right:10px;top:9px;width:38px;height:38px}#map .svNorth svg{width:34px;height:34px}#map .svzoom{bottom:11px;right:11px}#map .svzoom button{width:32px;min-height:32px;font-size:19px}#map .arttools button{padding:6px 8px;font-size:12px;min-height:35px}#map .arttools{max-width:calc(100% - 58px)}}
  </style><div class="split">
  <div class="art">
- <canvas id="carto" tabindex="0" aria-label="郵便局街廓重繪圖。方向鍵平移、加減鍵縮放、Home 復位。可由說明欄選取設施。"></canvas>
- <div class="arttools svmodes" id="svmodes" aria-label="比較史料">${['套疊','1931','1945','職業明細圖'].map((s,i)=>'<button data-mode="'+i+'">'+s+'</button>').join('')}</div>
+ <canvas id="carto" tabindex="0" aria-label="花蓮百年歷史地圖與郵便局街廓判讀。方向鍵平移、加減鍵縮放、Home 復位。可由說明欄選取設施。"></canvas>
+ <div class="arttools svmodes" id="svmodes" aria-label="比較史料">${['套疊','1931','1945','職業明細圖','別版重繪'].map((s,i)=>'<button data-mode="'+i+'">'+s+'</button>').join('')}</div>
+ <div class="svsource" id="svsource"><output id="svstate" aria-live="polite"></output><a id="svcredit" href="https://gis.sinica.edu.tw/hualien/" target="_blank" rel="noopener" aria-label="中央研究院 GIS 專題中心・花蓮百年歷史地圖"><span class="svlong">中研院 GIS 專題中心・花蓮百年歷史地圖</span><span class="svshort">中研院・花蓮百年歷史地圖</span></a><button id="svretry" hidden>重試</button></div>
  <button class="svNorth" id="svnorth" title="切換正北朝上與街道朝上" aria-label="切換正北朝上與街道朝上"><svg viewBox="0 0 44 44"><text x="22" y="11" text-anchor="middle" font-family="Georgia" font-size="12" font-weight="bold" fill="#183b3a">N</text><path d="M22 13L13 35L22 30Z" fill="#ac4932"/><path d="M22 13L31 35L22 30Z" fill="#183b3a"/></svg></button>
  <div class="svzoom" id="svzoom"><button id="svplus" aria-label="放大" title="放大">+</button><button id="svminus" aria-label="縮小" title="縮小">−</button><button id="svhome" aria-label="回到街廓" title="回到街廓"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3.7"/></svg></button></div>
  </div>
  <aside class="notes">
  <div class="eyebrow"><i></i>花蓮港街 &nbsp; / &nbsp; 圖資判讀</div>
- <h2>一棟，還是兩棟？</h2>
+ <h2 id="svheading">一棟，還是兩棟？</h2>
  <div id="svdesc"></div>
  <div id="svworking"><div class="key"><span><i style="color:#14645e"></i>1931 建物輪廓</span><span><i style="color:#a24730;border-top-style:dashed"></i>1945 屋緣線索</span></div>
- <label id="svfade" class="range">航照描線<input id="svalpha" aria-label="航照描線不透明度" type="range" min="0" max="100" value="88"><output id="svpct">88%</output></label>
- <div class="svgrid"><label><input type="checkbox" id="svlabels" checked>地標</label><label><input type="checkbox" id="svcontrol">六處路口</label><label><input type="checkbox" id="svgrid">10 m 網格</label></div></div>
+ <label id="svfade" class="range"><span id="svblend">航照比例</span><input id="svalpha" aria-label="1945 航照套疊比例" type="range" min="0" max="100" value="45"><output id="svpct">45%</output></label>
+ <div class="svgrid svtoggle"><label><input type="checkbox" id="svwmts" checked>歷史底圖</label><label><input type="checkbox" id="svtrace" checked>判讀線</label><label><input type="checkbox" id="svlabels" checked>地標</label></div>
+ <div class="svgrid"><label><input type="checkbox" id="svcontrol">六處路口</label><label><input type="checkbox" id="svgrid">10 m 網格</label></div></div>
+ <div id="svdirectory" hidden><div class="selectrow" id="svunits"><button data-unit="0">郵便局</button><button data-unit="1">電話交換室</button><button data-unit="2">駐在所</button></div>
+ <div class="svgrid"><label><input type="checkbox" id="svhighlight" checked>標出選取的單位</label></div>
+ <p class="sub">為便於閱讀，圖面依文字方向旋轉。按指北針可切換方向。本圖可比較各單位排列，不能用來量測建築尺寸。</p></div>
  <div class="selectrow" id="svsites">${['郵便局','駐在所','電塔'].map((s,i)=>'<button data-point="'+i+'">'+s+'</button>').join('')}</div>
  <p id="svsite" aria-live="polite" class="sub"></p>
- <div class="svbtns"><button class="btn" id="svvisit">進入 3D</button><button class="btn" id="svdl">下載 GeoJSON ↓</button></div>
+ <div class="svbtns" id="svactions"><button class="btn" id="svvisit">進入 3D</button><button class="btn" id="svdl">下載 GeoJSON ↓</button></div>
  <hr>
- <details id="svcal"><summary>調整航照對位</summary>
- <p class="sub">沿街軸微調 1945 年描線。X 正向為東北，Y 正向為西北。角度繞街廓內的參考點逆時針旋轉。匯出時會保留調整值。</p>
+ <div id="svsurvey"><details id="svcal"><summary>調整航照對位</summary>
+ <p class="sub">沿街軸同步微調 1945 年航照與判讀線。X 正向為東北，Y 正向為西北。角度繞街廓內的參考點逆時針旋轉。匯出時會保留調整值。</p>
  ${['X 位移','Y 位移','旋轉'].map((s,i)=>'<label class="range">'+s+'<input type="range" aria-label="'+s+'" id="svr'+i+'" min="'+(i===2?-5:-10)+'" max="'+(i===2?5:10)+'" step="0.1" value="0"><output id="svo'+i+'"></output></label>').join('')}
  <div class="svsuccess" id="sverr"></div>
  <div class="svbtns"><button id="svzero" class="btn">恢復配準結果</button><button id="svall" class="btn">查看六處路口</button></div>
@@ -4390,30 +4451,36 @@ window.initSurvey=function(){
  <table class="svtable"><thead><tr><th>路口</th><th>1931（px）</th><th>1945（px）</th><th>殘差（m）</th></tr></thead><tbody id="svtab"></tbody></table>
  <p class="sub">初始均方根誤差約 0.7 公尺，僅說明六個路口的內部吻合程度。判讀中心、圖幅變形與高物投影仍會影響建物位置，不能用來確認塔腳或地界。</p>
  </details>
+ </div>
+ <p class="sub"><a href="https://gis.sinica.edu.tw/hualien/" target="_blank" rel="noopener">中研院「花蓮百年歷史地圖」</a>　<a href="https://gis.sinica.edu.tw/hualien/wmts" target="_blank" rel="noopener">WMTS 圖磚</a></p>
  <details><summary>定位、資料來源與使用限制</summary>
  <p class="sub">將研究者提供的位置暫作模型入口參考點，地圖重繪以街道方向為準，X 軸方位角約 55°。可切換指北針，讓正北朝上。</p>
  <div class="svnums">23.978246° N　121.608614° E</div>
  <p class="sub"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=23.97824633298421,121.60861441949822">查看現址</a>　<a target="_blank" rel="noopener" href="https://www.post.gov.tw/post/internet/I_location/post.jsp?ID=1302&amp;prsb_no=009119-1">中華郵政現址資料</a>所列花蓮中山路郵局位於中山路 188 號，定位約相距 10 公尺。兩者均無法精確指認舊門址。</p>
- <p class="sub">依研究者提供的 1931 年地圖、1945 年美軍航照及職業明細圖重新描繪。周邊街廓經簡化，僅呈現部分建物。<a target="_blank" rel="noopener" href="https://tcmb.culture.tw/zh-tw/detail?id=506333&amp;indexCode=Culture_Object">街名對照</a>參考國家文化記憶庫〈黑金通〉。匯出的 GeoJSON 使用 WGS84 經緯度，含輪廓、屋緣、推定點、控制點與調整量，供教學研究。</p>
+ <p class="sub">底圖連線讀取中央研究院人社中心 GIS 專題中心「花蓮百年歷史地圖」的《砂婆礑溪平面圖》（1931D）、美軍舊市區航拍（1945D）及《花蓮港街職業明細圖》（1931C）。平面圖與航照依影像特徵比對各自的判讀框，再用六處路口作局部套合。調整只影響本頁，不更動原始圖資。</p>
+ <p class="sub">判讀線依研究者提供的圖面重繪。關閉歷史底圖或無法取得圖磚時，顯示簡化的街廓與判讀線。「別版重繪」取自另一張職業明細圖，與 1931 年版分開呈現。</p>
+ <p class="sub"><a target="_blank" rel="noopener" href="https://tcmb.culture.tw/zh-tw/detail?id=506333&amp;indexCode=Culture_Object">街名對照</a>參考國家文化記憶庫〈黑金通〉。匯出的 GeoJSON 使用 WGS84 經緯度，含輪廓、屋緣、推定點、控制點與調整量，供教學研究。</p>
  </details>
- <p class="sub">拖曳移動圖面，滾輪或雙指縮放。點選地標可查看判讀依據。</p>
+ <p class="sub">拖曳平移，滾輪或雙指縮放。點選圖面地標或名稱可查看判讀依據。</p>
  </aside></div>`;
  const canvas=el.querySelector('#carto'),c=canvas.getContext('2d'),teal='#155c56',red='#a6432d',dark='#1a3d39',paper='#f7f4e8';
  const stories=[
  '1931 年地圖畫出沿街相接的建物，1945 年航照也能辨認街角與兩翼的局部屋緣。兩個單位可能共用廳舍，但無法據此認定同時完工。',
- '從「〒」所在的截角循牆線往東北看，臨街輪廓一路延伸。圖上看不到室內隔間，也沒有清楚標出兩個單位的分界。',
- '沿街的亮暗變化留下局部屋緣。虛線只畫出較可辨識的片段，院內的亮斑或投影不足以直接認定為塔基。',
- '原圖將郵便局與通信部技術官駐在所列在相鄰兩格。這裡按原圖相對位置重繪，不按地理比例套疊。圖下另有「1930 A.D」字樣，與檔名所列的 1941 至 1945 年不同，成圖及所記年代仍待考。'
+ '1931 年《砂婆礑溪平面圖》在街角標出「〒」。從截角循牆線往東北看，臨街輪廓一路延伸。圖上看不到室內隔間或單位分界。',
+ '1945 年美軍舊市區航照沿街可見屋頂明暗變化。虛線只畫出較可辨識的片段，院內的亮斑或投影不足以直接認定為塔基。',
+ '中研院收錄的 1931 年《花蓮港街職業明細圖》，在郵便局與技術官駐在所之間另列「電話交換室」。切換「別版重繪」，可看見同一街角的另一種記錄。',
+ '另一版職業明細圖將郵便局與通信部技術官駐在所列在相鄰兩格，沒有另列電話交換室。圖下有「1930 A.D」字樣，與檔名所列年代不同，年代仍待考。此處依相對位置重繪，未按地理比例套疊。'
  ];
  const readings=[
  '門廳朝向兩街交會處。入口採用老照片可見的三折面，地圖只畫出簡化截角。',
  '模型將駐在所放在筑紫橋通一翼。套疊圖中的深色區是建模假設，實際分界與獨立出入口仍待考。',
  '1931 年圖上，黑金通側的後院可見三角記號。對讀斜照後，暫把塔心放在入口往西北約 47 公尺處。'
  ];
+ let pageCentre=[0,0],pageZoom=1,pageNorth=false,unit=1;
  let width=0,height=0,S=1,R=0,CX=0,CY=0,centre=[33,31],zoom=1,fitAll=false,north=false,mode=0,selected=0,controlId='',hits=[];
  const lim=(v,a,b)=>Math.max(a,Math.min(b,v));
- function project([x,y]){x-=centre[0];y-=centre[1];return [CX+S*(cos(R)*x+sin(R)*y),CY+S*(sin(R)*x-cos(R)*y)]}
- function move(x,y){centre[0]-=(cos(R)*x+sin(R)*y)/S;centre[1]-=(sin(R)*x-cos(R)*y)/S}
+ function project([x,y]){const o=mode===3?pageCentre:centre;x-=o[0];y-=o[1];return [CX+S*(cos(R)*x+sin(R)*y),CY+S*(sin(R)*x-cos(R)*y)]}
+ function move(x,y){const o=mode===3?pageCentre:centre;o[0]-=(cos(R)*x+sin(R)*y)/S;o[1]-=(sin(R)*x-cos(R)*y)/S}
  function stroke(p,color,w=1,dash=[],fill=null,close=false){
   c.save();c.lineWidth=w;c.setLineDash(dash);c.beginPath();
   for(let [i,[x,y]] of p.entries())i?c.lineTo(x,y):c.moveTo(x,y);
@@ -4431,6 +4498,119 @@ window.initSurvey=function(){
  const tile=document.createElement('canvas');tile.width=tile.height=9;
  const d=tile.getContext('2d');d.strokeStyle='#175e5428';d.lineWidth=.8;d.beginPath();d.moveTo(0,9);d.lineTo(9,0);d.moveTo(-1,1);d.lineTo(1,-1);d.moveTo(8,10);d.lineTo(10,8);d.stroke();
  const hatch=c.createPattern(tile,'repeat');
+ // Load only visible WMTS tiles, caching decoded source images across pans.
+ // Mosaic first: rotated, translucent tiles must not produce dark seams.
+ const tileCache=new Map(),sheets=new Map();
+ let redrawPending=false;
+ function paintSoon(){
+  if(redrawPending||el.hidden)return;
+  redrawPending=true;requestAnimationFrame(()=>{redrawPending=false;draw()})
+ }
+ function loadTile(id,z,x,y){
+  const key=id+'-png-'+z+'-'+x+'-'+y;
+  let item=tileCache.get(key);
+  if(item){tileCache.delete(key);tileCache.set(key,item);return item}
+  const img=new Image();
+  item={key,img,state:0};tileCache.set(key,item);
+  const timer=setTimeout(()=>{if(!item.state){item.state=-1;paintSoon()}},16000);
+  img.onload=img.onerror=()=>{
+   clearTimeout(timer);item.state=img.naturalWidth>=256&&img.naturalHeight>=256?1:-1;
+   paintSoon()
+  };
+  img.referrerPolicy='no-referrer';img.src=wmtsURL+key;
+  if(tileCache.size>128)tileCache.delete(tileCache.keys().next().value);
+  return item
+ }
+ function reloadTiles(){
+  for(let [k,item] of tileCache)if(item.state<0)tileCache.delete(k);
+  draw()
+ }
+ q('retry').onclick=reloadTiles;
+ window.addEventListener('online',()=>{if(!el.hidden)reloadTiles()});
+ function layerFrame(layer){
+  // Local affine mapping of GoogleMapsCompatible pixel coordinates into the
+  // current viewport. Use small tile-relative differences for stable rotation.
+  const n=2**layer.z;
+  const x0=Math.floor((ll[0]+180)/360*n),y0=Math.floor((1-Math.asinh(Math.tan(ll[1]*rad))/Math.PI)/2*n);
+  const at=(i,j)=>project(tileLocal(layer,256*(x0+i),256*(y0+j)));
+  const [x,y]=at(0,0),[ux,uy]=at(1,0),[vx,vy]=at(0,1);
+  const a=ux-x,b=uy-y,k=vx-x,d=vy-y,det=a*d-b*k;
+  if(!Number.isFinite(det)||Math.abs(det)<1e-5)return null;
+  const corners=[[0,0],[width,0],[width,height],[0,height]].map(([u,v])=>[x0+((u-x)*d-(v-y)*k)/det,y0+((v-y)*a-(u-x)*b)/det]);
+  let z=layer.z,f=1,loX,hiX,loY,hiY;
+  for(;;){
+   const xs=corners.map(p=>Math.floor(p[0]/f)),ys=corners.map(p=>Math.floor(p[1]/f));
+   loX=Math.min(...xs);hiX=Math.max(...xs);loY=Math.min(...ys);hiY=Math.max(...ys);
+   if((hiX-loX+1)*(hiY-loY+1)<=20||z<=14)break;
+   z--;f*=2
+  }
+  const nx=hiX-loX+1,ny=hiY-loY+1;
+  if(nx*ny>64)return null;
+  const visible=[];let ready=0,failed=0;
+  const dx=[0,a*f,k*f,(a+k)*f],dy=[0,b*f,d*f,(b+d)*f];
+  for(let i=loX;i<=hiX;i++)for(let j=loY;j<=hiY;j++){
+   const [u,v]=at(i*f-x0,j*f-y0);
+   if(u+Math.max(...dx)<=0||u+Math.min(...dx)>=width||v+Math.max(...dy)<=0||v+Math.min(...dy)>=height)continue;
+   const t=loadTile(layer.id,z,i,j);
+   visible.push({t,i,j});
+   ready+=t.state===1;failed+=t.state<0
+  }
+  const result={name:layer.name,ready,failed,pending:visible.length-ready-failed};
+  if(!ready)return result;
+  let sheet=sheets.get(layer.id);
+  if(!sheet){sheet={image:document.createElement('canvas')};sheets.set(layer.id,sheet)}
+  const sig=[z,loX,hiX,loY,hiY,...visible.filter(({t})=>t.state===1).map(({t})=>t.key)].join('/');
+  if(sheet.sig!==sig){
+   const image=sheet.image;
+   image.width=256*nx;image.height=256*ny;
+   const paint=image.getContext('2d');
+   for(let {t,i,j} of visible)if(t.state===1)paint.drawImage(t.img,(i-loX)*256,(j-loY)*256,256,256);
+   sheet.sig=sig
+  }
+  const [tx,ty]=at(loX*f-x0,loY*f-y0),r=f/256;
+  result.draw=opacity=>{
+   c.save();c.globalAlpha=opacity;c.transform(a*r,b*r,k*r,d*r,tx,ty);
+   c.imageSmoothingEnabled=true;c.drawImage(sheet.image,0,0);c.restore()
+  };
+  return result
+ }
+ function status(frames){
+  const link=q('credit'),note=q('state'),retry=q('retry');
+  const all=frames.filter(Boolean),ready=all.some(f=>f.ready),fail=all.some(f=>f.failed),pending=all.some(f=>f.pending);
+  let msg='';
+  link.hidden=mode===4||(!q('wmts').checked&&mode<3);
+  if(mode===4)msg='另一版本・街廓重繪';
+  else if(link.hidden)msg='判讀重繪圖';
+  else{
+   const name=['1931 平面圖 × 1945 航照','1931 平面圖','1945 美軍航照','1931 職業明細圖'][mode];
+   if(pending)msg='載入圖磚中…';
+   else if(fail||!all.length){
+    msg=ready?'部分圖磚未取得':mode===3?'明細圖暫無法載入':'未取得圖磚・顯示重繪圖'
+   }else msg=name
+  }
+  retry.hidden=!fail||pending;
+  if(note.textContent!==msg)note.textContent=msg;
+  q('source').classList.toggle('warn',fail&&!pending);
+ }
+ function drawDirectory(){
+  c.fillStyle='#eae6d8';c.fillRect(0,0,width,height);
+  const page=layerFrame(layers[2]);status([page]);
+  if(!page?.ready){
+   const msg=page?.pending?'正在讀取 1931 年職業明細圖…':'1931 年職業明細圖暫時無法載入';
+   text(msg,width/2,height/2-16,'600 16px '+serif,dark);
+   if(!page?.pending)text('可重試或切換至「別版重繪」',width/2,height/2+20,'14px sans-serif',dark);
+   return
+  }
+  page.draw(1);
+  directory.forEach(({poly},i)=>{
+   if(i===unit&&q('highlight').checked){
+    shape(poly,'#e9b52220','#fff9df',4.5);shape(poly,null,red,2.6)
+   }
+   const pts=poly.map(project);
+   hits.push({poly:pts,unit:i})
+  })
+ }
+
  const context=[
   box(-66,4,25,34),box(-69,4,2,32),box(-15,39,4,35),
   [[-47,62],[-35,62],[-35,69],[-42,69],[-42,83],[-47,83]],
@@ -4453,54 +4633,73 @@ window.initSurvey=function(){
  function drawMap(){
   let compact=width<570,sz=compact?12:14,real=mode===2;
   c.fillStyle=real?'#e3e3dc':'#eae7da';c.fillRect(0,0,width,height);
-  // Block edges provide the common reference, independent of the roof readings.
-  let blocks=[[-155,-81],[-79,-10],[5.5,73],[81,158],[168,224]],rows=[[-170,-110],[-101,-10],[3.5,114],[122,178]];
-  for(let [a,b] of blocks)for(let [e,f] of rows){
-   let j=2.65,pts=[[a,e+j],[a+j,e],[b-j,e],[b,e+j],[b,f-j],[b-j,f],[a+j,f],[a,f-j]];
-   shape(pts,real?'#d6d9d5':'#e1ddce','#b3b2a4',1.15);
+  const useTiles=q('wmts').checked,trace=q('trace').checked;
+  const planTiles=useTiles&&!real?layerFrame(layers[0]):null,airTiles=useTiles&&mode!==1?layerFrame(layers[1]):null;
+  const blend=+q('alpha').value/100,live=!!(planTiles?.ready||airTiles?.ready);
+  status([planTiles,airTiles]);
+  q('blend').textContent=live?'航照比例':'航照描線';
+  // Keep the simplified drawing available without a network. Never reuse
+  // plan building footprints as a substitute for 1945 aerial evidence.
+  if(!live){
+   let blocks=[[-155,-81],[-79,-10],[5.5,73],[81,158],[168,224]],rows=[[-170,-110],[-101,-10],[3.5,114],[122,178]];
+   for(let [a,b] of blocks)for(let [e,f] of rows){
+    let j=2.65,pts=[[a,e+j],[a+j,e],[b-j,e],[b,e+j],[b,f-j],[b-j,f],[a+j,f],[a,f-j]];
+    shape(pts,real?'#d6d9d5':'#e1ddce','#b3b2a4',1.15);
+   }
+   shape([[5.7,62],[5.7,6],[8.5,3.5],[69,3.5],[69,62]],real?'#f2efe4':'#f6efd9','#958d76',1);
+   if(!real){
+    for(let p of context)shape(p,'#cdccbd','#a5aa9b',1.15);
+    for(let p of parcelLines)road(p,'#afa68e',1.05);
+    for(let p of back)shape(p,'#cfcfba','#72877b',1.25);
+   }
   }
-  shape([[5.7,62],[5.7,6],[8.5,3.5],[69,3.5],[69,62]],real?'#f2efe4':'#f6efd9','#958d76',1);
-  if(!real){
-   for(let p of context)shape(p,'#cdccbd','#a5aa9b',1.15);
-   for(let p of parcelLines)road(p,'#afa68e',1.05);
-   for(let p of back)shape(p,'#cfcfba','#72877b',1.25);
-  }
+  if(planTiles?.ready)planTiles.draw(1);
+  if(airTiles?.ready)airTiles.draw(real||!planTiles?.ready?1:blend);
   if(q('grid').checked){
    for(let i=-220;i<=240;i+=10){
     road([[i,-180],[i,180]],'#40615d38',.85,[1,3]);
     road([[-200,i],[240,i]],'#40615d38',.85,[1,3]);
    }
   }
-  if(S>=2.2){
+  if(S>=2.2&&(!live||q('labels').checked)){
    let fs=lim(S*2,10,compact?13:16),roadFont='600 '+fs+'px '+serif;
    let st1=S<4.8?'筑紫橋通':'筑 紫 橋 通   ·   今中正路',st2=S<4.8?'黑金通':'黑 金 通   ·   今中山路';
    text(st1,...project([36,-3]),roadFont,'#756c57',R,2.5);
    text(st2,...project([-2,32]),roadFont,'#756c57',R-Math.PI/2,2.5);
   }
-  if(!real){
-   shape(plan,'#9bbfb2',teal,2.15);shape(plan,hatch,null);
+  if(!real&&trace){
+   if(live){
+    for(let p of back)shape(p,'#20645f14','#205950ab',1.2);
+    shape(plan,null,'#fffde8ec',4.5);
+    shape(base,null,'#fffde8ec',4)
+   }
+   shape(plan,live?'#31978350':'#9bbfb2',teal,2.15);
+   if(!live)shape(plan,hatch,null);
    if(selected===1&&q('labels').checked&&!fitAll){
-    shape(east,'#0b514947',null);road([[37,6.5],[37,17]],'#193f39',1.4,[2,3])
+    shape(east,live?'#155f55a0':'#0b514947',null);road([[37,6.5],[37,17]],'#193f39',1.4,[2,3])
    }
    shape(base,'#d3c2956e','#66492a',1.8,[4,3]);
    for(let z of base)circle(...project(z),lim(S*.42,2,4),'#785836',paper);
-   if(S>4&&!q('labels').checked)text('〒',...project([14.2,13.2]),'bold '+lim(S*4,14,28)+'px '+serif,teal);
-   if(S>5.8&&!q('control').checked&&!q('labels').checked){
+   if(!live&&S>4&&!q('labels').checked)text('〒',...project([14.2,13.2]),'bold '+lim(S*4,14,28)+'px '+serif,teal);
+   if(!live&&S>5.8&&!q('control').checked&&!q('labels').checked){
     text('後  院',...project([26.5,39]),'600 13px '+serif,'#85785d',R);
    }
   }
-  if(mode!==1){
-   c.save();c.globalAlpha=+q('alpha').value/100;
+  if(mode!==1&&trace){
+   c.save();c.globalAlpha=real||live?1:blend;
    for(let p of air){
     const path=p.map(offset);
-    road(path,'#b9543227',lim(S*2.1,4,38));road(path,red,2.4,[7,4]);
+    if(live)road(path,'#fffbebdf',4.6);
+    else road(path,'#b9543227',lim(S*2.1,4,38));
+    road(path,red,2.4,[7,4]);
     for(let z of [path[0],path[path.length-1]])circle(...project(z),2.3,red,paper,.7)
    }
    c.restore()
   }
   if(q('control').checked){
    for(let [i,j] of [[0,1],[1,2],[2,3],[3,0],[0,4],[4,5],[5,1]]){
-    road([controls[i].plan,controls[j].plan],'#34696272',1,[3,4]);
+    if(live)road([controls[i].plan,controls[j].plan],'#fffdf0c9',2.5);
+    road([controls[i].plan,controls[j].plan],'#346962ab',1,[3,4]);
     road([offset(controls[i].photo),offset(controls[j].photo)],'#ac493266',1,[5,3])
    }
    for(let g of controls){
@@ -4539,8 +4738,7 @@ window.initSurvey=function(){
   c.fillStyle=dark;c.fillRect(ox,oy-4,dist/2,4);c.strokeStyle=dark;c.lineWidth=1;c.strokeRect(ox,oy-4,dist,4);
   text('0',ox,oy-13,'12px Georgia',dark);
   text(m+' m',ox+dist,oy-13,'12px Georgia',dark);
-  if(width>500&&!fitAll)text('重繪判讀圖  ·  位置與尺度均為近似',ox+dist+26,oy-8,'12px sans-serif','#58625a',0,4,'left');
-  if(fitAll)text('○ 1931     × 1945',width/2,oy-8,'bold 12px Georgia',dark,0,4);
+  if(fitAll)text('○ 1931     × 1945',ox,oy-40,'bold 12px Georgia',dark,0,4,'left');
  }
  function drawRoster(){
   c.fillStyle='#e1ded1';c.fillRect(0,0,width,height);
@@ -4566,38 +4764,62 @@ window.initSurvey=function(){
  function draw(){
   if(!width||!height)return;
   hits=[];c.lineCap='round';c.lineJoin='round';
-  CX=width/2;CY=height/2+13;R=north?-theta:0;
+  CX=width/2;CY=height/2+(height<390?5:13);R=north?-theta:0;
   S=Math.min((width-20)/(north?106:88),(height-74)/(north?105:85))*zoom;
   if(fitAll)S=Math.min((width-90)/(north?215:104),(height-117)/(north?255:242))*zoom;
   S=Math.max(.3,S);
-  if(mode===3)drawRoster();else drawMap()
+  q('source').classList.toggle('compact',width<655);
+  if(mode===4){status([]);drawRoster()}
+  else if(mode===3){
+   R=pageNorth?-pageAngle:0;
+   S=Math.min((width-25)/(pageNorth?512:325),(height-(width<500?110:135))/(pageNorth?505:382))*pageZoom;
+   drawDirectory()
+  }else drawMap()
  }
  function resize(){
   width=canvas.clientWidth;height=canvas.clientHeight;if(!width||!height)return;
   let d=Math.min(window.devicePixelRatio||1,2.5);canvas.width=width*d;canvas.height=height*d;c.setTransform(d,0,0,d,0,0);draw()
  }
  function home(all=false){
+  if(mode===3){pageCentre=[0,0];pageZoom=1;draw();return}
   centre=all?[37,7]:[33,31];zoom=1;fitAll=all;controlId='';draw();
  }
  function site(i,reset=false){
   selected=i;
   for(let b of q('sites').children){let f=+b.dataset.point===i;b.classList.toggle('on',f);b.setAttribute('aria-pressed',f)}
-  q('site').textContent=mode===3?(i===0?'郵便局位於街角，與上方的駐在所直接相鄰。':'明細圖用格線分列兩個單位。這條線表示名稱與位置的區別，不能據此復原隔牆。'):readings[i];
+  q('site').textContent=mode===2&&i===1?'駐在所位置依職業明細圖推定。沿街屋緣可作比較，無法判定室內隔牆。':mode===4?(i===0?'郵便局位於街角，與上方的駐在所直接相鄰。':'明細圖用格線分列兩個單位。這條線表示名稱與位置的區別，不能據此復原隔牆。'):readings[i];
   q('visit').textContent='3D 看'+['門廳','駐在所','電塔'][i]+' ↗';
-  if(reset){q('labels').checked=true;home()}
+  if(reset){q('labels').checked=true;if(i===1&&mode!==2)q('trace').checked=true;home()}
   draw()
+ }
+ function unitSelect(i){
+  unit=i;
+  for(let b of q('units').children){
+   const on=+b.dataset.unit===unit;
+   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
+  }
+  q('highlight').checked=true;draw()
+ }
+ function rotateNeedle(){
+  const original=mode===3,up=original?pageNorth:north;
+  q('north').firstElementChild.style.transform='rotate('+(up?0:original?-57:35)+'deg)';
+  q('north').setAttribute('aria-pressed',up)
  }
  function modeSet(j){
   mode=j;
-  if(j===3&&selected===2)site(0);
+  if(j===4&&selected===2)selected=0;
+  q('heading').textContent=j===3?'電話交換室在哪裡？':j===4?'兩格之間的分界':'一棟，還是兩棟？';
+  q('sites').hidden=q('actions').hidden=q('site').hidden=j===3;
+  q('directory').hidden=j!==3;
+  q('survey').hidden=j>=3;
+  rotateNeedle();
   for(let b of q('modes').children){let f=+b.dataset.mode===mode;b.classList.toggle('on',f);b.setAttribute('aria-pressed',f)}
-  q('working').hidden=q('zoom').hidden=q('north').hidden=j===3;
-  q('fade').hidden=j===1;
+  q('working').hidden=j>=3;
+  q('zoom').hidden=q('north').hidden=j===4;
+  q('fade').hidden=j!==0;
   [...q('working').querySelectorAll('.key span')].forEach((n,i)=>n.style.opacity=(i===0&&j===2)||(i===1&&j===1)?'.5':'1');q('desc').innerHTML='<p>'+stories[j]+'</p>';
-  site(selected);
-  canvas.style.touchAction=j===3?'pan-y':'none';canvas.style.cursor=j===3?'default':'grab';
-  if(j===2&&+q('alpha').value===0){q('alpha').value=88;q('pct').textContent='88%'}
-  draw()
+  canvas.style.touchAction=j===4?'pan-y':'none';canvas.style.cursor=j===4?'default':'grab';
+  if(j===3)unitSelect(unit);else site(selected)
  }
  function update(){
   for(let i=0;i<3;i++){q('r'+i).value=delta[i];q('o'+i).textContent=delta[i].toFixed(1)+(i===2?'°':' m')}
@@ -4606,53 +4828,71 @@ window.initSurvey=function(){
   draw()
  }
  function showPoint(g){
-  if(mode===3)modeSet(0);
+  if(mode>=3)modeSet(0);
   q('control').checked=true;fitAll=false;zoom=2.9;centre=g.plan.slice();controlId=g.id;update()
  }
  function showAll(){
-  if(mode===3)modeSet(0);
+  if(mode>=3)modeSet(0);
   q('control').checked=true;home(true);update()
  }
  q('tab').onclick=e=>{if(e.target.dataset.id!==undefined)showPoint(controls[+e.target.dataset.id])};
  q('modes').onclick=e=>{if(e.target.dataset.mode!==undefined)modeSet(+e.target.dataset.mode)};
  q('sites').onclick=e=>{
   if(e.target.dataset.point===undefined)return;
-  let i=+e.target.dataset.point;if((mode===3&&i===2)||(mode===2&&i!==0))modeSet(0);site(i,true)
+  let i=+e.target.dataset.point;if(mode===4&&i===2)modeSet(0);site(i,true)
+ };
+ q('units').onclick=e=>{
+  if(e.target.dataset.unit===undefined)return;
+  pageCentre=[0,0];pageZoom=1;unitSelect(+e.target.dataset.unit)
  };
  q('dl').onclick=()=>window.downloadSurvey();
  q('visit').onclick=()=>window.visit([1,2,3][selected]);
- q('north').onclick=()=>{north=!north;q('north').firstElementChild.style.transform='rotate('+(north?0:35)+'deg)';q('north').setAttribute('aria-pressed',north);draw()};
- q('north').firstElementChild.style.transform='rotate(35deg)';
+ q('north').onclick=()=>{
+  if(mode===3)pageNorth=!pageNorth;else north=!north;
+  rotateNeedle();draw()
+ };
  q('alpha').oninput=()=>{q('pct').textContent=q('alpha').value+'%';draw()};
- q('labels').onchange=q('grid').onchange=draw;
+ q('trace').onchange=q('highlight').onchange=q('labels').onchange=q('grid').onchange=draw;
+ q('wmts').onchange=reloadTiles;
  q('control').onchange=()=>{home(q('control').checked);update()};
  q('all').onclick=showAll;
  q('zero').onclick=()=>{delta.fill(0);modeSet(0);update()};
  for(let i=0;i<3;i++)q('r'+i).oninput=()=>{
-  delta[i]=Number(q('r'+i).value);if(mode===1||mode===3)modeSet(0);update()
+  delta[i]=Number(q('r'+i).value);if(mode===1||mode>=3)modeSet(0);update()
  };
  function magnify(f,x=CX,y=CY){
-  const last=S;zoom=lim(zoom*f,fitAll?.7:.35,fitAll?16:8);draw();
+  const last=S;
+  if(mode===3)pageZoom=lim(pageZoom*f,.35,6);
+  else zoom=lim(zoom*f,fitAll?.7:.35,fitAll?16:8);
+  draw();
   if(S!==last){move((x-CX)*(1-S/last),(y-CY)*(1-S/last));draw()}
  }
  q('plus').onclick=()=>magnify(1.4);q('minus').onclick=()=>magnify(1/1.4);q('home').onclick=()=>{home();update()};
  canvas.onkeydown=e=>{
-  if(mode===3)return;
+  if(mode===4)return;
   let v={ArrowLeft:[32,0],ArrowRight:[-32,0],ArrowUp:[0,32],ArrowDown:[0,-32]}[e.key];
   if(v){move(...v);draw()}else if(e.key==='+'||e.key==='=')magnify(1.3);else if(e.key==='-')magnify(1/1.3);else if(e.key==='Home')home();else return;e.preventDefault()
  };
- canvas.addEventListener('wheel',e=>{if(mode===3)return;e.preventDefault();magnify(Math.exp(-lim(e.deltaY,-140,140)*.0022),e.offsetX,e.offsetY)},{passive:false});
+ canvas.addEventListener('wheel',e=>{if(mode===4)return;e.preventDefault();magnify(Math.exp(-lim(e.deltaY,-140,140)*.0022),e.offsetX,e.offsetY)},{passive:false});
  const pointers=new Map();let moved=0;
- const hit=(x,y)=>hits.find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);
+ const hit=(x,y)=>hits.find(h=>{
+  if(!h.poly)return x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h;
+  let inside=false;
+  for(let i=0,j=h.poly.length-1;i<h.poly.length;j=i++){
+   const [a,b]=h.poly[i],[u,v]=h.poly[j];
+   if((b>y)!==(v>y)&&x<(u-a)*(y-b)/(v-b)+a)inside=!inside
+  }
+  return inside
+ });
  canvas.onpointerdown=e=>{
   if(pointers.size>=2)return;
   canvas.setPointerCapture(e.pointerId);moved=pointers.size?30:0;pointers.set(e.pointerId,[e.offsetX,e.offsetY])
  };
  canvas.onpointermove=e=>{
   const a=e.offsetX,b=e.offsetY;
-  if(!pointers.has(e.pointerId)){canvas.style.cursor=hit(a,b)?'pointer':mode===3?'default':'grab';return}
+  if(!pointers.has(e.pointerId)){canvas.style.cursor=hit(a,b)?'pointer':mode===4?'default':'grab';return}
   const [x,y]=pointers.get(e.pointerId);moved+=Math.hypot(a-x,b-y);
-  if(mode!==3){
+  if(mode!==4){
    canvas.style.cursor='grabbing';
    if(pointers.size===2){
     let [u,v]=Array.from(pointers.entries()).find(([i])=>i!==e.pointerId)[1];
@@ -4663,10 +4903,10 @@ window.initSurvey=function(){
  };
  canvas.onpointerup=e=>{
   if(!pointers.has(e.pointerId))return;
-  pointers.delete(e.pointerId);canvas.style.cursor=mode===3?'default':'grab';
+  pointers.delete(e.pointerId);canvas.style.cursor=mode===4?'default':'grab';
   if(moved>5)return;
   const h=hit(e.offsetX,e.offsetY);if(!h)return;
-  if(h.g)showPoint(h.g);else {if(mode===2&&h.i!==0)modeSet(0);site(h.i)}
+  if(h.unit!==undefined)unitSelect(h.unit);else if(h.g)showPoint(h.g);else site(h.i)
  };
  canvas.onpointercancel=canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
  modeSet(0);update();resize();new ResizeObserver(resize).observe(canvas)
@@ -4820,8 +5060,8 @@ function initStory(){
  <div class="event"><b>1942</b><div>臺灣遞信協會資料第 30 頁列出花蓮港電信電話技術官駐在所人員。名單能確認編制，沒有交代他們在哪一間辦公。</div></div>
  <div class="event"><b>1944</b><div>美國海軍手冊記載，花蓮港無線電臺設於郵局內。船舶靠近舊錨地時，可以市街西北側的無線電塔辨認方位。</div></div>
  <article><div><figure><img id="doorpic" src="${pics[2]}" alt="東臺灣展望所見花蓮港郵便局與行人"><figcaption>${streetCredit}</figcaption></figure></div><div><h3>兩個單位，共用一棟廳舍嗎？</h3>
- <p>齊藤昭二的街圖把「通信部技術官駐在所」和郵便局分成相鄰兩格。同期機關資料寫作「電信電話技術官駐在所」，主管機關為交通局遞信部。這裡保留街圖用語，並把人員名錄分開列證。</p>
- <p>1931 年地圖的外牆線連續，另一張明信片中可見側翼接著轉角主體。1945 年航照也還看得見部分屋緣。因此模型把駐在所安排在筑紫橋通側翼，保留相連的外觀。圖上的分格不能當作室內隔牆，現有材料也不足以確認兩處同時完工。</p>
+ <p>1931 年《花蓮港街職業明細圖》在郵便局和技術官駐在所之間，另列一格「電話交換室」。齊藤昭二的街圖則把「通信部技術官駐在所」和郵便局畫成相鄰兩格。兩圖的分格有別，還無法據此判定交換室何時設置或搬遷。</p>
+ <p>1931 年《砂婆礑溪平面圖》畫出連續的外牆線，明信片也可見側翼接著轉角主體。1945 年航照還看得見部分屋緣。模型據此將駐在所安排在筑紫橋通側翼，保留相連的外觀。街圖上的分格無法確定室內隔牆位置，也不足以證明兩處同時完工。</p>
  <a class="btn" href="#map">比對街廓輪廓</a> <button class="btn" onclick="visit(2)">查看推定側翼</button></div></article>
  <hr><h3>查閱史料</h3>
  <ol class="links">
@@ -4834,7 +5074,8 @@ function initStory(){
  <li>${bookCredit}</li><li>${streetCredit}</li>
  <li>${link('org','《電務年鑑》昭和十五年度版，頁 592')}。${link('staff','臺灣遞信協會，1942 年 1 月，頁 30')}。花蓮港條目中的「電信」「電話」採並排小字。</li>
  <li>U.S. Navy, <i>Civil Affairs Handbook: Taiwan (Formosa), Karenko and Taito Provinces</i>, OPNAV 13-24 (1944). ${link('navy','頁 45，JFF','#:~:text=The%20Karenko%20station')}　${link('navy','頁 65，海上地標','#:~:text=As%20one%20approaches%20the%20old%20anchorage')}</li>
- <li>研究用圖資含 1930 年代日本海軍航空隊斜空照、1931 年地圖、1945 年美軍航照與齊藤昭二街圖局部。${link('memory','街圖版本參考')}。套疊頁僅展示重繪成果。附圓圈標示的空照全景另取自國家文化記憶庫。</li>
+ <li>底圖由中研院人社中心地理資訊科學研究專題中心提供，介接<a href="https://gis.sinica.edu.tw/hualien/" target="_blank" rel="noopener">《花蓮百年歷史地圖》WMTS 服務 ↗</a>，含 1931 年《砂婆礑溪平面圖》《花蓮港街職業明細圖》及 1945 年美軍舊市區航拍。地標、描線與局部對位為本次判讀成果。</li>
+ <li>研究另參照 1930 年代日本海軍航空隊斜空照與齊藤昭二街圖局部。${link('memory','街圖版本參考')}。附圓圈標示的空照全景另取自國家文化記憶庫。</li>
  </ol>
  <footer>花蓮歷史空間　／　郭俊麟　·　國立東華大學臺灣文化學系<br>歷史空間研究與 AI 輔助數位重建　·　<a href="https://jinlinkuo.github.io/gis/karenko.html">花蓮港驛</a>　<a href="https://jinlinkuo.github.io/gis/karenko-bank.html">臺灣銀行花蓮港支店</a>　<a href="https://jinlinkuo.github.io/gis/higashi-karenko.html">東花蓮港驛</a></footer>
  </div>`;
@@ -4959,7 +5200,7 @@ function showDownloads(){
  <button class="btn" id="glb">${icon('download')} 下載三處模型 · GLB</button>
  <button class="btn" id="geo">${icon('map')} 下載套疊成果 · GeoJSON</button>
  <button class="btn" id="single">${icon('download')} 儲存離線網站 · HTML</button>
- <p class="sub">圖資採 WGS84 經緯度，保留目前套疊微調值。原點及分區皆為研究推定。離線檔包含影像，轉用時請遵循各館藏的授權條件。</p>`);
+ <p class="sub">GeoJSON 採 WGS84 經緯度，保留目前套疊微調值。原點及分區皆為研究推定。HTML 內含模型、照片與重繪圖。中研院歷史底圖須連網讀取，轉用影像請遵循各館藏的授權條件。</p>`);
  $('geo').onclick=()=>downloadSurvey();
  $('single').onclick=()=>{save(new Blob([offlineSource],{type:'text/html;charset=utf-8'}),'karenko-post.html')};
  $('glb').onclick=async function(){
@@ -4973,7 +5214,7 @@ function showDownloads(){
 $('download').onclick=showDownloads;
 $('inference').onclick=()=>show(`<div class="eyebrow"><i></i> 花蓮港街的郵電空間</div><h2>模型怎麼讀？</h2>
  <p><b>看得見的立面</b>　街景照片可辨右起局名、拱門與成對窗。以門洞淨高約 2.3 公尺定尺度，主立面約 7.2 公尺。牆色、窗後空間與夜間照明均為示意。</p>
- <p><b>看不見的分界</b>　1931 年地圖將臨街兩翼畫成相連的外框。駐在所視角以青綠色提示一種分區假說。建築是否同時完工仍缺工程圖說。</p>
+ <p><b>看不見的分界</b>　1931 年平面圖將臨街兩翼畫成相連的外框，職業明細圖則另列電話交換室。青綠色提示駐在所可能所在的側翼，確切分界及兩處是否同時完工仍待考證。</p>
  <p><b>無線電塔</b>　照片中的格構向上收束。三角塔腳、十段斜撐、塔頂橫桁長度與爬梯都是模型推演。預設塔高 50 公尺，可在「電塔估高」重設。</p>
  <p class="sub">背景房屋、樹木、人物及自行車供辨識尺度。拖曳旋轉、滾輪縮放、右鍵平移，手機可雙指縮放與平移。</p>
  <button class="btn" onclick="$('modal').close();location.hash='story'">查看考證與史料來源 ↗</button>`);
