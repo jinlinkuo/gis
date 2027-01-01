@@ -78,6 +78,147 @@ dialog{background:var(--panel);color:#ecf1f1;border:1px solid var(--line);paddin
 @media(min-width:821px){body.bigMap .clock{font-size:12px;padding:5px 8px}body.bigMap #dayparts button{font-size:12px;gap:2px}body.bigMap .timebar{flex-wrap:wrap;gap:4px}body.bigMap .bar{gap:6px;padding:7px}body.bigMap #sub{font-size:12px}body.bigMap #intro{left:15px}body.bigMap h1{font-size:34px}body.bigMap #compass{right:10px}}
 
 
+/* The language selector stays available in the viewer and the guide. */
+.langSwitch{display:inline-flex;align-items:center;gap:1px;border-radius:8px;padding:3px;background:#ffffff08;border:1px solid #d5e4ec3d;flex:none}
+.langSwitch button,.head .langSwitch button,.end .langSwitch button{display:inline-flex;align-items:center;justify-content:center;text-align:center;width:auto;height:28px;white-space:nowrap;border-radius:5px;padding:0 9px;font:600 12.5px/1.2 "Segoe UI","Microsoft JhengHei",sans-serif;color:#d6e1e6}
+.langSwitch button[aria-pressed="true"]{background:#ffd29822;color:var(--gold)}
+.langSwitch button:hover{background:#ffffff14;color:#fff}
+.head .langSwitch{margin-left:auto}.head h2{display:block}
+:lang(en).brand div{letter-spacing:.01em;font-family:Georgia,serif;font-weight:500}
+:lang(en).brand small{letter-spacing:.24em}
+html:lang(en) nav button{letter-spacing:0}
+html:lang(en) .end{gap:14px}
+html:lang(en) h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;font-size:clamp(30px,3.55vw,62px)}
+html:lang(en) h2{letter-spacing:0}
+html:lang(en) #sub{letter-spacing:.01em}
+html:lang(en) #pick,html:lang(en) #compare{letter-spacing:0;font-weight:600;gap:6px}
+html:lang(en) .pin{font:600 14px/1.32 "Segoe UI",sans-serif;padding:6px 9px}
+html:lang(en) .caption{letter-spacing:.012em}
+html:lang(en) .caption a{white-space:nowrap}
+html:lang(en) .mapHead{padding:0 14px;gap:4px}
+html:lang(en) .mapHead h2{font-size:15px;line-height:1.1;gap:6px}
+html:lang(en) .mapHead .row{gap:4px}
+html:lang(en) #preset{max-width:168px}
+html:lang(en) #chartHint{padding:0 12px;line-height:1.25}
+html:lang(en) .sm{flex-wrap:wrap}
+html:lang(en) #skyDock{max-width:96%}
+html:lang(en) .clock{max-width:100%}
+html:lang(en) .bar{gap:12px}
+html:lang(en) #list button{grid-template-columns:1fr 72px 96px}
+#help .head{gap:10px}
+@media(min-width:821px) and (max-width:1160px){
+ html:lang(en) #about span{display:none}
+ html:lang(en) nav{gap:8px;font-size:14px}
+ html:lang(en) .bar{gap:5px;padding:6px 8px;font-size:13px}
+ html:lang(en) .timebar.sm{gap:6px;font-size:11px}
+ html:lang(en) .clock{width:min(520px,calc(100vw - var(--side) - 24px));padding:7px}
+}
+@media(min-width:821px) and (max-width:950px){
+ html:lang(en) nav button{padding:0 5px;font-size:13px;gap:5px}
+ html:lang(en) .brand div{font-size:17px}
+ html:lang(en) .brand small{letter-spacing:.14em}
+ html:lang(en) .brand{gap:6px}
+ html:lang(en) .end{gap:9px}
+ html:lang(en) #dayparts button{font-size:13px;gap:4px}
+ html:lang(en) #intro{left:17px}
+}
+@media(min-width:821px){
+ body.bigMap:lang(en) .clock{width:32vw}
+ body.bigMap:lang(en) h1{font-size:clamp(21px,2.55vw,36px)}
+ body.bigMap:lang(en) .bar{gap:4px;padding:5px 6px;font-size:12px}
+ body.bigMap:lang(en) .bar button,body.bigMap:lang(en) .bar label{gap:3px;padding:4px}
+ body.bigMap:lang(en) #dayparts button{font-size:12px;gap:3px}
+ body.bigMap:lang(en) .timebar.sm{font-size:11px;gap:7px}
+}
+@media(max-width:1150px) and (min-width:821px){
+ body.bigMap:lang(en) #dayparts i,body.bigMap:lang(en) .bar i,body.bigMap:lang(en) .choices i{display:none}
+ body.bigMap:lang(en) #compass{width:47px;top:10px}
+ body.bigMap:lang(en) .sm span{width:100%;text-align:left}
+ body.bigMap:lang(en) .timebar{gap:6px;margin-top:4px}
+ body.bigMap:lang(en) .bar select{max-width:54px}
+ body.bigMap:lang(en) .choices button{padding:5px 9px;font-size:12px}
+ body.bigMap:lang(en) #intro{top:18px}
+ body.bigMap:lang(en) #atlas{top:112px;right:10px}
+ body.bigMap:lang(en) #chartHint{bottom:160px}
+ body.bigMap:lang(en) #sub{max-width:80%;font-size:11px}
+}
+@media(max-width:820px){
+ html:lang(en) h1{font-size:clamp(23px,6.65vw,34px);margin:7px 0}
+ html:lang(en) .pin{padding:4px 7px;font-size:12px}
+ html:lang(en) .bar{gap:6px}
+ html:lang(en) .sm{font-size:11px}
+ html:lang(en) body.bigMap #mapFull:after{content:"Close"}
+ html:lang(en) #chartHint{bottom:146px;font-size:11px}
+ html:lang(en) .pstat{font-size:12px;padding:0 13px}
+ html:lang(en) #dayparts button{font-size:12px}
+ html:lang(en) #pick,html:lang(en) #compare{gap:4px;font-size:12px;padding:5px 8px}
+}
+@media(max-width:530px){
+ header{padding-inline:12px}.brand{gap:6px}.end,html:lang(en) .end{gap:10px}
+ .end #full{width:23px}
+ .langSwitch button,.end .langSwitch button,.head .langSwitch button{font-size:12px;padding:0 7px}
+ #help .head{padding:10px;gap:6px}#help .head small{display:none}#help .head h2{font-size:16px}
+ html:lang(en) .brand div{font-size:18px}
+ html:lang(en) .brand small{font-size:8px;letter-spacing:.18em}
+ html:lang(en) nav button{font-size:13px;padding:0 3px}
+ html:lang(en) .bar{gap:3px;padding:6px 4px;font-size:12px}
+ html:lang(en) .bar label,html:lang(en) .bar button{gap:4px;white-space:nowrap}
+ html:lang(en) .bar button{padding:4px}
+ html:lang(en) .bar select{max-width:55px;padding-inline:2px}
+ html:lang(en) .timebar.sm{gap:7px;font-size:11px}
+ html:lang(en) .sm span{width:100%;line-height:1.1}
+ html:lang(en) .timebar{margin-top:6px}
+ html:lang(en) .caption{font-size:10px;letter-spacing:0}
+ html:lang(en) #list button{padding:11px 13px;gap:4px;font-size:14px;grid-template-columns:1fr 57px 90px}
+ html:lang(en) #list button span{font-size:12px}
+ html:lang(en) #chartHint{bottom:159px}
+}
+@media(max-width:419px){
+ html:lang(en) nav button{font-size:12px;gap:4px}
+ html:lang(en) .bar i,html:lang(en) #dayparts i{display:none}
+ html:lang(en) .mapHead{padding:0 10px}
+ html:lang(en) #list button{font-size:13px;padding:10px}
+ html:lang(en) #preset{font-size:12px;max-width:148px}
+ html:lang(en) .mapHead h2{font-size:14px}
+ html:lang(en) .pstat{padding:0 9px;font-size:11.5px}
+ html:lang(en) #draw{font-size:12px}
+}
+@media(max-width:369px){
+ .brand svg{width:30px}.brand div{font-size:17px}.brand small{font-size:7px}
+ html:lang(en) .brand div{font-size:15px}
+ html:lang(en) .brand small{font-size:7px;letter-spacing:.12em}
+ header{padding-inline:8px}.end,html:lang(en) .end{gap:7px}
+ html:lang(en) nav i,html:lang(en) .profile h2 i,html:lang(en) #draw i{display:none}
+ html:lang(en) .pstat{font-size:11px}
+ html:lang(en) #intro{left:12px}
+ html:lang(en) #compass{right:6px;width:52px}
+ html:lang(en) #pick i:first-child{display:none}
+ html:lang(en) #sub{font-size:10.5px}
+}
+
+
+@media(min-width:821px) and (max-width:1230px){
+ html:lang(en) .profile .mapHead h2{font-size:14px;gap:4px;white-space:nowrap}
+ html:lang(en) .profile .mapHead{padding-inline:10px}
+ html:lang(en) .profile #preset{max-width:149px;font-size:12.5px}
+}
+@media(max-width:390px){
+ html:lang(en) .profile .mapHead h2{font-size:13px;gap:4px}
+ html:lang(en) .profile .mapHead{padding-inline:8px}
+ html:lang(en) .profile #preset{max-width:140px}
+}
+@media(max-width:350px){
+ .micro{font-size:8px;letter-spacing:.16em}
+ .end,html:lang(en) .end{gap:6px}
+ .end .langSwitch button{padding-inline:5px}
+ html:lang(en) .brand{gap:4px}
+ html:lang(en) .brand div{font-size:14px}
+}
+@media(min-width:821px) and (max-width:1110px){
+ body.bigMap .micro{font-size:9px;letter-spacing:.15em;gap:6px}
+ body.bigMap .micro:before{width:17px}
+}
+
 </style>
 </head>
 <body data-mode="photo">
@@ -88,7 +229,9 @@ dialog{background:var(--panel);color:#ecf1f1;border:1px solid var(--line);paddin
 <button data-mode="land"><i data-i="cube"></i>3D 地形</button>
 <button data-mode="sky"><i data-i="stars"></i>日照與星空</button>
 </nav>
-<div class="end"><button id="about" aria-label="導覽與資料"><i data-i="info"></i><span>導覽與資料</span></button><button id="full" title="切換全螢幕" aria-label="全螢幕"><i data-i="full"></i></button></div>
+<div class="end">
+<div class="langSwitch" role="group" aria-label="語言"><button lang="zh-Hant-TW" data-lang="zh" aria-label="繁體中文" aria-pressed="true">繁中</button><button lang="en" data-lang="en" aria-label="English" aria-pressed="false">English</button></div>
+<button id="about" aria-label="導覽與資料"><i data-i="info"></i><span>導覽與資料</span></button><button id="full" title="切換全螢幕" aria-label="全螢幕"><i data-i="full"></i></button></div>
 </header>
 <main>
 <section id="stage" aria-label="互動觀景窗">
@@ -139,8 +282,8 @@ dialog{background:var(--panel);color:#ecf1f1;border:1px solid var(--line);paddin
 </div>
 </aside>
 </main>
-<dialog id="peaks"><div class="head"><h2>選一座山，從主峰望過去</h2><button data-close aria-label="關閉"><i data-i="close"></i></button></div><div id="list"></div><p>＊南峰位置有兩說，詳見「導覽與資料」。方向與水平距離以玉山主峰為原點。山名點位為近似位置，部分山頂會被前方山稜遮住。</p></dialog>
-<dialog id="help"><div class="head"><h2>玉山之巔 <small>｜ 觀景指南</small></h2><button data-close aria-label="關閉"><i data-i="close"></i></button></div>
+<dialog id="peaks" aria-labelledby="peakHeading"><div class="head"><h2 id="peakHeading">選一座山，從主峰望過去</h2><button data-close aria-label="關閉"><i data-i="close"></i></button></div><div id="list"></div><p>＊南峰位置有兩說，詳見「導覽與資料」。方向與水平距離以玉山主峰為原點。山名點位為近似位置，部分山頂會被前方山稜遮住。</p></dialog>
+<dialog id="help" aria-label="導覽與資料"><div class="head"><h2>玉山之巔 <small>｜ 觀景指南</small></h2><button data-close aria-label="關閉"><i data-i="close"></i></button></div>
 <article>
 <h3>一座山，三種讀法</h3>
 <p>先在環景裡找出玉山北峰，點山名對照地圖，再把剖面切換為「北峰－主峰－南峰」。直線相隔不到兩公里的主峰與北峰，中間隔了多深的鞍部？把游標移到剖面低點，就能讀出高程。</p>
@@ -155,6 +298,118 @@ dialog{background:var(--panel);color:#ecf1f1;border:1px solid var(--line);paddin
 <p>依<a href="https://aa.usno.navy.mil/faq/sun_approx" target="_blank" rel="noopener">美國海軍天文台近似公式</a>計算太陽位置。恆星採 XHIP（Anderson &amp; Francis, 2012）及 <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a> 星表與星座連線，含 5,044 顆星，依時刻換算地方恆星時與歲差。點亮星查方位與仰角。本圖未納入行星、月球、天氣與光害。</p>
 <p class="note">本頁為地理與天文教學作品。請勿用於登山導航或推估現場安全。</p>
 </article></dialog>
+<script>
+const guideEnglish = `<div class="head"><h2>Yushan Summit <small>・ Visitor guide</small></h2><button data-close aria-label="Close"><i data-i="close"></i></button></div>
+<article>
+<h3>Three ways to read a mountain</h3>
+<p>Find Yushan North Peak in the panorama. Select its name to locate it on the map, then choose the North – Main – South profile. The Main and North Peaks are less than 2 km apart in a straight line. How far does the land drop to the saddle between them? Move the pointer to the low point on the profile to read its elevation.</p>
+<p>Drag to look around. Pinch or use the mouse wheel to zoom. Select the compass to face north or the circular arrow to reset the view. In 3D Terrain, drag up or down to change the viewing angle. Choose Draw profile and select two points on the map. You can export the data as a CSV file. Each profile samples terrain along straight lines on the map, which may differ substantially from a hiking route.</p>
+<h3>Panoramas and bearings</h3>
+<p>Read the <a href="https://www.nlsc.gov.tw/NLSC_Content.aspx?n=1454&amp;s=344229&amp;sms=9680" target="_blank" rel="noopener">official announcement</a>. All five panoramas come from the <a href="https://moreget.myds.me/720/Jade720/" target="_blank" rel="noopener">Yushan Main Peak first-order triangulation station tour</a> by the Ministry of the Interior’s National Land Surveying and Mapping Center. This site loads the images directly from the original tour and retains its scene numbers. All five viewpoints are near the summit. Each scene was aligned horizontally by matching the original peak markers to map bearings. The compass and markers are approximate. Different peaks are visible from each viewpoint.</p><p>Choose Compare ridgelines to overlay the skyline calculated from the digital terrain model (DTM) as a dashed gold line. The model assumes an eye level 2 m above the official summit elevation. At each 0.1° step in bearing, it finds the highest angular elevation of terrain within about 60 km. The actual camera position and tilt, nearby rocks, terrain resolution, clouds and more distant mountains can all affect the match.</p>
+<h3>Terrain, names and elevations</h3>
+<p>The Ministry of the Interior’s Department of Land Administration publishes the <a href="https://data.gov.tw/dataset/176927" target="_blank" rel="noopener">2025 digital terrain model of Taiwan at 20 m resolution</a> (<a href="https://github.com/iche21-png/tw-moi-open-data-mirror/releases/tag/tgos-2025-pin" target="_blank" rel="noopener">data mirror</a>). It is used under the <a href="https://data.gov.tw/license" target="_blank" rel="noopener">Open Government Data License, version 1.0</a>. A 16 × 16 km area was extracted in TWD97 / TM2, zone 121, with elevations rounded to the nearest metre. Contours, elevation colours, hillshading and profiles all use this grid. Profiles use bilinear interpolation and an automatically scaled vertical axis. The map shows approximate WGS84 latitude and longitude.</p>
+<p>Peak elevations follow Yushan National Park’s <a href="https://www.ysnp.gov.tw/StaticPage/Mountain" target="_blank" rel="noopener">list of peaks among Taiwan’s 100 Peaks</a> and <a href="https://www.ysnp.gov.tw/ckfinder/userfiles/files/1A%E7%8E%89%E5%B1%B1%E5%85%A8%E5%8D%805M%281%29.pdf" target="_blank" rel="noopener">park map</a>. Locations draw on the <a href="https://hike.taiwan.gov.tw/files/%E7%8E%89%E5%B1%B1%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E6%AD%A5%E9%81%93%E9%80%9A%E8%A8%8A%E9%BB%9E%E5%BD%99%E6%95%B4%E8%A1%A8J.pdf" target="_blank" rel="noopener">trail communication points</a> and a <a href="https://osm.kcwu.csie.org/analyze/peak.html" target="_blank" rel="noopener">comparison of summit coordinates</a>. A 20 m grid cannot fully capture sharp summits. The highest original grid value in this area is 3,947.46 m. Interpolation at the Main Peak reference point gives about 3,944 m, while the official elevation is 3,952 m. Two locations about 500 m apart have been identified as Yushan South Peak, one at the three-way ridge junction and one within a closed contour. This map follows the trail communication points list.</p>
+<h3>From daylight to starlight</h3>
+<p>Open the All-sky chart to see the whole sky. The centre is directly overhead and the rim is the horizon. As you look up, east is on the left and west on the right. The dashed orange line traces the Sun’s path for the selected day. Select a star or any point inside the chart to look in that direction.</p><p>The simulation shows the sky from the Main Peak in Taiwan time (UTC+8). It uses a 20 m grid nearby and samples distant terrain at 200 m intervals out to about 60 km, allowing for Earth’s curvature. Sunrise and sunset use a <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener">standard level horizon</a> without adjustments for the observer’s elevation, intervening ridges or local atmospheric conditions. At dusk the Sun’s centre is 6° below the horizon. Colours, glow and the Milky Way’s dust lanes are illustrative.</p>
+<p>Solar positions use the <a href="https://aa.usno.navy.mil/faq/sun_approx" target="_blank" rel="noopener">U.S. Naval Observatory’s approximate formula</a>. The 5,044 stars and constellation lines draw on XHIP (Anderson &amp; Francis, 2012) and <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a>. The calculation accounts for local sidereal time and precession at the selected time. Select a bright star to see its azimuth and altitude. The simulation omits planets, the Moon, weather and light pollution.</p>
+<p class="note">For geography and astronomy education only. Do not use this site for trail navigation or to assess conditions on the mountain.</p>
+</article>`;
+
+</script>
+<script>
+'use strict';
+// URL overrides the saved preference so a shared link opens in the requested language.
+const languageKey='yushan.ui.language';
+function initialLanguage(){
+ const requested=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+ if(requested==='en'||requested.startsWith('en-'))return 'en';
+ if(requested==='zh'||requested.startsWith('zh-'))return 'zh';
+ try{if(localStorage.getItem(languageKey)==='en')return 'en'}catch{}
+ return 'zh'
+}
+let language=initialLanguage();
+function isEN(){return language==='en'}
+function tr(zh,en){return isEN()?en:zh}
+const peakLabels=['Main Peak','East Peak','North Peak','West Peak','South Peak','Front Peak','Dongxiaonanshan','Nanyushan','Lushan'];
+function peakID(p){return p.id??peaks.findIndex(v=>v.name===p.name)}
+function shortPeak(p){return isEN()?peakLabels[peakID(p)]||p.name:p.name.replace(/^玉山(?=.+)/,'')}
+function peakName(p){let i=peakID(p);return isEN()&&i>=0?(i<6?'Yushan ':'')+peakLabels[i]:p.name}
+
+const uiEnglish={
+ '玉山之巔':'Yushan Summit','YUSHAN · TAIWAN':'TAIWAN  ·  3,952 m',
+ '語言':'Language','探索模式':'Explore Yushan','720° 環景':'720° Panorama','3D 地形':'3D Terrain','日照與星空':'Sun & Stars',
+ '導覽與資料':'Guide & sources','全螢幕':'Full screen','切換全螢幕':'Toggle full screen',
+ '互動觀景窗':'Interactive viewer','拖曳轉向，滾輪或雙指縮放，也可用方向鍵與加減鍵':'Drag to rotate. Scroll or pinch to zoom. You can also use the arrow keys and + or −.',
+ '探索群峰':'Peaks','選擇山峰':'Select a peak','山稜比對':'Compare ridgelines','朝向正北':'Face north','自動環視':'Auto-rotate',
+ '山名標記':'Peak labels','放大':'Zoom in','縮小':'Zoom out','重設視角':'Reset view',
+ '全天星圖，北上東左。點選星點切換觀測方向':'All-sky chart. North is up and east is left. Select a star to look in its direction.',
+ '仰望天空，東方在左。點星圖轉向實際方位。':'East is on the left. Select a point to face that direction.',
+ '內政部國土測繪中心 · 玉山一等三角點':'NLSC, Taiwan · Yushan triangulation station','原站':'Original tour',
+ '高度倍率':'Height scale','等高線':'Contours','剖面線':'Profile line',
+ '20 m DTM · 拖曳旋轉與俯仰，點山名移動視野':'20 m DTM · Drag to rotate or tilt. Select a peak to centre the view.',
+ '日出':'Sunrise','白晝':'Day','日落':'Sunset','暮色':'Dusk','星夜':'Night','臺灣日期':'Date in Taiwan','臺灣時間':'Taiwan time (UTC+8)',
+ '調整觀測時間':'Adjust observation time','星座線':'Constellations','星名':'Names',
+ '群峰等高線圖':'Contour map','等高距':'Contour interval','無等高線':'Off',
+ '等高線圖，點選山峰連動觀景窗。使用方向鍵平移及加減鍵縮放':'Contour map. Select a peak to change the view. Use the arrow keys to pan and + or − to zoom.',
+ '放大地圖比例尺':'Zoom map in','縮小地圖比例尺':'Zoom map out','回到群峰全圖':'Reset map extent',
+ '地形剖面':'Elevation profile','剖面方向':'Profile transect','西峰－主峰－東峰':'West – Main – East',
+ '北峰－主峰－南峰':'North – Main – South','沿視線方向':'Viewing direction','自訂兩點':'Two points','下載剖面 CSV':'Download profile as CSV',
+ '沿剖面移動滑鼠或左右方向鍵以讀取距離及高程':'Move the pointer or use the left and right arrow keys to read distance and elevation along the profile.',
+ '選一座山，從主峰望過去':'Choose a peak','關閉':'Close',
+ '＊南峰位置有兩說，詳見「導覽與資料」。方向與水平距離以玉山主峰為原點。山名點位為近似位置，部分山頂會被前方山稜遮住。':'* Two locations have been proposed for South Peak. See Guide & sources. Bearings and horizontal distances are measured from Yushan Main Peak. Markers are approximate. Some peaks are hidden behind ridges.'
+};
+const siteTitle=document.title,descriptionTag=document.querySelector('meta[name=description]'),siteDescription=descriptionTag.content;
+const guideZh=document.getElementById('help').innerHTML;
+// Preserve the original nodes, including SVGs, inputs and options. Canvas labels and
+// stateful controls are updated by their own renderers, independent of this list.
+const fixedLabels=[];
+for(const el of document.querySelectorAll('body *:not(script):not(svg *)')){
+ if(el.closest('#help')&&el.id!=='help')continue;
+ for(const attr of ['aria-label','title']){
+   const zh=el.getAttribute(attr);
+   if(Object.hasOwn(uiEnglish,zh))fixedLabels.push(()=>el.setAttribute(attr,tr(zh,uiEnglish[zh])))
+ }
+ for(const n of el.childNodes){
+   if(n.nodeType!==3)continue;
+   const text=n.nodeValue,zh=text.trim();
+   if(Object.hasOwn(uiEnglish,zh))fixedLabels.push(()=>{n.nodeValue=tr(text,text.replace(zh,uiEnglish[zh]))})
+ }
+}
+function languageControls(){
+ const help=$('#help'),position=help.scrollTop/Math.max(1,help.scrollHeight-help.clientHeight);
+ const inGuide=help.contains(document.activeElement);
+ help.innerHTML=tr(guideZh,guideEnglish);
+ help.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
+ const choices=$('header .langSwitch').cloneNode(true);
+ help.querySelector('.head').insertBefore(choices,help.querySelector('[data-close]'));
+ for(const b of $$('[data-lang]')){
+   b.setAttribute('aria-pressed',String(b.dataset.lang===language));
+   b.onclick=()=>chooseLanguage(b.dataset.lang)
+ }
+ if(inGuide)help.querySelector('[data-lang="'+language+'"]').focus({preventScroll:true});
+ if(help.open)help.scrollTop=position*Math.max(0,help.scrollHeight-help.clientHeight)
+}
+function localize(){
+ document.documentElement.lang=tr('zh-Hant-TW','en');
+ document.title=tr(siteTitle,'Yushan Summit | 720° Panorama, 3D Terrain and the Night Sky');
+ descriptionTag.content=tr(siteDescription,'Explore five panoramas from the 3,952 m summit of Yushan in Taiwan. Compare ridgelines and contour maps, draw elevation profiles, and trace the Sun and stars.');
+ for(const apply of fixedLabels)apply();
+ languageControls();
+ labelPeaks();labelScenes();labelClock();domeCaption();labelViewTools();
+ $('#tip').hidden=true;
+ title();charts.relabel();refresh()
+}
+function chooseLanguage(code){
+ if(language!==code){language=code;localize()}
+ try{localStorage.setItem(languageKey,code)}catch{}
+ try{
+   const address=new URL(location.href);address.searchParams.set('lang',code);
+   history.replaceState(history.state,'',address)
+ }catch{}
+}
+document.documentElement.lang=tr('zh-Hant-TW','en');
+
+</script>
 <script>
 // DTM © 內政部地政司 2025，政府資料開放授權條款第1版。網格原點為中心 TWD97 TM2 (245640,2596340)
 function unpackDTM(data,n){const b=atob(data), a=new Int16Array(n*n);let j=0;
@@ -193,9 +448,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   const D = Math.PI/180, DAY = 86400000, OFFSET = 8*3600000, J2000 = Date.UTC(2000,0,1,12);
   const {sin,cos,atan2,hypot} = Math;
   const wrap = a => (a%360+360)%360;
-  let lat = 23.470003*D, lon = 120.957269, cached, last;
+  let lat = 23.470003*D, lon = 120.957269, cached, last, lastEnglish;
+  const english=()=>typeof isEN==='function'&&isEN();
   function setLocation(latitude,longitude){
-    if (!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90) throw new RangeError('無效座標');
+    if (!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90) throw new RangeError(english()?'Invalid coordinates':'無效座標');
     lat=latitude*D; lon=longitude; last=undefined;
   }
   const lst = d => D*wrap(280.46061837+360.98564736629*d+0.000387933*(d/36525)**2+lon);
@@ -726,6 +982,36 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     76267:'貫索四',78401:'房宿三',80763:'心宿二',85927:'尾宿八',86228:'尾宿五',90185:'箕宿三',91262:'織女星',92855:'斗宿四',97649:'牛郎星',
     100453:'天津一',102098:'天津四',109268:'鶴一',113368:'北落師門',113881:'室宿二',113963:'室宿一'
   };
+  // Match HIP numbers to the IAU Catalog of Star Names. Use Bayer designations for γ Cas and γ² Vel.
+  // https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt
+  const starNamesEN={
+    677:'Alpheratz',746:'Caph',1067:'Algenib',3179:'Schedar',3419:'Diphda',4427:'γ Cas',
+    5447:'Mirach',6686:'Ruchbah',7588:'Achernar',8886:'Segin',9884:'Hamal',11767:'Polaris',
+    15863:'Mirfak',21421:'Aldebaran',24436:'Rigel',24608:'Capella',25336:'Bellatrix',25428:'Elnath',
+    25930:'Mintaka',26311:'Alnilam',26727:'Alnitak',27366:'Saiph',27989:'Betelgeuse',28360:'Menkalinan',
+    30324:'Mirzam',30438:'Canopus',31681:'Alhena',32349:'Sirius',33579:'Adhara',34444:'Wezen',
+    36850:'Castor',37279:'Procyon',37826:'Pollux',39953:'γ² Vel',41037:'Avior',42913:'Alsephina',
+    45238:'Miaplacidus',46390:'Alphard',49669:'Regulus',50583:'Algieba',53910:'Merak',54061:'Dubhe',
+    58001:'Phecda',59747:'Imai',59774:'Megrez',60718:'Acrux',61084:'Gacrux',62434:'Mimosa',
+    62956:'Alioth',65378:'Mizar',65474:'Spica',67301:'Alkaid',68702:'Hadar',69673:'Arcturus',
+    71683:'Rigil Kentaurus',76267:'Alphecca',78401:'Dschubba',80763:'Antares',85927:'Shaula',86228:'Sargas',
+    90185:'Kaus Australis',91262:'Vega',92855:'Nunki',97649:'Altair',100453:'Sadr',102098:'Deneb',
+    109268:'Alnair',113368:'Fomalhaut',113881:'Scheat',113963:'Markab'
+  };
+  const constellationsEN={
+    And:'Andromeda',Ant:'Antlia',Aps:'Apus',Aqr:'Aquarius',Aql:'Aquila',Ara:'Ara',Ari:'Aries',Aur:'Auriga',
+    Boo:'Boötes',Cae:'Caelum',Cam:'Camelopardalis',Cnc:'Cancer',CVn:'Canes Venatici',CMa:'Canis Major',CMi:'Canis Minor',
+    Cap:'Capricornus',Car:'Carina',Cas:'Cassiopeia',Cen:'Centaurus',Cep:'Cepheus',Cet:'Cetus',Cha:'Chamaeleon',
+    Cir:'Circinus',Col:'Columba',Com:'Coma Berenices',CrA:'Corona Australis',CrB:'Corona Borealis',Crv:'Corvus',
+    Crt:'Crater',Cru:'Crux',Cyg:'Cygnus',Del:'Delphinus',Dor:'Dorado',Dra:'Draco',Equ:'Equuleus',Eri:'Eridanus',
+    For:'Fornax',Gem:'Gemini',Gru:'Grus',Her:'Hercules',Hor:'Horologium',Hya:'Hydra',Hyi:'Hydrus',Ind:'Indus',
+    Lac:'Lacerta',Leo:'Leo',LMi:'Leo Minor',Lep:'Lepus',Lib:'Libra',Lup:'Lupus',Lyn:'Lynx',Lyr:'Lyra',Men:'Mensa',
+    Mic:'Microscopium',Mon:'Monoceros',Mus:'Musca',Nor:'Norma',Oct:'Octans',Oph:'Ophiuchus',Ori:'Orion',Pav:'Pavo',
+    Peg:'Pegasus',Per:'Perseus',Phe:'Phoenix',Pic:'Pictor',Psc:'Pisces',PsA:'Piscis Austrinus',Pup:'Puppis',
+    Pyx:'Pyxis',Ret:'Reticulum',Sge:'Sagitta',Sgr:'Sagittarius',Sco:'Scorpius',Scl:'Sculptor',Sct:'Scutum',Ser:'Serpens',
+    Sex:'Sextans',Tau:'Taurus',Tel:'Telescopium',Tri:'Triangulum',TrA:'Triangulum Australe',Tuc:'Tucana',
+    UMa:'Ursa Major',UMi:'Ursa Minor',Vel:'Vela',Vir:'Virgo',Vol:'Volans',Vul:'Vulpecula'
+  };
   const colors=['#accbff','#bdd6ff','#d9e6ff','#edf3ff','#fffcf5','#fff2d6','#ffe3ba','#ffd1a0','#ffb483'];
   const catalogue=[];
   function vector(ra,dec){
@@ -827,7 +1113,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     ["Tel","望遠鏡座",-82.5,-54,3,[[89112,90422,90568]]],
     ["Tri","三角座",27,34,3,[[8796,10064,10670,8796]]],
     ["Tuc","杜鵑座",-12,-64,3,[[110130,114996,2484,1599,118322,110838,110130]]],
-    ["Vol","飛鱼座",111,-73,3,[[44382,41312,39794,35228,34481,39794,44382]]],
+    ["Vol","飛魚座",111,-73,3,[[44382,41312,39794,35228,34481,39794,44382]]],
     ["Vul","狐狸座",-64.5,21,3,[[94703,95771,97886,98543,99874]]]
   ];
   const lines=[],anchors=[];
@@ -842,7 +1128,8 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     return [-0.0548755604*x+0.4941094279*y,-0.8734370902*x-0.4448296300*y,-0.4838350155*x+0.7469822445*y];
   });
   function sky(date){
-    if(last===+date) return cached;
+    const en=english();
+    if(last===+date&&lastEnglish===en) return cached;
     const d=(+date-J2000)/DAY,t=d/36525,k=D*t/3600;
     // IAU 1976 precession, followed by local sidereal rotation.
     const zeta=(2306.2181+t*(0.30188+0.017998*t))*k;
@@ -855,10 +1142,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
       const x=X*cb-Z*sb,q=X*sb+Z*cb,p=x*cc+Y*sc;
       return horizontal(Y*cc-x*sc,q*cl-p*sl,q*sl+p*cl);
     }
-    const stars=catalogue.map(({id,mag,name,color,v})=>({id,mag,name,color,...rotate(v)}));
-    const labels=anchors.map(({code,name,rank,v})=>({code,name,rank,...rotate(v)}));
+    const stars=catalogue.map(({id,mag,name,color,v})=>({id,mag,name:en&&name?starNamesEN[id]:name,color,...rotate(v)}));
+    const labels=anchors.map(({code,name,rank,v})=>({code,name:en?constellationsEN[code]:name,rank,...rotate(v)}));
     const galaxy=plane.map(rotate);
-    cached={stars,labels,lines,galaxy}; last=+date;
+    cached={stars,labels,lines,galaxy}; last=+date;lastEnglish=en;
     return cached;
   }
   // Rectilinear view: camera looks along viewAz/viewAlt. Behind the observer returns null.
@@ -1004,7 +1291,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
   function labelStars(g,w,h,labels,points,scale,padding,showLines){
     const left=(padding.left||0)+10,top=(padding.top||0)+10;
     const right=w-(padding.right||0)-10,bottom=h-(padding.bottom||0)-10;
-    const gap=max(4,6*scale),space=[[0,0,w<550?226:323,w<550?155:224],[w-104,0,w,183]],tasks=[];
+    const gap=max(4,6*scale),space=[[0,0,w<550?226:323,w<550?155:224],[w-(isEN()?142:104),0,w,183]],tasks=[];
     const starFont=clamp(12.5*scale,11,14),groupFont=clamp(14*scale,12,16);
     for(const p of points){
       if(p.mag<2.9)space.push([p.x-3,p.y-3,p.x+3,p.y+3]);
@@ -1084,7 +1371,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     if(opacity<=0||w<1||h<1)return [];
     const sky=window.Astro.sky(date),transform=ctx.getTransform();
     const dpr=min(Math.hypot(transform.a,transform.b),2,sqrt(5000000/(w*h)));
-    const key=[w,h,dpr,az,alt,fov,lines,names,padding.top,padding.right,padding.bottom,padding.left].join('/');
+    const key=[w,h,dpr,az,alt,fov,lines,names,isEN(),padding.top,padding.right,padding.bottom,padding.left].join('/');
     if(key!==lastKey||lastSky!==sky){
       const g=resize(frame,max(1,round(w*dpr)),max(1,round(h*dpr)));
       g.setTransform(frame.width/w,0,0,frame.height/h,0,0);
@@ -1102,7 +1389,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 'use strict';
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
 const D=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>((a%360)+360)%360,delta=(v,a)=>wrap(v-a+180)-180;
-const fmt=n=>Math.round(n).toLocaleString('en-US'), deg=x=>String(Math.round(wrap(x))%360).padStart(3,'0')+'°', direction=a=>['北','東北','東','東南','南','西南','西','西北'][Math.round(wrap(a)/45)%8];
+const fmt=n=>Math.round(n).toLocaleString('en-US'), deg=x=>String(Math.round(wrap(x))%360).padStart(3,'0')+'°', direction=a=>(isEN()?['N','NE','E','SE','S','SW','W','NW']:['北','東北','東','東南','南','西南','西','西北'])[Math.round(wrap(a)/45)%8];
 const glyph={
 pano:'M2 5q10 4 20 0v14q-10-4-20 0ZM2 15l6-4 4 3 4-2 6 4M16 9h.1',
 cube:'M12 2 2 7.5v10L12 23l10-5.5v-10ZM2 7.5l10 5.4L22 7.5M12 13v10M7 5l10 5',
@@ -1195,10 +1482,10 @@ function photo(i,keep=false){
  cube.enhance=()=>{if(!photoReady)return;
    [...cube.children].forEach((f,j)=>{if(j<4?Math.abs(delta(state.az,s.offset+j*90))<state.fov/2+50:j===4?state.alt>12:state.alt< -12)fetchTiles(f,j)})
  };
- setTimeout(()=>{if(key===sceneKey&&!photoReady&&state.mode==='photo')tip('環景仍在載入，先顯示同方向的地形模擬。',5000)},6000);
+ setTimeout(()=>{if(key===sceneKey&&!photoReady&&state.mode==='photo')tip(tr('環景仍在載入，先顯示同方向的地形模擬。','Panorama loading. Showing a terrain preview in the same direction.'),5000)},6000);
  refresh()
 }
-function photoFallback(){photoReady=false;lens.style.visibility='hidden';tip('原站影像暫時無法載入。下方可切換相片或開啟原站。',7000);refresh()}
+function photoFallback(){photoReady=false;lens.style.visibility='hidden';tip(tr('原站影像暫時無法載入。下方可切換相片或開啟原站。','Panorama unavailable. Try another view or open the original tour below.'),7000);refresh()}
 function pose(){
  let s=scenes[state.scene],f=w/(2*Math.tan(state.fov*D/2));
  for(let face of cube.children)face.style.transform='perspective('+f+'px) translateZ('+f+'px) rotateX('+state.alt+'deg) rotateY('+(state.az-s.offset)+'deg) '+face.dataset.transform;
@@ -1206,9 +1493,9 @@ function pose(){
 }
 function title(){
  const p=peaks[state.peak],sky=state.mode==='sky',land=state.mode==='land',photo=state.mode==='photo';
- $('#eyebrow').textContent=sky?'YUSHAN  /  UTC+8':land?'YUSHAN  /  3D TERRAIN':!photoReady?'DTM  /  地形預覽':'YUSHAN  /  '+p.en;
- $('#heading').textContent=sky?(sunPos.alt< -9?'玉山星夜':sunPos.alt<0?'晨昏山色':'玉山日照'):p.name;
- $('#sub').innerHTML=sky?'模擬<span>·</span>太陽方位 '+deg(sunPos.az)+'<span>·</span>仰角 '+sunPos.alt.toFixed(1)+'°':'<b>'+fmt(p.h)+'</b> m<span>·</span>'+(p.id?(p.dist/1000).toFixed(2)+' km　'+direction(p.az)+' '+deg(p.az)+(p.id===4?' 位置有兩說':''):p.lat.toFixed(4)+'° N　'+p.lon.toFixed(4)+'° E');
+ $('#eyebrow').textContent=sky?'YUSHAN  /  '+tm(skyDate)+' UTC+8':land?'YUSHAN  /  3D TERRAIN':!photoReady?tr('DTM  /  地形預覽','DTM  /  TERRAIN PREVIEW'):isEN()?'YUSHAN  /  720°':'YUSHAN  /  '+p.en;
+ $('#heading').textContent=sky?(sunPos.alt< -9?tr('玉山星夜','Starry Night'):sunPos.alt<0?tr('晨昏山色','Twilight'):tr('玉山日照','Sunlight')):peakName(p);
+ $('#sub').innerHTML=sky?tr('模擬<span>·</span>太陽方位 ','Simulation<span>·</span>Sun az ')+deg(sunPos.az)+tr('<span>·</span>仰角 ','<span>·</span>alt ')+sunPos.alt.toFixed(1)+'°':'<b>'+fmt(p.h)+'</b> m<span>·</span>'+(p.id?(p.dist/1000).toFixed(2)+' km　'+direction(p.az)+' '+deg(p.az)+(p.id===4?tr(' 位置有兩說',' *'):''):p.lat.toFixed(4)+'° N　'+p.lon.toFixed(4)+'° E');
  $('#dial').style.transform='rotate('+(-state.az)+'deg)';$('#azimuth').textContent=direction(state.az)+' '+deg(state.az);
 }
 function paint(){
@@ -1240,6 +1527,11 @@ function overlay(){
    });paths.push('<path d="'+line+'" fill="none" stroke="#ffcc79" stroke-width="2.5" stroke-dasharray="6 2"/>')
  }
  if(isLand&&window.profilePoint){const {x,y}=profilePoint,p=landProject(x,y,elev(x,y));paths.push('<circle cx="'+p.x+'" cy="'+p.y+'" r="5" fill="#ffac43" stroke="white" stroke-width="2"/>')}
+ // Keep labels clear of the live heading and controls, even when an English
+ // label wraps or the map is expanded. Coordinates are relative to the stage.
+ const screen=world.getBoundingClientRect();
+ const occupied=$$('#intro .micro,#heading,#sub,.choices button,#compass,#atlas,#viewtools,.dock').map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>[r.left-screen.left-7,r.top-screen.top-7,r.right-screen.left+7,r.bottom-screen.top+7]);
+ const obscured=(x,y,dx,dy)=>occupied.some(([l,t,r,b])=>x+dx>l&&x-dx<r&&y>t&&y-dy<b);
  let order=[...new Set([state.peak,0,2,1,3,4,5,6,7,8])];
  if(state.show&&!(state.mode==="sky"&&sunPos.alt< -9&&state.alt>14))for(let i of order){
    const p=peaks[i];let pt;
@@ -1249,17 +1541,18 @@ function overlay(){
      pt=Astro.project(hot[0]+s.offset,-hot[1],state.az,state.alt,state.fov,w,h)
    }else if(i)pt=Astro.project(p.az,Math.atan2(elev(p.x,p.y)-3954,p.dist)/D,state.az,state.alt,state.fov,w,h);
    if(!pt||pt.x<9||pt.x>w-9||pt.y<24||pt.y>h-(state.mode==='sky'?158:94))continue;
-   let x=clamp(pt.x,52,w-52),y=pt.y-44,loc=null;
-   let dock=state.mode==='sky'?150:state.mode==='photo'?105:95;
-   for(let [dx,dy] of [[0,0],[0,-62],[-55,-40],[55,-40],[0,132],[0,191]]){
+   const half=isEN()?Math.max(48,shortPeak(p).length*3.8+13):43;
+   let x=clamp(pt.x,half+5,w-half-5),y=pt.y-44,loc=null;
+   if(obscured(pt.x,pt.y+4,4,8))continue;
+   for(let [dx,dy] of [[0,0],[0,-62],[-55,-40],[55,-40],[0,132],[0,191],[70,3],[-70,3],[0,16]]){
      let u=x+dx,v=y+dy;
-     if(u<43||u>w-43||v<55||v>h-dock||(v<(w<550?202:270)&&u<(w<550?236:312))||(u>w-100&&v<126)||(u>w-108&&v>h*.3&&v<h*.75)||used.some(l=>Math.abs(l[0]-u)<98&&Math.abs(l[1]-v)<59))continue;
+     if(u<half||u>w-half||v<55||v>h-10||obscured(u,v,half,52)||used.some(l=>Math.abs(l[0]-u)<(l[2]+half+12)&&Math.abs(l[1]-v)<59))continue;
      loc=[u,v];break
    }
-   if(!loc||pt.y<(w<550?157:185)&&pt.x<(w<550?207:330))continue;
-   used.push(loc);let [u,v]=loc,isSelected=state.peak===i,c=isSelected?'#ffc57a':'#fff';
+   if(!loc)continue;
+   used.push([...loc,half]);let [u,v]=loc,isSelected=state.peak===i,c=isSelected?'#ffc57a':'#fff';
    paths.push('<path d="M'+pt.x+' '+pt.y+'L'+u+' '+(v>pt.y?v-45:v)+'" stroke="#00172588" stroke-width="3"/><path d="M'+pt.x+' '+pt.y+'L'+u+' '+(v>pt.y?v-45:v)+'" stroke="'+c+'" stroke-width="1.3"/><circle cx="'+pt.x+'" cy="'+pt.y+'" r="5" fill="#10232b" stroke="'+c+'" stroke-width="2"/>');
-   let b=document.createElement('button');b.className='pin'+(isSelected?' active':'');b.innerHTML=p.name+'<span>'+fmt(p.h)+' m</span>';b.style.left=u+'px';b.style.top=v+'px';b.onclick=()=>choosePeak(i);pins.push(b)
+   let b=document.createElement('button');b.className='pin'+(isSelected?' active':'');b.innerHTML=(isEN()?shortPeak(p):p.name)+'<span>'+fmt(p.h)+' m</span>';b.style.left=u+'px';b.style.top=v+'px';b.onclick=()=>choosePeak(i);pins.push(b)
  }
  if(paths.length)marks.innerHTML='<svg width="100%" height="100%">'+paths.join('')+'</svg>';marks.append(...pins)
 }
@@ -1271,10 +1564,10 @@ function choosePeak(i){
      if(state.mode==='photo'&&!scenes[state.scene].hot[i]&&scenes[0].hot[i])photo(0,true);
      let hot=state.mode==='photo'&&scenes[state.scene].hot[i];
      state.az=hot?wrap(hot[0]+scenes[state.scene].offset):p.az;state.alt=state.mode==='sky'?9:-8;
-     if(!hot&&state.mode==='photo')tip('原站未標記此峰，依地圖概略轉向。山稜可能遮住峰頂。')
+     if(!hot&&state.mode==='photo')tip(tr('原站未標記此峰，依地圖概略轉向。山稜可能遮住峰頂。','This peak has no photo marker. The map gives an approximate direction. A ridge may hide the summit.'))
    }
  }else state.span=clamp(state.span,3400,9000)
- if(i===4)tip('南峰有三叉峰與閉鎖曲線峰兩說，圖採步道通訊點的位置。',5000);
+ if(i===4)tip(tr('南峰有三叉峰與閉鎖曲線峰兩說，圖採步道通訊點的位置。','Two locations are reported for South Peak. This map uses the trail communications point.'),5000);
  charts.select(i);refresh()
 }
 
@@ -1414,13 +1707,20 @@ function drawSky(preview=false){
   const nearest=(v,d)=>Math.round(v/d)*d;
   const num=n=>round(n).toLocaleString('en-US');
   const km=d=>d<1000?round(d)+' m':(d/1000).toFixed(2)+' km';
-  const short=p=>p.name.replace(/^玉山(?=.+)/,'');
+  // Keep localized names out of the samples. A picked peak may instead be
+  // labelled A or B, and a ray endpoint carries an azimuth, not a summit ID.
+  function nodeLabel(p,full=false){
+    if(!p.name)return '';
+    const pk=peaks.find(q=>q.name===p.name);
+    return pk?(full?peakName(pk):shortPeak(pk)):p.name;
+  }
   const norm=d=>(d%360+360)%360;
   const base=document.createElement('canvas'),surface=document.createElement('canvas');
   let map,plot,preset,action,ready=false,bgKey,frameKey,plotKey,key,raf=0;
   let w=0,h=0,dpr=1,cx=0,cy=0,mpp=30,target='home',region=null;
   let path=[],samples=[],knots=[],length=0,z0=0,z1=0,step=0,metric,focus=-1,active=-1;
-  let picking=false,anchor=null,hover=null,prevPreset='ew',prevCaption='',manual=null;
+  let picking=false,anchor=null,hover=null,prevPreset='ew',manual=null;
+  let reading=null,noticeKey='start',span=0;
   let zones=[],positions=[],tap,gesture,keyboard=null;
   const pointers=new Map();
   window.sectionPoints=[];window.profilePoint=null;
@@ -1447,8 +1747,9 @@ function drawSky(preview=false){
     g.fillStyle=color;g.fillText(text,x,y);
   }
   function read(p){
+    reading=p;
     if(!p||!inside(p)){
-      $('coords').textContent='超出地形資料範圍';$('mapZ').textContent='—';return;
+      $('coords').textContent=tr('超出地形資料範圍','Outside terrain coverage');$('mapZ').textContent='—';return;
     }
     const {lat,lon}=toLL(p.x,p.y);
     $('coords').textContent='N '+lat.toFixed(5)+'°　E '+lon.toFixed(5)+'°';
@@ -1554,9 +1855,13 @@ function drawSky(preview=false){
     for(const i of order){
       const {x,y}=positions[i],pk=peaks[i],sel=i===state.peak,main=i===0;
       if(x<-4||y<-4||x>w+4||y>h+4)continue;
-      const text=main?'玉山主峰':short(pk);
-      const show=big||sel||main,size=fs+(main||sel?1:0),tx=max(show?42:0,text.length*size)+6,ty=show?size+16:size+4;
+      const text=main&&!isEN()?peakName(pk):shortPeak(pk);
+      const show=big||sel||main,size=fs+(main||sel?1:0),ty=show?size+16:size+4;
+      g.font='600 '+size+'px'+font;
+      const tx=max(show?42:0,ceil(g.measureText(text).width))+6;
       const opts=[[11,-ty/2],[-11-tx,-ty/2],[-tx/2,-11-ty],[-tx/2,10],[8,-7-ty],[-8-tx,-7-ty],[9,6],[-9-tx,6]];
+      // At low map heights Nanyushan sits in the scale bar's exclusion zone.
+      if(x<114&&y>h-40)opts.push([max(2-x,-tx/2),h-50-ty-y]);
       if(main)opts.unshift(opts.splice(2,1)[0]);
       if(!main&&i===3)opts.unshift(opts.splice(1,1)[0]);
       if(!main&&i===2)opts.unshift(opts.splice(2,1)[0]);
@@ -1681,14 +1986,17 @@ function drawSky(preview=false){
       }
       length+=d;knots.push(samples.length-1);
     }
-    const vals=samples.map(p=>p.z),lo=min(...vals),hi=max(...vals),span=hi-lo;
+    const vals=samples.map(p=>p.z),lo=min(...vals),hi=max(...vals);span=hi-lo;
     step=[5,10,20,25,50,100,150,200,250,300,400,500,750,1000,1500,2000].find(v=>v>=span/3.2)||2000;
     z0=lo-step*.34;z1=hi+step*.32;
-    $('pDist').innerHTML='水平 <b>'+km(length)+'</b>';
-    $('pDiff').innerHTML='高差 <b>'+num(span)+' m</b>';
-    $('pDiff').title='沿剖面最高與最低 DTM 高程的差';
-    $('pDist').title='各段水平距離之和，非步道里程';
+    stats();
     plotKey=null;
+  }
+  function stats(){
+    $('pDist').innerHTML=tr('水平','Distance')+' <b>'+km(length)+'</b>';
+    $('pDiff').innerHTML=tr('高差','Relief')+' <b>'+num(span)+' m</b>';
+    $('pDiff').title=tr('沿剖面最高與最低 DTM 高程的差','Difference between the highest and lowest DTM elevations along this profile');
+    $('pDist').title=tr('各段水平距離之和，非步道里程','Total horizontal length of the profile, independent of the hiking route');
   }
   function source(){
     const v=preset.value;
@@ -1729,10 +2037,16 @@ function drawSky(preview=false){
     pathLine(g,pts);g.lineTo(right,bottom);g.lineTo(left,bottom);g.closePath();g.fillStyle=grad;g.fill();
     pathLine(g,pts);g.strokeStyle=amber;g.lineJoin='round';g.lineWidth=2;g.stroke();
     for(let j=0;j<knots.length;j++){
-      const p=pts[knots[j]],name=path[j].name?short(path[j]):j?'B':'A';
+      const p=pts[knots[j]],label=nodeLabel(path[j])||(j?'B':'A');
       pathLine(g,[{x:p.x,y:21},p]);g.strokeStyle='#ffd1938c';g.lineWidth=1;g.setLineDash([2,3]);g.stroke();g.setLineDash([]);
       dot(g,p,3.4,amber,ink,1.1);
-      if(focus<0)type(g,name,clamp(p.x,32,W-31),11,11.5,'#f6e6cd','center',500,null);
+      if(focus<0){
+        const name=isEN()&&W<340&&knots.length>2?label.replace(/ Peak$/,''):label;
+        g.font='500 11.5px'+font;
+        const half=g.measureText(name).width/2;
+        const x=clamp(p.x,22+half,W-5-half);
+        type(g,name,x,11,11.5,'#f6e6cd','center',500,null);
+      }
     }
     if(focus>=0&&pts[focus]){
       const p=pts[focus],s=samples[focus];
@@ -1756,14 +2070,15 @@ function drawSky(preview=false){
     setFocus(l);
   }
   function exportCSV(){
-    const rows=['累積水平距離_m,DTM高程_m,WGS84緯度,WGS84經度,相對主峰向東_m,相對主峰向北_m,節點'];
+    const rows=[tr('累積水平距離_m,DTM高程_m,WGS84緯度,WGS84經度,相對主峰向東_m,相對主峰向北_m,節點',
+      'Cumulative_horizontal_distance_m,DTM_elevation_m,WGS84_latitude_deg,WGS84_longitude_deg,East_of_Main_Peak_m,North_of_Main_Peak_m,Point')];
     for(const p of samples){
       const {lat,lon}=toLL(p.x,p.y);
-      rows.push([p.d.toFixed(2),p.z.toFixed(1),lat.toFixed(7),lon.toFixed(7),p.x.toFixed(2),p.y.toFixed(2),p.name].join(','));
+      rows.push([p.d.toFixed(2),p.z.toFixed(1),lat.toFixed(7),lon.toFixed(7),p.x.toFixed(2),p.y.toFixed(2),nodeLabel(p,true)].join(','));
     }
     const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;
-    a.download='玉山地形剖面_'+path.map((p,i)=>p.name||(i?'B':'A')).join('_')+'.csv';
+    a.download=tr('玉山地形剖面_','Yushan_profile_')+path.map((p,i)=>nodeLabel(p,!isEN())||(i?'B':'A')).join('_').replace(/ /g,'_')+'.csv';
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
   }
   function render(){
@@ -1785,11 +2100,25 @@ function drawSky(preview=false){
   function queue(){
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()});
   }
+  function notice(k){
+    noticeKey=k;
+    const copy={
+      start:['請在地圖上選擇起點 A','Select start point A on the map'],
+      end:['再選擇終點 B','Now select end point B'],
+      bounds:['請在地形資料範圍內選點','Select a point inside the terrain area'],
+      near:['兩點至少相距 20 公尺','Choose points at least 20 m apart']
+    };
+    $('mapNotice').textContent=tr(...copy[k]);
+  }
+  function actionLabel(){
+    if(picking)action.textContent=tr('取消繪製','Cancel');
+    else action.innerHTML='<i data-i="cut">'+icon('cut')+'</i>'+tr('畫剖面','Draw profile');
+  }
   function stopPick(){
     if(!picking)return;
     picking=false;anchor=hover=keyboard=null;
     map.style.cursor='';$('mapNotice').hidden=true;
-    action.classList.remove('active');action.innerHTML=prevCaption;$('download').disabled=false;
+    action.classList.remove('active');actionLabel();$('download').disabled=false;
     action.setAttribute('aria-pressed','false');
   }
   function cancel(){
@@ -1797,10 +2126,10 @@ function drawSky(preview=false){
   }
   function startPick(){
     if(picking){cancel();return}
-    setFocus(-1);picking=true;prevCaption=action.innerHTML;
-    action.textContent='取消繪製';action.classList.add('active');action.setAttribute('aria-pressed','true');
+    setFocus(-1);picking=true;
+    actionLabel();action.classList.add('active');action.setAttribute('aria-pressed','true');
     map.style.cursor='crosshair';$('download').disabled=true;
-    preset.value='pick';$('mapNotice').hidden=false;$('mapNotice').textContent='請在地圖上選擇起點 A';
+    preset.value='pick';$('mapNotice').hidden=false;notice('start');
     map.focus({preventScroll:true});queue();
   }
   function apply(mode){
@@ -1808,13 +2137,16 @@ function drawSky(preview=false){
     key=state.az;setPath(source());position(mode==='ew'||mode==='ns'?'home':mode==='ray'?'ray':'path',path);
     frameKey=null;read(peaks[state.peak]||peaks[0]);queue();window.overlay?.();
   }
+  function peakOption(o){
+    o.textContent=tr('主峰－','Main → ')+shortPeak(peaks[active]);
+  }
   function select(i){
     if(!ready||!peaks[i])return;
     active=i;
     let o=preset.querySelector('[value="peak"]');
     if(!i){apply('ew');o?.remove();return}
     if(!o){o=document.createElement('option');o.value='peak';preset.append(o)}
-    o.textContent='主峰－'+short(peaks[i]);
+    peakOption(o);
     apply('peak');
   }
   function hit(p){
@@ -1827,10 +2159,10 @@ function drawSky(preview=false){
     const i=hit(p);
     if(picking){
       const q=i>=0?peaks[i]:local(p);
-      if(!inside(q)){$('mapNotice').textContent='請在地形資料範圍內選點';return}
+      if(!inside(q)){notice('bounds');return}
       read(q);
-      if(!anchor){anchor=q;hover=null;$('mapNotice').textContent='再選擇終點 B';queue();return}
-      if(dist(q,anchor)<20){$('mapNotice').textContent='兩點至少相距 20 公尺';return}
+      if(!anchor){anchor=q;hover=null;notice('end');queue();return}
+      if(dist(q,anchor)<20){notice('near');return}
       manual=[{...anchor,name:'A'},{...q,name:'B'}];apply('pick');return;
     }
     if(i>=0)choosePeak(i);
@@ -1883,10 +2215,23 @@ function drawSky(preview=false){
     gesture=null;
     if(tap&&e.type==='pointerup')clicked(mapXY(e));tap=false;queue();
   }
+  function mapButton(){
+    const on=document.body.classList.contains('bigMap'),b=$('mapFull');
+    b.title=on?tr('縮回地圖','Restore map size'):tr('放大地圖','Expand map');
+    b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
+  }
   function toggleMap(){
-    const on=document.body.classList.toggle('bigMap');
-    $('mapFull').title=on?'縮回地圖':'放大地圖';$('mapFull').setAttribute('aria-label',$('mapFull').title);
-    $('mapFull').setAttribute('aria-pressed',String(on));queue();
+    document.body.classList.toggle('bigMap');mapButton();queue();
+  }
+  function relabel(){
+    if(!ready)return;
+    const o=preset.querySelector('[value="peak"]');
+    if(o&&active>0)peakOption(o);
+    if(picking)notice(noticeKey);
+    actionLabel();mapButton();stats();read(reading);
+    // Repaint only the labels. Keep the map extent, samples, cursor, and
+    // any unfinished two-point profile exactly as they were.
+    frameKey=plotKey=null;render();
   }
   function mapKey(e){
     const moves={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
@@ -1948,9 +2293,9 @@ function drawSky(preview=false){
     if(window.ResizeObserver){
       const observer=new ResizeObserver(queue);observer.observe(map);observer.observe(plot);
     }
-    ready=true;setPath(source());read(peaks[0]);render();
+    ready=true;setPath(source());read(peaks[0]);actionLabel();mapButton();render();
   }
-  window.charts={init,render,select};
+  window.charts={init,render,select,relabel};
 })();
 
 
@@ -1959,9 +2304,12 @@ function drawSky(preview=false){
 'use strict';
 const dome=$('#dome'),g=dome.getContext('2d');
 let skyHits=[],disc;
+function domeCaption(){
+ $('#atlas span').textContent=state.dome?tr('回到山頂','Back to summit'):tr('全天星圖','All-sky chart')
+}
 function showDome(on){
  state.dome=on;$('#plan').hidden=!on;document.body.classList.toggle('atlas',on);
- $('#atlas span').textContent=on?'回到山頂':'全天星圖';
+ domeCaption();
  active($('#atlas'),on);if(on){stopMotion();drawDome()}
 }
 $('#atlas').onclick=()=>showDome(!state.dome);
@@ -1981,7 +2329,8 @@ function drawDome(){
  }
  for(let a of [30,60])circle(cx,cy,R*(90-a)/90,'#a9d0dd43');
  let mid=-Math.PI/2-state.az*D;g.beginPath();g.arc(cx,cy,R+3,mid-state.fov*D/2,mid+state.fov*D/2);g.strokeStyle='#ffbc67';g.lineWidth=3;g.stroke();
- for(let i=0;i<4;i++)text(['北','東','南','西'][i],cx-(R+15)*Math.sin(i*Math.PI/2),cy-(R+15)*Math.cos(i*Math.PI/2),'#ffce8c',13);
+ const directions=isEN()?['N','E','S','W']:['北','東','南','西'];
+ for(let i=0;i<4;i++)text(directions[i],cx-(R+15)*Math.sin(i*Math.PI/2),cy-(R+15)*Math.cos(i*Math.PI/2),'#ffce8c',13);
  skyHits=stars.filter(s=>s.alt>=0).map(s=>({...s,...proj(s)}));skyHits.forEach(p=>lookup.set(p.id,p));
  if(state.lines){g.beginPath();for(let [i,j] of lines){
    const a=lookup.get(i),b=lookup.get(j);if(!a||!b)continue;
@@ -1999,18 +2348,31 @@ function drawDome(){
    const a=Astro.sun(new Date(t));if(a.alt<0)continue;const p=proj(a);if(start)g.moveTo(p.x,p.y);else g.lineTo(p.x,p.y);start=false
  }
  g.strokeStyle='#ffab50cb';g.setLineDash([4,4]);g.lineWidth=1.4;g.stroke();g.setLineDash([]);
- if(sunPos.alt>=0){let p=proj(sunPos);circle(p.x,p.y,5,'#ffca63',true);circle(p.x,p.y,8,'#ffdc97');text('太陽',p.x,p.y-17,'#ffd388')}
- const occupied=[];
+ const occupied=[],size=narrow?10.5:12;
+ if(sunPos.alt>=0){
+   let p=proj(sunPos);circle(p.x,p.y,5,'#ffca63',true);circle(p.x,p.y,8,'#ffdc97');
+   text(tr('太陽','Sun'),p.x,p.y-17,'#ffd388');
+   occupied.push({x:p.x,y:p.y-17,half:16},{x:p.x,y:p.y,half:10})
+ }
+ g.font='500 '+size+'px "Microsoft JhengHei",sans-serif';
  function label(s,p,col){
-   if(Math.hypot(p.x-cx,p.y-cy)>R-13||occupied.some(q=>Math.abs(p.x-q.x)<51&&Math.abs(p.y-q.y)<17))return;
-   text(s,p.x,p.y,col,narrow?10.5:12);occupied.push(p)
+   const half=g.measureText(s).width/2;
+   if(Math.hypot(Math.abs(p.x-cx)+half,Math.abs(p.y-cy)+size/2)>R-3||
+      occupied.some(q=>Math.abs(p.x-q.x)<half+q.half+7&&Math.abs(p.y-q.y)<17))return;
+   text(s,p.x,p.y,col,size);occupied.push({...p,half})
  }
  if(state.names){
    if(state.lines)for(let p of labels.filter(p=>p.alt>9&&p.rank<=1).sort((a,b)=>a.rank-b.rank))label(p.name,proj(p),'#ffd495');
    for(let p of skyHits.filter(p=>p.name&&(p.mag<1.5||p.id===11767)))label(p.name,{x:p.x,y:p.y-11},'#e1f4ff')
  }
- if(!narrow){text('玉山全天星圖',89,38,'#fff0d6',18);text('方位等距投影',89,65,'#b7c9d3',13);}
- $('#chartHint').textContent=sunPos.alt> -6?'橙色虛線為太陽軌跡，白天的星點僅供定位。':'圓心是天頂，東在左。點選星圖切換視角。'
+ if(!narrow){
+   const x=isEN()?110:89;
+   text(tr('玉山全天星圖','Yushan all-sky chart'),x,38,'#fff0d6',18);
+   text(tr('方位等距投影','Azimuthal equidistant projection'),x,65,'#b7c9d3',13)
+ }
+ $('#chartHint').textContent=sunPos.alt> -6
+   ?tr('橙色虛線為太陽軌跡，白天的星點僅供定位。','Orange marks the Sun’s path. Stars are shown for reference.')
+   :tr('圓心是天頂，東在左。點選星圖切換視角。','Zenith at centre, east on the left. Tap to look that way.')
 }
 dome.onclick=e=>{
  const r=dome.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
@@ -2018,7 +2380,11 @@ dome.onclick=e=>{
  const found=skyHits.filter(a=>a.mag<3.7&&Math.hypot(x-a.x,y-a.y)<11).sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y)+a.mag-b.mag)[0];
  const p=found||{az:wrap(Math.atan2(cx-x,cy-y)/D),alt:Math.max(0,90-d/R*90)};
  state.az=p.az;state.alt=clamp(p.alt,0,89);showDome(false);refresh();
- if(found){if(sunPos.alt< -6)starTip(found);else tip('已指向 '+(found.name||'HIP '+found.id)+'。白天的天空看不見大部分恆星。')}
+ if(found){
+   const name=found.name||'HIP '+found.id;
+   if(sunPos.alt< -6)starTip(found);
+   else tip(tr('已指向 '+name+'。白天的天空看不見大部分恆星。','Facing '+name+'. Most stars are invisible in daylight.'))
+ }
 };
 // Request the finer public image tiles only for the area being inspected.
 function improvePhoto(scene,focal){
@@ -2049,6 +2415,20 @@ const tdate=d=>new Date(+d+28800000).toISOString().slice(0,10);
 const tm=d=>new Date(+d+28830000).toISOString().slice(11,16);
 let skyDate=new Date(),sunPos=Astro.sun(skyDate),events,rotating=0,timer=0,slowTime=0;
 $('#date').value=tdate(skyDate);
+function labelClock(){
+ if(events)$('#events').textContent=tr('日出 ','Sunrise ')+tm(events.sunrise)+tr('　日落 ','  ·  Sunset ')+tm(events.sunset);
+ $('#toSun').textContent=sunPos.alt< -6?tr('找亮星','Find star'):tr('找太陽','Find Sun')
+}
+function labelViewTools(){
+ const wide=document.body.classList.contains('wide');
+ for(const [name,text] of [
+   ['#play',state.playing?tr('暫停時間','Pause time'):tr('播放時間','Play time')],
+   ['#wide',wide?tr('顯示地圖','Show map'):tr('展開觀景窗','Expand view')]
+ ]){
+   const b=$(name);b.title=text;b.setAttribute('aria-label',text)
+ }
+ $('#wide').setAttribute('aria-expanded',String(wide))
+}
 function timeChange(part,minutes){
  $('#tip').hidden=true;
  const chosen=$('#date').value||tdate(new Date());
@@ -2061,8 +2441,7 @@ function timeChange(part,minutes){
  skyDate=new Date(+baseTime+60000*clamp(minutes,0,1439));
  sunPos=Astro.sun(skyDate);
  $('#slider').value=minutes;$('#clock').value=tm(skyDate);$('#date').value=tdate(skyDate);
- $('#events').textContent='日出 '+tm(events.sunrise)+'　日落 '+tm(events.sunset);
- $('#toSun').textContent=sunPos.alt< -6?'找亮星':'找太陽';
+ labelClock();
  $$('[data-time]').forEach(b=>active(b,part===b.dataset.time));
  if(part){
    state.az=part==='night'?155:sunPos.az;
@@ -2074,7 +2453,7 @@ function timeChange(part,minutes){
 }
 function stopMotion(){
  state.playing=false;state.spin=false;clearInterval(timer);cancelAnimationFrame(rotating);
- $('#play').innerHTML=icon('play');active($('#spin'),false)
+ $('#play').innerHTML=icon('play');active($('#spin'),false);labelViewTools()
 }
 function resetScene(){
  if(state.peak&&state.mode!=='land'){state.peak=0;charts.select(0)}
@@ -2136,7 +2515,7 @@ function release(e){
  }
  refresh()
 }
-function starTip(star){tip((star.name||'HIP '+star.id)+'　'+star.mag.toFixed(1)+' 等　方位 '+star.az.toFixed(1)+'°　仰角 '+star.alt.toFixed(1)+'°',5000)}
+function starTip(star){tip((star.name||'HIP '+star.id)+tr('　',' · Mag ')+star.mag.toFixed(1)+tr(' 等　方位 ',' · Az ')+star.az.toFixed(1)+tr('°　仰角 ','° · Alt ')+star.alt.toFixed(1)+'°',5000)}
 for(let n of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(n,release);
 world.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.0014,-.38,.38)))},{passive:false});
 world.onkeydown=e=>{
@@ -2146,7 +2525,7 @@ world.onkeydown=e=>{
  e.preventDefault()
 };
 $('#compass').onclick=()=>{stopMotion();state.az=0;refresh()};
-$('#compare').onclick=e=>{state.compare=!state.compare;active(e.currentTarget,state.compare);if(state.compare)tip('金色虛線為 DTM 推算天際線。近處岩塊與拍攝角度會造成偏差。',3800);else $('#tip').hidden=true;refresh()};
+$('#compare').onclick=e=>{state.compare=!state.compare;active(e.currentTarget,state.compare);if(state.compare)tip(tr('金色虛線為 DTM 推算天際線。近處岩塊與拍攝角度會造成偏差。','The dashed gold line shows the modelled skyline. Nearby rocks and camera angles can shift the apparent ridge.'),4600);else $('#tip').hidden=true;refresh()};
 $('#labels').onclick=e=>{state.show=!state.show;active(e.currentTarget,state.show);refresh()};
 $('#reset').onclick=resetScene;$('#zoomIn').onclick=()=>zoom(.8);$('#zoomOut').onclick=()=>zoom(1.25);
 $('#spin').onclick=()=>{
@@ -2158,23 +2537,33 @@ $('#spin').onclick=()=>{
    rotating=requestAnimationFrame(rotate)
  }rotate(last)
 };
-$('#wide').onclick=()=>{document.body.classList.remove('bigMap');document.body.classList.toggle('wide');resize()};
+$('#wide').onclick=()=>{document.body.classList.remove('bigMap');document.body.classList.toggle('wide');labelViewTools();charts.relabel();resize()};
 $('#full').onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
- catch{document.body.classList.toggle('wide');tip('此瀏覽器不支援全螢幕，可切換橫向瀏覽。')}
+ catch{document.body.classList.toggle('wide');labelViewTools();tip(tr('此瀏覽器不支援全螢幕，可切換橫向瀏覽。','Full screen is unavailable. Try landscape orientation.'))}
 };
 $('#about').onclick=()=>$('#help').showModal();$('#pick').onclick=()=>$('#peaks').showModal();
-$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.addEventListener('click',e=>e.target.closest('[data-close]')?.closest('dialog')?.close());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){let b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}));
-peaks.forEach((p,i)=>{
- const b=document.createElement('button');b.innerHTML='<b>'+p.name+(i===4?' *':'')+'</b><span>'+fmt(p.h)+' m</span><span>'+(i?direction(p.az)+' · '+(p.dist/1000).toFixed(2)+' km':'觀測原點')+'</span>';
+function labelPeaks(){
+ $('#list').replaceChildren();
+ peaks.forEach((p,i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>'+peakName(p)+(i===4?' *':'')+'</b><span>'+fmt(p.h)+' m</span><span>'+(i?direction(p.az)+' · '+(p.dist/1000).toFixed(2)+' km':tr('觀測原點','Viewpoint'))+'</span>';
  b.onclick=()=>{$('#peaks').close();choosePeak(i)};$('#list').appendChild(b)
-});
+ })
+}
 $$('nav button').forEach(b=>{b.onclick=()=>setMode(b.dataset.mode);active(b,b.dataset.mode===state.mode)});
 scenes.forEach((p,i)=>{
- const b=document.createElement('button');b.className='thumb';b.title='環景 '+(i+1)+'　原景號 '+p.n;b.setAttribute('aria-label',b.title);b.innerHTML='<b>0'+(i+1)+'</b>';
+ const b=document.createElement('button');b.className='thumb';b.innerHTML='<b>0'+(i+1)+'</b>';
  b.style.backgroundImage='url("'+p.url+'thumbnail.jpg")';b.onclick=()=>{stopMotion();photo(i)};$('#thumbs').append(b)
 });
+function labelScenes(){
+ $$('.thumb').forEach((b,i)=>{
+   const n=scenes[i].n;
+   b.title=tr('環景 '+(i+1)+'　原景號 '+n,'Panorama '+(i+1)+' · Original scene '+n);
+   b.setAttribute('aria-label',b.title)
+ })
+}
 $('#exag').onchange=e=>{state.exag=+e.target.value;refresh()};
 for(let [sel,name] of [['#iso3','iso'],['#cut3','cut'],['#lines','lines'],['#starNames','names']]){
  $(sel).onclick=()=>{state[name]=!state[name];active($(sel),state[name]);refresh()}
@@ -2185,18 +2574,18 @@ $('#date').onchange=e=>{if(!e.target.value||!e.target.validity.valid)return;stop
 $('#clock').onchange=e=>{if(!e.target.value)return;stopMotion();const [h,m]=e.target.value.split(':').map(Number);timeChange('',h*60+m)};
 $('#play').onclick=()=>{
  if(state.playing)return stopMotion();
- stopMotion();state.playing=true;$('#play').innerHTML=icon('pause');
+ stopMotion();state.playing=true;$('#play').innerHTML=icon('pause');labelViewTools();
  timer=setInterval(()=>{let m=+$('#slider').value+4;if(m>=1440){$('#date').value=tdate(new Date(+skyDate+86400000));m-=1440}timeChange('',m)},140)
 };
 $('#toSun').onclick=()=>{
  stopMotion();if(state.dome)showDome(false);
- if(sunPos.alt>= -6){state.az=sunPos.az;state.alt=Math.max(5,sunPos.alt-3);if(sunPos.alt<0)tip('太陽在水平地平線下 '+(-sunPos.alt).toFixed(1)+'°')}
+ if(sunPos.alt>= -6){state.az=sunPos.az;state.alt=Math.max(5,sunPos.alt-3);if(sunPos.alt<0)tip(tr('太陽在水平地平線下 '+(-sunPos.alt).toFixed(1)+'°','The Sun is '+(-sunPos.alt).toFixed(1)+'° below the horizon.'))}
  else{let star=Astro.sky(skyDate).stars.find(a=>a.alt>16&&a.name);if(star){state.az=star.az;state.alt=star.alt;starTip(star)}}
  refresh()
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion()});
 new ResizeObserver(resize).observe(world);
-charts.init();resize();photo(2);
+charts.init();localize();resize();photo(2);
 
 
 </script>
