@@ -1,0 +1,209 @@
+name: 騎遇花蓮 MOOVO 車況
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/moovo-live.yml"
+      - "moovo-hualien.html"
+  workflow_dispatch:
+  schedule:
+    - cron: "2-59/5 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moovo-hualien-cache
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'jinlinkuo/gis' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 從 MOOVO 花蓮地圖比對站名與可借數
+        shell: python3 {0}
+        run: |
+          import datetime, json, pathlib, re, time, unicodedata, urllib.request
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+
+          SOURCE = "https://www.ridemoovo.com/city_map_Hualien"
+          # Position in this list is the stable one-based ID in moovo-hualien.html.
+          NAMES = [
+              "花蓮縣政府", "花蓮車站（前站）", "德興體育場",
+              "美崙田徑場", "花蓮縣環保局", "花蓮市中山公園",
+              "花蓮市公所", "花蓮自由廣場", "美崙山公園（尚志路）",
+              "美崙山公園（米老鼠旁）", "東大門夜市（原夢館）", "花蓮車站（後站）",
+              "花蓮漁港", "太平洋公園（北濱）", "國立花蓮高級商業職業學校",
+              "國立花蓮高級農業職業學校", "花蓮縣衛生局", "花蓮市扶輪公園（門諾醫院）",
+              "萬壽抽水站（自行車道）", "美崙溪觀星平台", "國立花蓮高級中學",
+              "全民運動館", "花蓮北濱自行車道（海濱街）", "臺電公司（民國路與中山路口）",
+              "花蓮白燈塔公園", "中原路與中正路口", "明義國小-林森路側",
+              "明義國小-活動中心", "國風國中", "花蓮醫院臨明禮路側",
+              "花崗國中（臨公園路）", "花蓮縣花蓮市明恥國民小學", "大禹街（臨中華路）",
+              "中央路（近慈濟大學）", "介仁路（近慈濟大學）", "建國路（近慈濟大學）",
+              "娜荳蘭聚會所", "好客藝術村", "吉安圖書館",
+              "兒少家庭福利館", "知卡宣公園", "花蓮縣運動休閒園區",
+              "花蓮縣吉安鄉化仁國民小學", "七星潭航道下廣場", "新城火車站",
+              "新城公園（近博愛路）", "新城鄉立圖書館", "國軍花蓮總醫院北埔總院區（北埔路側）",
+              "東華大學-志學門", "東華大學-操場", "東華大學-集賢館",
+              "東華大學-多容館", "東華大學-圖書館", "東華大學-理工三館",
+              "東華會館", "東華大學-大學門", "東華大學-行政大樓",
+              "東華大學-迎曦莊", "太魯閣遊客中心", "光復車站",
+              "光復糖廠",
+          ]
+
+          def norm(value):
+              value = unicodedata.normalize("NFKC", value).replace("臺", "台")
+              return re.sub(r"[\s\u200b-\u200d\ufeff‐‑–—-]+", "", value)
+
+          IDS = {norm(name): str(i) for i, name in enumerate(NAMES, 1)}
+          if len(IDS) != 61:
+              raise ValueError("Check the map station IDs")
+
+          class StationTable(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.depth = 0
+                  self.cell = 0
+                  self.rows = []
+                  self.parts = []
+                  self.skip = 0
+
+              def handle_starttag(self, tag, attrs):
+                  if tag in ("script", "style", "noscript", "svg", "template"):
+                      self.skip += 1
+                  if self.skip:
+                      return
+                  classes = (dict(attrs).get("class") or "").split()
+                  if tag == "tr" or (tag == "div" and "city-location-row-block" in classes):
+                      self.depth, self.cell, self.row = 1, 0, []
+                  elif self.depth and tag in ("td", "div"):
+                      self.depth += 1
+                      if tag == "td" or "city-location-td" in classes:
+                          self.cell = self.depth
+                          self.row.append([])
+
+              def handle_data(self, text):
+                  if not self.skip and text.strip():
+                      self.parts.append(text.strip())
+                      if self.cell:
+                          self.row[-1].append(text)
+
+              def handle_endtag(self, tag):
+                  if tag in ("script", "style", "noscript", "svg", "template"):
+                      self.skip = max(0, self.skip - 1)
+                  elif not self.skip and self.depth and tag in ("div", "td", "tr"):
+                      if self.depth == self.cell:
+                          self.cell = 0
+                      self.depth -= 1
+                      if self.depth == 0 and len(self.row) >= 3:
+                          self.rows.append(["".join(col).strip() for col in self.row])
+
+          def extract(html):
+              table = StationTable()
+              table.feed(html)
+              table.close()
+              rows = [(cells[1], cells[2]) for cells in table.rows if norm(cells[1]) in IDS]
+              # When the site switches to plain text, require numbered rows after the header.
+              if not rows:
+                  body = "\n".join(table.parts).partition("租賃站點查詢")[2]
+                  body = body.partition("各站點車輛數量僅供參考")[0]
+                  rows = re.findall(r"(?m)^[0-9]{1,3}\n([^\n]{1,80})\n([0-9]{1,3})(?=\n|$)", body)
+              values = {}
+              for name, count in rows:
+                  sid = IDS.get(norm(name))
+                  count = unicodedata.normalize("NFKC", count).strip()
+                  if sid and re.fullmatch(r"[0-9]{1,3}\s*(?:輛|台)?", count):
+                      number = int(re.match(r"[0-9]+", count)[0])
+                      if number <= 600:
+                          values.setdefault(sid, set()).add(number)
+              bikes = {sid: next(iter(v)) for sid, v in values.items() if len(v) == 1}
+              if len(bikes) < 55:
+                  raise ValueError(f"Only {len(bikes)}/61 valid matches across {len(table.rows)} HTML rows")
+              return bikes
+
+          def read():
+              req = urllib.request.Request(SOURCE, headers={
+                  "User-Agent": "HualienBikeMap/1.0 (+https://jinlinkuo.github.io/gis/moovo-hualien.html)",
+                  "Accept": "text/html", "Cache-Control": "no-cache",
+              })
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  url = urlsplit(response.url)
+                  if url.scheme != "https" or url.hostname not in {"www.ridemoovo.com", "ridemoovo.com"}:
+                      raise ValueError("Unexpected MOOVO destination")
+                  if int(response.headers.get("Age", "0")) > 300:
+                      raise ValueError("Stale upstream response")
+                  raw = response.read(8_000_001)
+                  if len(raw) > 8_000_000:
+                      raise ValueError("Unexpected MOOVO response size")
+                  now = datetime.datetime.now(datetime.timezone.utc)
+              bikes = extract(raw.decode("utf-8-sig"))
+              return {"version": 1, "source": SOURCE,
+                      "readAt": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+                      "count": len(bikes), "bikes": bikes}
+
+          for attempt in range(2):
+              try:
+                  snapshot = read()
+                  break
+              except (OSError, ValueError) as exc:
+                  if attempt or getattr(exc, "code", 0) in (401, 403, 429):
+                      raise
+                  time.sleep(6)
+          print("Stations:", snapshot["count"], "read at", snapshot["readAt"])
+          if snapshot["count"] < 61:
+              print("::warning::Unknown IDs:", sorted(set(IDS.values()) - snapshot["bikes"].keys(), key=int))
+          pathlib.Path("availability.json").write_text(json.dumps(snapshot, separators=(",", ":")) + "\n", encoding="utf-8")
+
+      - name: 僅更新獨立分支 moovo-live
+        shell: python3 {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import base64, json, os, pathlib, urllib.request
+          from urllib.error import HTTPError
+
+          ROOT = "https://api.github.com/repos/jinlinkuo/gis"
+          FILE = "availability.json"
+          BRANCH = "moovo-live"
+          content = pathlib.Path(FILE).read_text(encoding="utf-8")
+          stamp = json.loads(content)["readAt"]
+          message = "MOOVO Hualien · " + stamp
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          def github(path, method="GET", data=None):
+              req = urllib.request.Request(ROOT + path, method=method, headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json", "Content-Type": "application/json",
+                  "User-Agent": "HualienBikeMap",
+              }, data=json.dumps(data).encode() if data is not None else None)
+              with urllib.request.build_opener(NoRedirect).open(req, timeout=20) as response:
+                  return json.load(response)
+
+          try:
+              old = github("/contents/" + FILE + "?ref=" + BRANCH)
+          except HTTPError as error:
+              if error.code != 404:
+                  raise
+              # Create an orphan cache branch. Creating an existing ref fails safely.
+              tree = github("/git/trees", "POST", {"tree": [
+                  {"type":"blob", "mode":"100644", "path":FILE, "content":content}]})
+              commit = github("/git/commits", "POST", {"message":message, "tree":tree["sha"], "parents":[]})
+              github("/git/refs", "POST", {"ref":"refs/heads/" + BRANCH, "sha":commit["sha"]})
+          else:
+              cached = json.loads(base64.b64decode(old["content"]))
+              if cached.get("version") != 1 or cached.get("source") != json.loads(content)["source"]:
+                  raise ValueError("Refusing to overwrite an unrelated file")
+              if cached["readAt"] < stamp:
+                  github("/contents/" + FILE, "PUT", {
+                      "message": message, "sha": old["sha"], "branch": BRANCH,
+                      "content": base64.b64encode(content.encode("utf-8")).decode("ascii")})
+          print("Checked", BRANCH + "/" + FILE, stamp)
+
